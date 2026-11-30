@@ -1,0 +1,99 @@
+// Static world-space triangles. A short cylinder can step over a riser but walls,
+// balcony edges and ceilings are tested at the player's current elevation.
+const cellSize=5, radius=.28, bodyHeight=1.72, stepHeight=.29, baseHeight=.11
+const key=(x,z)=>x*65536+z
+
+// Clip a triangle to the body's vertical interval, then measure the horizontal
+// distance to that polygon. Reuse scratch buffers for every movement substep.
+function clipY(src,n,dst,height,above){
+  let count=0
+  for(let i=0,j=n-1;i<n;j=i++){
+    const a=j*3,b=i*3,ya=src[a+1],yb=src[b+1]
+    const insideA=above?ya>=height:ya<=height,insideB=above?yb>=height:yb<=height
+    if(insideA!==insideB){
+      const t=(height-ya)/(yb-ya)
+      dst[count++]=src[a]+t*(src[b]-src[a]);dst[count++]=height;dst[count++]=src[a+2]+t*(src[b+2]-src[a+2])
+    }
+    if(insideB){dst[count++]=src[b];dst[count++]=yb;dst[count++]=src[b+2]}
+  }
+  return count/3
+}
+export function createWallIndex(){
+  const cells=new Map(),lower=new Float64Array(18),upper=new Float64Array(18)
+  const obstacles=[]
+  function addGeometry(geometry,offset){
+    const pos=geometry.attributes.position,index=geometry.index
+    const count=index?.count??pos.count
+    for(let i=0;i<count;i+=3){
+      const v=new Float64Array(9)
+      for(let j=0;j<3;j++){
+        const k=index?index.getX(i+j):i+j
+        v.set([pos.getX(k)+offset.x,pos.getY(k)+offset.y,pos.getZ(k)+offset.z],j*3)
+      }
+      const [x,y,z,bx,by,bz,cx,cy,cz]=v
+      const ux=bx-x,uy=by-y,uz=bz-z,vx=cx-x,vy=cy-y,vz=cz-z
+      const det=ux*vz-uz*vx, nx=uy*vz-uz*vy,nz=ux*vy-uy*vx
+      if(Math.abs(det)+Math.abs(nx)+Math.abs(nz)<.001)continue
+      const t={v,det,ux,uz,vx,vz,uy,vy,minY:Math.min(y,by,cy),maxY:Math.max(y,by,cy),
+        minX:Math.min(x,bx,cx),maxX:Math.max(x,bx,cx),minZ:Math.min(z,bz,cz),maxZ:Math.max(z,bz,cz),
+        walkable:-det>.70*Math.hypot(det,nx,nz)}
+      for(let ix=Math.floor((t.minX-radius)/cellSize);ix<=Math.floor((t.maxX+radius)/cellSize);ix++){
+        for(let iz=Math.floor((t.minZ-radius)/cellSize);iz<=Math.floor((t.maxZ+radius)/cellSize);iz++){
+          const id=key(ix,iz);if(!cells.has(id))cells.set(id,[])
+          cells.get(id).push(t)
+        }
+      }
+    }
+  }
+  function at(x,z){return cells.get(key(Math.floor(x/cellSize),Math.floor(z/cellSize)))}
+  function heightAt(t,x,z){
+    if(Math.abs(t.det)<.00001)return -Infinity
+    const dx=x-t.v[0],dz=z-t.v[2]
+    const u=(dx*t.vz-dz*t.vx)/t.det,v=(t.ux*dz-t.uz*dx)/t.det
+    return u>=-.00001&&v>=-.00001&&u+v<=1.00001?t.v[1]+u*t.uy+v*t.vy:-Infinity
+  }
+  function floorAt(x,z,ceiling){
+    let floor=baseHeight
+    const near=at(x,z)
+    if(near)for(const t of near){
+      if(!t.walkable||t.minY>ceiling||t.maxY<=floor)continue
+      const h=heightAt(t,x,z)
+      if(h>floor && h<=ceiling)floor=h
+    }
+    return floor
+  }
+  function blocked(x,z,bottom=baseHeight+stepHeight,top=baseHeight+bodyHeight,r=radius){
+    if(obstacles.some(hit=>hit(x,z,bottom,top,r)))return true
+    const near=at(x,z);if(!near)return false
+    for(const t of near){
+      if(t.maxY<=bottom || t.minY>=top || x+r<t.minX || x-r>t.maxX || z+r<t.minZ || z-r>t.maxZ)continue
+      let p=t.v,n=3
+      if(t.minY<bottom){n=clipY(p,n,lower,bottom,true);p=lower}
+      if(t.maxY>top){n=clipY(p,n,upper,top,false);p=upper}
+      let positive=false,negative=false,area=0
+      for(let i=0,j=n-1;i<n;j=i++){
+        const a=j*3,b=i*3,dx=p[b]-p[a],dz=p[b+2]-p[a+2],px=x-p[a],pz=z-p[a+2]
+        const side=dx*pz-dz*px
+        positive ||= side>.000001; negative ||= side<-.000001
+        area+=p[a]*p[b+2]-p[b]*p[a+2]
+        const u=Math.min(1,Math.max(0,(px*dx+pz*dz)/(dx*dx+dz*dz||1)))
+        if((px-u*dx)**2+(pz-u*dz)**2<r*r)return true
+      }
+      if(Math.abs(area)>.00001 && !(positive && negative))return true
+    }
+    return false
+  }
+  function moveAxis(feet,x,z){
+    const floor=floorAt(x,z,feet.y+stepHeight)
+    const nextY=Math.max(feet.y,floor)
+    if(blocked(x,z,nextY+stepHeight,nextY+bodyHeight))return
+    feet.x=x;feet.z=z
+    if(Math.abs(feet.y-floor)<=stepHeight)feet.y=floor
+  }
+  function canLand(x,z){
+    if(blocked(x,z))return false
+    const near=at(x,z)
+    return !near?.some(t=>t.maxY>baseHeight+bodyHeight && heightAt(t,x,z)>baseHeight+bodyHeight)
+  }
+  return {addGeometry,addObstacle:fn=>obstacles.push(fn),blocked,canLand,moveAxis,floorAt}
+}

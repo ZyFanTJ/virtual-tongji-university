@@ -1,0 +1,4339 @@
+{
+ "originWGS84": [
+  121.20945,
+  31.28652
+ ],
+ "unit": "metre",
+ "axis": "X east, Y up, -Z north",
+ "sources": {
+  "lib": "https://jjc.tongji.edu.cn/tsjz/jdxq/jdxqtsg.htm",
+  "lib2": "https://www.lib.tongji.edu.cn/index.php?classid=12028",
+  "new": "https://epc.tongji.edu.cn/d0/1d/c12896a184349/page.htm",
+  "shake": "https://jjc.tongji.edu.cn/tsjz/jdxq/dgnzdsyzx.htm",
+  "sport": "https://czb.tongji.edu.cn/sggl/cgw/zbggNews.jsp?gglx=1&type=B&wid=202503310135222612",
+  "sport2": "https://jjc.tongji.edu.cn/info/1030/1222.htm",
+  "sportsroof": "https://m.tongcheng-tech.com/nd.jsp?id=23",
+  "wind": "https://jjc.tongji.edu.cn/tsjz/jdxq/jdxqfdzxyjdl.htm",
+  "wind2": "https://xxgk.tongji.edu.cn/index.php?classid=3190&newsid=13260&t=show",
+  "art": "https://jjc.tongji.edu.cn/tsjz/jdxq/jdxqcbyysxydl.htm",
+  "front": "https://jjc.tongji.edu.cn/tsjz/jdxq/jdxqyqgc.htm",
+  "community": "https://czb.tongji.edu.cn/sggl/cgw/zbggNews.jsp?gglx=1&type=B&wid=202404120132738313",
+  "campus": "https://jiading.tongji.edu.cn/xqdt/list.htm",
+  "osm": "https://www.openstreetmap.org/way/384531657",
+  "sat": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20250916T024141_R089_T51RUQ_20250916T063513",
+  "cnbh": "https://zenodo.org/records/7064268",
+  "artcenter": "https://jjc.tongji.edu.cn/info/1030/1629.htm",
+  "disaster": "https://www.archina.com/index.php?a=show&g=works&id=161106&m=index",
+  "gate": "https://www.sohu.com/a/923389948_121124306",
+  "test": "https://jiading.tongji.edu.cn/xqdt/list.htm",
+  "lib3": "https://xxgk.tongji.edu.cn/index.php?classid=3190&newsid=14159&t=show",
+  "walk25": "https://www.sohu.com/a/923389948_121124306",
+  "res21": "https://www.sohu.com/a/485468307_712343",
+  "yijiaDesign": "https://www.archdaily.com/zh/1030044/tong-ji-da-xue-yi-jia-lou-man-you-chui-zhi-xiao-yuan-tjadlin-he-jian-zhu",
+  "qiu26": "https://m.sohu.com/a/1072171236_121106832/",
+  "spring26": "https://xxgk.tongji.edu.cn/index.php?classid=3190&newsid=21881&t=show",
+  "springHQ": "https://tjhq.tongji.edu.cn/fileupload/comment/20210312/c229e0a1983240ca9bf8619d7464fb05.png",
+  "star25": "https://www.sohu.com/a/923389948_121124306",
+  "marketMap": "https://www.openstreetmap.org/#map=19/31.289024/121.212775",
+  "clinic": "https://www.tongji.edu.cn/info/1214/21227.htm"
+ },
+ "date": "2026-11-29",
+ "planFit": {
+  "controlPoints": 15,
+  "fitRMS_m": 9.37,
+  "maxResidual_m": 13.61,
+  "method": "校区图像平面到局部米制坐标的仿射配准。控制点为建筑近似中心。残差仅描述配准拟合。"
+ },
+ "outline": [
+  [
+   -815.26,
+   564.27
+  ],
+  [
+   -805.82,
+   545.69
+  ],
+  [
+   -780.33,
+   501.05
+  ],
+  [
+   -706.47,
+   415.31
+  ],
+  [
+   -649.23,
+   341.83
+  ],
+  [
+   -633.23,
+   324.06
+  ],
+  [
+   -591.59,
+   285.34
+  ],
+  [
+   -567.37,
+   262.82
+  ],
+  [
+   -559.36,
+   248.11
+  ],
+  [
+   -561.21,
+   235.87
+  ],
+  [
+   -566.75,
+   224.84
+  ],
+  [
+   -659.7,
+   155.02
+  ],
+  [
+   -668.3,
+   141.55
+  ],
+  [
+   -669.54,
+   127.47
+  ],
+  [
+   -662.77,
+   116.44
+  ],
+  [
+   -649.84,
+   107.26
+  ],
+  [
+   -600.05,
+   86.52
+  ],
+  [
+   -606.67,
+   79.65
+  ],
+  [
+   -629.15,
+   44.34
+  ],
+  [
+   -564.02,
+   -1.91
+  ],
+  [
+   -520.61,
+   -28.85
+  ],
+  [
+   -436.32,
+   -93.91
+  ],
+  [
+   -307.35,
+   -204.72
+  ],
+  [
+   -76.99,
+   -402.45
+  ],
+  [
+   364.91,
+   -785.52
+  ],
+  [
+   782.22,
+   -181.15
+  ],
+  [
+   810.74,
+   -126.39
+  ],
+  [
+   814.2,
+   -120.09
+  ],
+  [
+   819.94,
+   -109.67
+  ],
+  [
+   778.16,
+   -125.62
+  ],
+  [
+   760.03,
+   -123.09
+  ],
+  [
+   737.31,
+   -117.97
+  ],
+  [
+   723.38,
+   -110.94
+  ],
+  [
+   709.59,
+   -103.43
+  ],
+  [
+   687.59,
+   -100.15
+  ],
+  [
+   669.8,
+   -89.93
+  ],
+  [
+   659.34,
+   -78.74
+  ],
+  [
+   647.07,
+   -74.72
+  ],
+  [
+   631.33,
+   -66
+  ],
+  [
+   615.97,
+   -60.06
+  ],
+  [
+   595.66,
+   -38.22
+  ],
+  [
+   576.33,
+   -20.37
+  ],
+  [
+   557.51,
+   -12.21
+  ],
+  [
+   539.02,
+   1.55
+  ],
+  [
+   522.25,
+   14.78
+  ],
+  [
+   510.23,
+   25.83
+  ],
+  [
+   507.06,
+   39.81
+  ],
+  [
+   510.12,
+   52.78
+  ],
+  [
+   518.69,
+   70.12
+  ],
+  [
+   531.64,
+   97
+  ],
+  [
+   543.73,
+   127.08
+  ],
+  [
+   547.02,
+   150.05
+  ],
+  [
+   547.31,
+   168.11
+  ],
+  [
+   547.29,
+   197.9
+  ],
+  [
+   551.08,
+   226.53
+  ],
+  [
+   552.39,
+   267.36
+  ],
+  [
+   550.28,
+   297.3
+  ],
+  [
+   548.28,
+   314.44
+  ],
+  [
+   547.64,
+   344.72
+  ],
+  [
+   550.15,
+   367.65
+  ],
+  [
+   568.1,
+   365.94
+  ],
+  [
+   577.2,
+   383
+  ],
+  [
+   585.76,
+   394.37
+  ],
+  [
+   602.1,
+   414.76
+  ],
+  [
+   613.31,
+   424.45
+  ],
+  [
+   618.77,
+   446.07
+  ],
+  [
+   624.89,
+   454.72
+  ],
+  [
+   639.2,
+   470.97
+  ],
+  [
+   686.7,
+   552.3
+  ],
+  [
+   691.39,
+   565.95
+  ],
+  [
+   711.47,
+   648.62
+  ],
+  [
+   708.41,
+   658.02
+  ],
+  [
+   702.03,
+   667.67
+  ],
+  [
+   692.83,
+   677.84
+  ],
+  [
+   668.83,
+   682.41
+  ],
+  [
+   469.62,
+   730.19
+  ],
+  [
+   435.91,
+   735.27
+  ],
+  [
+   353.39,
+   744.51
+  ],
+  [
+   -669,
+   786.52
+  ],
+  [
+   -675.42,
+   777.03
+  ],
+  [
+   -686.07,
+   754.5
+  ],
+  [
+   -692.66,
+   740.81
+  ],
+  [
+   -698.87,
+   740.47
+  ],
+  [
+   -711.83,
+   722.81
+  ],
+  [
+   -707.41,
+   721.23
+  ],
+  [
+   -725.41,
+   698.52
+  ],
+  [
+   -735.14,
+   685.56
+  ],
+  [
+   -758.58,
+   656.03
+  ],
+  [
+   -788.41,
+   618.83
+  ],
+  [
+   -819.04,
+   584.03
+  ],
+  [
+   -820.13,
+   580.25
+  ],
+  [
+   -820.15,
+   575.58
+  ],
+  [
+   -819.42,
+   571.2
+  ],
+  [
+   -818.32,
+   567.22
+  ]
+ ],
+ "buildings": [
+  {
+   "oid": "relation/7099861",
+   "name": "仰望星空",
+   "style": "pavilion",
+   "height": 17.5,
+   "levels": 1,
+   "grade": "照片比例估算",
+   "note": "上部环体、露天天井沿用原轮廓。底部由四个独立角部支脚承托，四侧地面贯通，支脚断面按比例估算。",
+   "refs": [
+    "osm",
+    "star25"
+   ],
+   "center": [
+    116.19,
+    169.55
+   ],
+   "area": 1843.51,
+   "size": [
+    56.94,
+    45.08
+   ],
+   "rs": {
+    "median": 23.9,
+    "n": 19,
+    "pixels": 19,
+    "q25": 23.6,
+    "q75": 24.1
+   },
+   "facadeDescription": "四角支承的跨路架空环体、圆形天井、内圈玻璃分格。",
+   "osmName": "仰望星空",
+   "geometrySource": "https://www.openstreetmap.org/relation/7099861",
+   "surface": "四角支承的跨路架空环体、圆形天井、内圈玻璃分格。",
+   "id": "yangwangxingkong",
+   "position": [
+    116.19,
+    0,
+    -169.55
+   ],
+   "model": "buildings/yangwangxingkong.glb"
+  },
+  {
+   "oid": "way/135405204",
+   "name": "济人楼",
+   "style": "front",
+   "height": 19.2,
+   "levels": 5,
+   "grade": "遥感估高",
+   "note": "平面轮廓沿用校园底图。单张组团照片用于校准材质；各立面开窗数量及遮阳范围按主要朝向推定。",
+   "refs": [
+    "osm",
+    "front"
+   ],
+   "center": [
+    2.45,
+    -159.4
+   ],
+   "area": 4919.7,
+   "size": [
+    110.76,
+    66.5
+   ],
+   "rs": {
+    "median": 19.2,
+    "n": 49,
+    "pixels": 49,
+    "q25": 18.5,
+    "q75": 20.8
+   },
+   "facadeDescription": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "osmName": "济人楼（中德学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/135405204",
+   "surface": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "id": "jiren",
+   "position": [
+    2.45,
+    0,
+    159.4
+   ],
+   "model": "buildings/jiren.glb"
+  },
+  {
+   "oid": "way/135405205",
+   "name": "济事楼",
+   "style": "front",
+   "height": 21,
+   "levels": 5,
+   "grade": "地图层数换算",
+   "note": "平面轮廓沿用校园底图。单张组团照片用于校准材质；各立面开窗数量及遮阳范围按主要朝向推定。",
+   "refs": [
+    "osm",
+    "front"
+   ],
+   "center": [
+    26.85,
+    -302.78
+   ],
+   "area": 5124.77,
+   "size": [
+    119.68,
+    88
+   ],
+   "rs": {
+    "median": 18.8,
+    "n": 47,
+    "pixels": 48,
+    "q25": 18.4,
+    "q75": 19.2
+   },
+   "facadeDescription": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "osmName": "济事楼（软件学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/135405205",
+   "surface": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "id": "jishi",
+   "position": [
+    26.85,
+    0,
+    302.78
+   ],
+   "model": "buildings/jishi.glb"
+  },
+  {
+   "oid": "way/263913980",
+   "name": "友园11号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    359.51,
+    392.12
+   ],
+   "area": 1992.1,
+   "size": [
+    95.8,
+    29.2
+   ],
+   "rs": {
+    "median": 23.7,
+    "n": 19,
+    "pixels": 19,
+    "q25": 23,
+    "q75": 24.4
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园11号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263913980",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263913980",
+   "position": [
+    359.51,
+    0,
+    -392.12
+   ],
+   "model": "buildings/way-263913980.glb"
+  },
+  {
+   "oid": "way/263913988",
+   "name": "同心楼",
+   "style": "front",
+   "height": 21,
+   "levels": 5,
+   "grade": "公开层数换算",
+   "note": "平面轮廓沿用校园底图。单张组团照片用于校准材质；各立面开窗数量及遮阳范围按主要朝向推定。",
+   "refs": [
+    "osm",
+    "front"
+   ],
+   "center": [
+    -235.43,
+    -60.32
+   ],
+   "area": 5635.31,
+   "size": [
+    131.09,
+    80.67
+   ],
+   "rs": {
+    "median": 26.2,
+    "n": 54,
+    "pixels": 54,
+    "q25": 24,
+    "q75": 28
+   },
+   "facadeDescription": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "osmName": "同心楼（经济与管理学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/263913988",
+   "surface": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "id": "tongxin",
+   "position": [
+    -235.43,
+    0,
+    60.32
+   ],
+   "model": "buildings/tongxin.glb"
+  },
+  {
+   "oid": "way/263914726",
+   "name": "友园7号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    401.2,
+    108.78
+   ],
+   "area": 3532.62,
+   "size": [
+    144.8,
+    31.2
+   ],
+   "rs": {
+    "median": 23.3,
+    "n": 36,
+    "pixels": 36,
+    "q25": 23.2,
+    "q75": 23.8
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。 未逐面核实后续修缮外观。",
+   "osmName": "友园7号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263914726",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。 未逐面核实后续修缮外观。",
+   "id": "way-263914726",
+   "position": [
+    401.2,
+    0,
+    -108.78
+   ],
+   "model": "buildings/way-263914726.glb"
+  },
+  {
+   "oid": "way/263914727",
+   "name": "友园12号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    381.74,
+    435.94
+   ],
+   "area": 1903.48,
+   "size": [
+    97.32,
+    26.29
+   ],
+   "rs": {
+    "median": 25.1,
+    "n": 18,
+    "pixels": 19,
+    "q25": 23.5,
+    "q75": 25.9
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园12号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263914727",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263914727",
+   "position": [
+    381.74,
+    0,
+    -435.94
+   ],
+   "model": "buildings/way-263914727.glb"
+  },
+  {
+   "oid": "way/263914728",
+   "name": "友园13号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    394.74,
+    482.96
+   ],
+   "area": 1402.61,
+   "size": [
+    93.99,
+    14.94
+   ],
+   "rs": {
+    "median": 26.7,
+    "n": 15,
+    "pixels": 15,
+    "q25": 25.2,
+    "q75": 27.2
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园13号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263914728",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263914728",
+   "position": [
+    394.74,
+    0,
+    -482.96
+   ],
+   "model": "buildings/way-263914728.glb"
+  },
+  {
+   "oid": "way/263914729",
+   "name": "友园14号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    408.67,
+    523.05
+   ],
+   "area": 1512.4,
+   "size": [
+    94.1,
+    16.09
+   ],
+   "rs": {
+    "median": 27.2,
+    "n": 15,
+    "pixels": 15,
+    "q25": 26.3,
+    "q75": 27.5
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园14号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263914729",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263914729",
+   "position": [
+    408.67,
+    0,
+    -523.05
+   ],
+   "model": "buildings/way-263914729.glb"
+  },
+  {
+   "oid": "way/263914730",
+   "name": "友园15号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    420.83,
+    564.4
+   ],
+   "area": 1560.13,
+   "size": [
+    94.92,
+    16.45
+   ],
+   "rs": {
+    "median": 26.2,
+    "n": 15,
+    "pixels": 15,
+    "q25": 25.7,
+    "q75": 26.5
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园15号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263914730",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263914730",
+   "position": [
+    420.83,
+    0,
+    -564.4
+   ],
+   "model": "buildings/way-263914730.glb"
+  },
+  {
+   "oid": "way/263922887",
+   "name": "友园8号楼",
+   "style": "dorm",
+   "height": 19.47,
+   "levels": 6,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    449.02,
+    139.5
+   ],
+   "area": 1975.02,
+   "size": [
+    87.97,
+    25.83
+   ],
+   "rs": {
+    "median": 26.8,
+    "n": 22,
+    "pixels": 22,
+    "q25": 26.5,
+    "q75": 27
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园8号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263922887",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263922887",
+   "position": [
+    449.02,
+    0,
+    -139.5
+   ],
+   "model": "buildings/way-263922887.glb"
+  },
+  {
+   "oid": "way/263922888",
+   "name": "友园9号楼",
+   "style": "dorm",
+   "height": 28.9,
+   "levels": 9,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    469.71,
+    188.62
+   ],
+   "area": 1872.07,
+   "size": [
+    84.28,
+    25.42
+   ],
+   "rs": {
+    "median": 28.9,
+    "n": 19,
+    "pixels": 19,
+    "q25": 28.6,
+    "q75": 29.3
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园9号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263922888",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263922888",
+   "position": [
+    469.71,
+    0,
+    -188.62
+   ],
+   "model": "buildings/way-263922888.glb"
+  },
+  {
+   "oid": "way/263922889",
+   "name": "友园10号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    476.46,
+    240.18
+   ],
+   "area": 1847.59,
+   "size": [
+    81.74,
+    25.91
+   ],
+   "rs": {
+    "median": 30,
+    "n": 16,
+    "pixels": 16,
+    "q25": 29.6,
+    "q75": 31.2
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园10号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263922889",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-263922889",
+   "position": [
+    476.46,
+    0,
+    -240.18
+   ],
+   "model": "buildings/way-263922889.glb"
+  },
+  {
+   "oid": "way/263922890",
+   "name": "教学配套建筑",
+   "style": "academic",
+   "height": 8.85,
+   "levels": 2,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    437.34,
+    221.69
+   ],
+   "area": 375.51,
+   "size": [
+    25.97,
+    14.47
+   ],
+   "rs": {
+    "median": 30.4,
+    "n": 4,
+    "pixels": 4,
+    "q25": 29.9,
+    "q75": 30.8
+   },
+   "osmName": "教学配套建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263922890",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263922890",
+   "position": [
+    437.34,
+    0,
+    -221.69
+   ],
+   "model": "buildings/way-263922890.glb"
+  },
+  {
+   "oid": "way/263922891",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    442.29,
+    230.55
+   ],
+   "area": 18.49,
+   "size": [
+    5.17,
+    3.88
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263922891",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263922891",
+   "position": [
+    442.29,
+    0,
+    -230.55
+   ],
+   "model": "buildings/way-263922891.glb"
+  },
+  {
+   "oid": "way/263922892",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    438.38,
+    212.04
+   ],
+   "area": 13.22,
+   "size": [
+    4.24,
+    3.28
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263922892",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263922892",
+   "position": [
+    438.38,
+    0,
+    -212.04
+   ],
+   "model": "buildings/way-263922892.glb"
+  },
+  {
+   "oid": "way/263922893",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 8.85,
+   "levels": 2,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    403.05,
+    140.74
+   ],
+   "area": 283.89,
+   "size": [
+    22.71,
+    12.54
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263922893",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263922893",
+   "position": [
+    403.05,
+    0,
+    -140.74
+   ],
+   "model": "buildings/way-263922893.glb"
+  },
+  {
+   "oid": "way/263922894",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    410.28,
+    148.8
+   ],
+   "area": 30.88,
+   "size": [
+    8.95,
+    3.5
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263922894",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263922894",
+   "position": [
+    410.28,
+    0,
+    -148.8
+   ],
+   "model": "buildings/way-263922894.glb"
+  },
+  {
+   "oid": "way/263922895",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    397.61,
+    132.01
+   ],
+   "area": 27.33,
+   "size": [
+    8.15,
+    3.44
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263922895",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263922895",
+   "position": [
+    397.61,
+    0,
+    -132.01
+   ],
+   "model": "buildings/way-263922895.glb"
+  },
+  {
+   "oid": "way/263922903",
+   "name": "诚楼",
+   "style": "academic",
+   "height": 22.8,
+   "levels": 5,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    56.72,
+    241.21
+   ],
+   "area": 2415.91,
+   "size": [
+    109.89,
+    28.81
+   ],
+   "rs": {
+    "median": 22.8,
+    "n": 24,
+    "pixels": 24,
+    "q25": 21.5,
+    "q75": 23.2
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "诚楼（C楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/263922903",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-263922903",
+   "position": [
+    56.72,
+    0,
+    -241.21
+   ],
+   "model": "buildings/way-263922903.glb"
+  },
+  {
+   "oid": "way/263922904",
+   "name": "博楼",
+   "style": "academic",
+   "height": 23.2,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    24.43,
+    197.47
+   ],
+   "area": 3204.29,
+   "size": [
+    107.3,
+    30.13
+   ],
+   "rs": {
+    "median": 23.2,
+    "n": 32,
+    "pixels": 32,
+    "q25": 22.5,
+    "q75": 25.7
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "博楼（B楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/263922904",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-263922904",
+   "position": [
+    24.43,
+    0,
+    -197.47
+   ],
+   "model": "buildings/way-263922904.glb"
+  },
+  {
+   "oid": "way/263922907",
+   "name": "华楼",
+   "style": "academic",
+   "height": 24.6,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    282.36,
+    84.04
+   ],
+   "area": 2774.79,
+   "size": [
+    127.75,
+    21.74
+   ],
+   "rs": {
+    "median": 24.6,
+    "n": 28,
+    "pixels": 28,
+    "q25": 24.2,
+    "q75": 25.2
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "华楼（H楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/263922907",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-263922907",
+   "position": [
+    282.36,
+    0,
+    -84.04
+   ],
+   "model": "buildings/way-263922907.glb"
+  },
+  {
+   "oid": "way/263922908",
+   "name": "广楼",
+   "style": "academic",
+   "height": 24.9,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    258.97,
+    34.83
+   ],
+   "area": 3453.29,
+   "size": [
+    111.28,
+    31.07
+   ],
+   "rs": {
+    "median": 24.9,
+    "n": 34,
+    "pixels": 34,
+    "q25": 24.5,
+    "q75": 25.9
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "广楼（G楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/263922908",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-263922908",
+   "position": [
+    258.97,
+    0,
+    -34.83
+   ],
+   "model": "buildings/way-263922908.glb"
+  },
+  {
+   "oid": "way/263925946",
+   "name": "同德楼",
+   "style": "front",
+   "height": 23.7,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "平面轮廓沿用校园底图。单张组团照片用于校准材质；各立面开窗数量及遮阳范围按主要朝向推定。",
+   "refs": [
+    "osm",
+    "front"
+   ],
+   "center": [
+    -101.49,
+    -72.73
+   ],
+   "area": 2046.66,
+   "size": [
+    64.94,
+    50.17
+   ],
+   "rs": {
+    "median": 23.7,
+    "n": 22,
+    "pixels": 22,
+    "q25": 22.9,
+    "q75": 24.4
+   },
+   "facadeDescription": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "osmName": "同德楼",
+   "geometrySource": "https://www.openstreetmap.org/way/263925946",
+   "surface": "暖灰米黄分缝石材、深色窗带、窄竖窗、横向遮阳片与轻钢挑檐",
+   "id": "tongde",
+   "position": [
+    -101.49,
+    0,
+    72.73
+   ],
+   "model": "buildings/tongde.glb"
+  },
+  {
+   "oid": "way/263926504",
+   "name": "启后门",
+   "style": "gate",
+   "height": 27.4,
+   "levels": 1,
+   "grade": "照片比例估算",
+   "note": "依据组团参考照片推定门框比例，两处门框的高度和截面仍待分别测量。",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    3.05,
+    -228.2
+   ],
+   "area": 441.97,
+   "size": [
+    30.94,
+    14.29
+   ],
+   "rs": null,
+   "facadeDescription": "高门框、浅暖石材及横向板缝",
+   "osmName": "启后门",
+   "geometrySource": "https://www.openstreetmap.org/way/263926504",
+   "surface": "高门框、浅暖石材及横向板缝",
+   "id": "way-263926504",
+   "position": [
+    3.05,
+    0,
+    228.2
+   ],
+   "model": "buildings/way-263926504.glb"
+  },
+  {
+   "oid": "way/263926505",
+   "name": "承前门",
+   "style": "gate",
+   "height": 27.4,
+   "levels": 1,
+   "grade": "照片比例估算",
+   "note": "依据组团参考照片推定门框比例，两处门框的高度和截面仍待分别测量。",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -157.8,
+    -83.35
+   ],
+   "area": 405.73,
+   "size": [
+    29.25,
+    13.87
+   ],
+   "rs": {
+    "median": 24.6,
+    "n": 6,
+    "pixels": 6,
+    "q25": 24.4,
+    "q75": 24.6
+   },
+   "facadeDescription": "高门框、浅暖石材及横向板缝",
+   "osmName": "承前门",
+   "geometrySource": "https://www.openstreetmap.org/way/263926505",
+   "surface": "高门框、浅暖石材及横向板缝",
+   "id": "way-263926505",
+   "position": [
+    -157.8,
+    0,
+    83.35
+   ],
+   "model": "buildings/way-263926505.glb"
+  },
+  {
+   "oid": "way/263927455",
+   "name": "秋谷苑餐厅",
+   "style": "canteen",
+   "height": 13.96,
+   "levels": 3,
+   "grade": "照片比例估算",
+   "note": "广场侧参照 2026 年焕新照片，其他侧面、屋顶进深和高度据照片估算。",
+   "refs": [
+    "osm",
+    "walk25",
+    "qiu26"
+   ],
+   "center": [
+    371.5,
+    335.28
+   ],
+   "area": 1646.89,
+   "size": [
+    54.51,
+    47.35
+   ],
+   "rs": {
+    "median": 23.2,
+    "n": 15,
+    "pixels": 15,
+    "q25": 22.1,
+    "q75": 24
+   },
+   "facadeKey": "qiu",
+   "photoKey": "can2",
+   "facadeDescription": "三段山墙与圆孔、浅色窗套、砖红外墙、外楼梯及拱廊",
+   "osmName": "秋谷苑餐厅（二食堂）",
+   "geometrySource": "https://www.openstreetmap.org/way/263927455",
+   "surface": "三段山墙与圆孔、浅色窗套、砖红外墙、外楼梯及拱廊",
+   "id": "qiuguyuan",
+   "position": [
+    371.5,
+    0,
+    -335.28
+   ],
+   "model": "buildings/qiuguyuan.glb"
+  },
+  {
+   "oid": "way/263927458",
+   "name": "通达馆",
+   "style": "academic",
+   "height": 22,
+   "levels": 7,
+   "grade": "地图标高",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -15.82,
+    462.12
+   ],
+   "area": 8221.83,
+   "size": [
+    146.48,
+    91.04
+   ],
+   "rs": {
+    "median": 23.9,
+    "n": 83,
+    "pixels": 85,
+    "q25": 22.9,
+    "q75": 24.9
+   },
+   "osmName": "通达馆（交通运输工程学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/263927458",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263927458",
+   "position": [
+    -15.82,
+    0,
+    -462.12
+   ],
+   "model": "buildings/way-263927458.glb"
+  },
+  {
+   "oid": "way/263927460",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -32.13,
+    401.13
+   ],
+   "area": 257.34,
+   "size": [
+    20.33,
+    12.74
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263927460",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263927460",
+   "position": [
+    -32.13,
+    0,
+    -401.13
+   ],
+   "model": "buildings/way-263927460.glb"
+  },
+  {
+   "oid": "way/263927461",
+   "name": "惟新馆",
+   "style": "arts",
+   "height": 16.3,
+   "levels": 4,
+   "grade": "遥感估高",
+   "note": "据校方照片重建水平玻璃带、清水混凝土外框和突出屋面的盒体。庭院与屋面盒体尺寸近似。",
+   "refs": [
+    "osm",
+    "art"
+   ],
+   "center": [
+    -402.25,
+    105.55
+   ],
+   "area": 5847.63,
+   "size": [
+    88.97,
+    65.73
+   ],
+   "rs": {
+    "median": 16.3,
+    "n": 54,
+    "pixels": 54,
+    "q25": 15.9,
+    "q75": 16.7
+   },
+   "osmName": "惟新馆（艺术与传媒学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/263927461",
+   "surface": "局部照片校正与混凝土外框",
+   "id": "way-263927461",
+   "position": [
+    -402.25,
+    0,
+    -105.55
+   ],
+   "model": "buildings/way-263927461.glb"
+  },
+  {
+   "oid": "way/263930546",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 6.99,
+   "levels": 2,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    328.27,
+    436.3
+   ],
+   "area": 266.92,
+   "size": [
+    21.75,
+    12.31
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930546",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930546",
+   "position": [
+    328.27,
+    0,
+    -436.3
+   ],
+   "model": "buildings/way-263930546.glb"
+  },
+  {
+   "oid": "way/263930547",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    332.87,
+    444.5
+   ],
+   "area": 21.21,
+   "size": [
+    6.5,
+    3.37
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930547",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930547",
+   "position": [
+    332.87,
+    0,
+    -444.5
+   ],
+   "model": "buildings/way-263930547.glb"
+  },
+  {
+   "oid": "way/263930548",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    323.84,
+    428.68
+   ],
+   "area": 13.97,
+   "size": [
+    5.3,
+    2.7
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930548",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930548",
+   "position": [
+    323.84,
+    0,
+    -428.68
+   ],
+   "model": "buildings/way-263930548.glb"
+  },
+  {
+   "oid": "way/263930549",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 6.99,
+   "levels": 2,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    363.4,
+    515.96
+   ],
+   "area": 284.43,
+   "size": [
+    21.64,
+    13.17
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930549",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930549",
+   "position": [
+    363.4,
+    0,
+    -515.96
+   ],
+   "model": "buildings/way-263930549.glb"
+  },
+  {
+   "oid": "way/263930550",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    366.59,
+    524.83
+   ],
+   "area": 14.03,
+   "size": [
+    5.66,
+    2.57
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930550",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930550",
+   "position": [
+    366.59,
+    0,
+    -524.83
+   ],
+   "model": "buildings/way-263930550.glb"
+  },
+  {
+   "oid": "way/263930552",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    360.96,
+    507.01
+   ],
+   "area": 15.05,
+   "size": [
+    5.42,
+    2.82
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930552",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930552",
+   "position": [
+    360.96,
+    0,
+    -507.01
+   ],
+   "model": "buildings/way-263930552.glb"
+  },
+  {
+   "oid": "way/263930553",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 6.99,
+   "levels": 2,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    375.98,
+    554.04
+   ],
+   "area": 281.79,
+   "size": [
+    21.62,
+    13.06
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930553",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930553",
+   "position": [
+    375.98,
+    0,
+    -554.04
+   ],
+   "model": "buildings/way-263930553.glb"
+  },
+  {
+   "oid": "way/263930554",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    377.22,
+    563.26
+   ],
+   "area": 12.51,
+   "size": [
+    5.36,
+    2.46
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930554",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930554",
+   "position": [
+    377.22,
+    0,
+    -563.26
+   ],
+   "model": "buildings/way-263930554.glb"
+  },
+  {
+   "oid": "way/263930555",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    371.89,
+    545.69
+   ],
+   "area": 12.12,
+   "size": [
+    5.29,
+    2.31
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/263930555",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-263930555",
+   "position": [
+    371.89,
+    0,
+    -545.69
+   ],
+   "model": "buildings/way-263930555.glb"
+  },
+  {
+   "oid": "way/266160342",
+   "name": "复楼",
+   "style": "academic",
+   "height": 23.8,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    175.33,
+    124.09
+   ],
+   "area": 3535.66,
+   "size": [
+    81.29,
+    62.69
+   ],
+   "rs": {
+    "median": 23.8,
+    "n": 35,
+    "pixels": 35,
+    "q25": 23.7,
+    "q75": 24
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "复楼（F楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/266160342",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-266160342",
+   "position": [
+    175.33,
+    0,
+    -124.09
+   ],
+   "model": "buildings/way-266160342.glb"
+  },
+  {
+   "oid": "way/266163791",
+   "name": "友园2号楼",
+   "style": "dorm",
+   "height": 20.2,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    267.82,
+    246.16
+   ],
+   "area": 1503.48,
+   "size": [
+    96.56,
+    17.3
+   ],
+   "rs": {
+    "median": 20.2,
+    "n": 16,
+    "pixels": 16,
+    "q25": 19.8,
+    "q75": 21.8
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园2号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/266163791",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-266163791",
+   "position": [
+    267.82,
+    0,
+    -246.16
+   ],
+   "model": "buildings/way-266163791.glb"
+  },
+  {
+   "oid": "way/266163793",
+   "name": "友园3号楼",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    318.13,
+    261.21
+   ],
+   "area": 296.41,
+   "size": [
+    23.45,
+    13.27
+   ],
+   "rs": null,
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "嘉定学生公寓3号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/266163793",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-266163793",
+   "position": [
+    318.13,
+    0,
+    -261.21
+   ],
+   "model": "buildings/way-266163793.glb"
+  },
+  {
+   "oid": "way/266163795",
+   "name": "友园6号楼",
+   "style": "dorm",
+   "height": 24.1,
+   "levels": 8,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    343.67,
+    199.8
+   ],
+   "area": 843.21,
+   "size": [
+    49.33,
+    18.26
+   ],
+   "rs": {
+    "median": 24.1,
+    "n": 9,
+    "pixels": 9,
+    "q25": 23.4,
+    "q75": 24.5
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园6号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/266163795",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-266163795",
+   "position": [
+    343.67,
+    0,
+    -199.8
+   ],
+   "model": "buildings/way-266163795.glb"
+  },
+  {
+   "oid": "way/266165629",
+   "name": "友园5号楼",
+   "style": "dorm",
+   "height": 23.7,
+   "levels": 7,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    363.47,
+    233.47
+   ],
+   "area": 835.92,
+   "size": [
+    49.23,
+    18.16
+   ],
+   "rs": {
+    "median": 23.7,
+    "n": 8,
+    "pixels": 8,
+    "q25": 23.4,
+    "q75": 23.7
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园5号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/266165629",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-266165629",
+   "position": [
+    363.47,
+    0,
+    -233.47
+   ],
+   "model": "buildings/way-266165629.glb"
+  },
+  {
+   "oid": "way/266165630",
+   "name": "友园4号楼",
+   "style": "dorm",
+   "height": 23.5,
+   "levels": 7,
+   "grade": "遥感估高",
+   "note": "一层正面九家商铺按现场补充的顺序排列，乐惠位于右侧转角。门宽、招牌配色和阳台间距按照片估算。",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    382.06,
+    266.76
+   ],
+   "area": 842.7,
+   "size": [
+    49.32,
+    18.26
+   ],
+   "rs": {
+    "median": 23.5,
+    "n": 8,
+    "pixels": 8,
+    "q25": 23.2,
+    "q75": 24.2
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "面向秋谷苑小食堂的宿舍底商，白色挑阳台、深灰栏杆、连续玻璃门面和转角红招。",
+   "osmName": "友园4号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/266165630",
+   "surface": "临广场立面按现场照片重建，楼高沿用原估计。",
+   "id": "way-266165630",
+   "position": [
+    382.06,
+    0,
+    -266.76
+   ],
+   "model": "buildings/way-266165630.glb",
+   "shops": [
+    "打印店",
+    "王子理发",
+    "隆江猪脚饭",
+    "零食多杂货铺",
+    "热火功夫",
+    "飞牛便利店",
+    "水果店",
+    "蛮小犊粉面馆",
+    "天然果汁吧",
+    "乐惠"
+   ],
+   "aliases": [
+    "友4",
+    "友四",
+    "友园四号楼",
+    "友4底商"
+   ],
+   "interiors": [
+    {
+     "kind": "print",
+     "name": "打印店",
+     "angle": 0.5469374182598203,
+     "door": [
+      23.028790320434744,
+      0,
+      2.7123451803653627
+     ]
+    },
+    {
+     "kind": "grocery",
+     "name": "飞牛便利店",
+     "angle": 0.5469374182598203,
+     "door": [
+      0.13833964562461887,
+      0,
+      -11.225634153242677
+     ]
+    },
+    {
+     "kind": "noodles",
+     "name": "蛮小犊粉面馆",
+     "angle": 0.5469374182598203,
+     "door": [
+      -9.017840624299433,
+      0,
+      -16.800825886685892
+     ]
+    }
+   ]
+  },
+  {
+   "oid": "way/266166370",
+   "name": "友园1号楼",
+   "style": "dorm",
+   "height": 20.3,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    227.92,
+    228.11
+   ],
+   "area": 739.46,
+   "size": [
+    48.64,
+    17.39
+   ],
+   "rs": {
+    "median": 20.3,
+    "n": 8,
+    "pixels": 8,
+    "q25": 20.2,
+    "q75": 20.4
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园1号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/266166370",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-266166370",
+   "position": [
+    227.92,
+    0,
+    -228.11
+   ],
+   "model": "buildings/way-266166370.glb"
+  },
+  {
+   "oid": "way/266166373",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    305.54,
+    391.44
+   ],
+   "area": 145.12,
+   "size": [
+    14.22,
+    10.24
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/266166373",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266166373",
+   "position": [
+    305.54,
+    0,
+    -391.44
+   ],
+   "model": "buildings/way-266166373.glb"
+  },
+  {
+   "oid": "way/266166374",
+   "name": "生活区附属用房",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    297.36,
+    397.21
+   ],
+   "area": 48.5,
+   "size": [
+    8.61,
+    5.85
+   ],
+   "rs": null,
+   "osmName": "Dìgōu yóu resource collector",
+   "geometrySource": "https://www.openstreetmap.org/way/266166374",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266166374",
+   "position": [
+    297.36,
+    0,
+    -397.21
+   ],
+   "model": "buildings/way-266166374.glb"
+  },
+  {
+   "oid": "way/266166376",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    319.97,
+    383.19
+   ],
+   "area": 70.53,
+   "size": [
+    8.48,
+    8.35
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/266166376",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266166376",
+   "position": [
+    319.97,
+    0,
+    -383.19
+   ],
+   "model": "buildings/way-266166376.glb"
+  },
+  {
+   "oid": "way/266166378",
+   "name": "宿舍区附属建筑",
+   "style": "dorm",
+   "height": 3.87,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    264.44,
+    207.31
+   ],
+   "area": 293,
+   "size": [
+    20.61,
+    15.79
+   ],
+   "rs": null,
+   "osmName": "宿舍区附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/266166378",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266166378",
+   "position": [
+    264.44,
+    0,
+    -207.31
+   ],
+   "model": "buildings/way-266166378.glb"
+  },
+  {
+   "oid": "way/266167562",
+   "name": "安楼",
+   "style": "academic",
+   "height": 22.9,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    -14.56,
+    139.49
+   ],
+   "area": 3777.5,
+   "size": [
+    109.6,
+    35.35
+   ],
+   "rs": {
+    "median": 22.9,
+    "n": 39,
+    "pixels": 39,
+    "q25": 22.6,
+    "q75": 24.8
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "安楼（A楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/266167562",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-266167562",
+   "position": [
+    -14.56,
+    0,
+    -139.49
+   ],
+   "model": "buildings/way-266167562.glb"
+  },
+  {
+   "oid": "way/266169310",
+   "name": "德楼",
+   "style": "academic",
+   "height": 22.9,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    136.71,
+    31.67
+   ],
+   "area": 3554.75,
+   "size": [
+    112.61,
+    34.88
+   ],
+   "rs": {
+    "median": 22.9,
+    "n": 37,
+    "pixels": 37,
+    "q25": 22.7,
+    "q75": 23.4
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "德楼（D楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/266169310",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-266169310",
+   "position": [
+    136.71,
+    0,
+    -31.67
+   ],
+   "model": "buildings/way-266169310.glb"
+  },
+  {
+   "oid": "way/266170483",
+   "name": "同济地震工程馆",
+   "style": "quake",
+   "height": 24,
+   "levels": 3,
+   "grade": "校方高度",
+   "note": "水泥板幕墙、横向遮阳百叶和屋顶采光带。试验大厅与办公区分别处理。",
+   "refs": [
+    "osm",
+    "shake"
+   ],
+   "center": [
+    -419.24,
+    600.23
+   ],
+   "area": 8435.81,
+   "size": [
+    112.24,
+    101.23
+   ],
+   "rs": {
+    "median": 23,
+    "n": 85,
+    "pixels": 85,
+    "q25": 21.5,
+    "q75": 23.6
+   },
+   "osmName": "同济地震工程馆",
+   "geometrySource": "https://www.openstreetmap.org/way/266170483",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266170483",
+   "position": [
+    -419.24,
+    0,
+    -600.23
+   ],
+   "model": "buildings/way-266170483.glb"
+  },
+  {
+   "oid": "way/266205932",
+   "name": "智信馆",
+   "style": "academic",
+   "height": 22,
+   "levels": 7,
+   "grade": "地图标高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    -114.43,
+    328.04
+   ],
+   "area": 5994.3,
+   "size": [
+    90.24,
+    87.39
+   ],
+   "rs": {
+    "median": 24.8,
+    "n": 62,
+    "pixels": 62,
+    "q25": 23.8,
+    "q75": 27.4
+   },
+   "facadeKey": "zhi",
+   "photoKey": "zhixin",
+   "facadeDescription": "外景取样。灰色石材开窗与玻璃门厅分材质，门厅所在面和开间范围按现有体量估计。",
+   "osmName": "智信馆（电子与信息工程学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/266205932",
+   "surface": "外景取样。灰色石材开窗与玻璃门厅分材质，门厅所在面和开间范围按现有体量估计。",
+   "id": "way-266205932",
+   "position": [
+    -114.43,
+    0,
+    -328.04
+   ],
+   "model": "buildings/way-266205932.glb"
+  },
+  {
+   "oid": "way/266233207",
+   "name": "满天星广场商业街（北侧）",
+   "style": "retail",
+   "height": 7.96,
+   "levels": 2,
+   "grade": "照片比例估算",
+   "note": "沿街商户：全家、FA、面霸。轮廓来自 OSM，两层由现场照片确认；门宽、高度和未标注铺位按照片估算。",
+   "refs": [
+    "osm",
+    "marketMap"
+   ],
+   "center": [
+    294.28,
+    304.22
+   ],
+   "area": 663.36,
+   "size": [
+    82.19,
+    10.4
+   ],
+   "osmName": "",
+   "geometrySource": "https://www.openstreetmap.org/way/266233207",
+   "surface": "两层商业街、内退玻璃店面、灰砖骑楼柱、二层露台及深色廊架",
+   "id": "way-266233207",
+   "position": [
+    294.28,
+    0,
+    -304.22
+   ],
+   "model": "buildings/way-266233207.glb",
+   "shops": [
+    "全家",
+    "FA",
+    "面霸"
+   ],
+   "facadeDescription": "贴砖柱、门头灯箱、百叶和挑梁；按现场照片重建。"
+  },
+  {
+   "oid": "way/266233208",
+   "name": "春禾苑餐厅",
+   "style": "canteen",
+   "height": 12.8,
+   "levels": 3,
+   "grade": "校方高度",
+   "note": "校方公告载明总高 12.8 米。首层及二层为食堂、浴室，三层为设备层。入口朝向和设备层退距待核。",
+   "refs": [
+    "osm",
+    "walk25",
+    "spring26",
+    "springHQ"
+   ],
+   "center": [
+    317.95,
+    336.45
+   ],
+   "area": 1683.37,
+   "size": [
+    52.66,
+    49.1
+   ],
+   "rs": {
+    "median": 20,
+    "n": 19,
+    "pixels": 19,
+    "q25": 18.8,
+    "q75": 20.5
+   },
+   "facadeKey": "chun",
+   "photoKey": "can1",
+   "facadeDescription": "两层窗带、浅灰石材、门前玻璃挑棚与金属斜拉杆",
+   "osmName": "春禾苑餐厅（一食堂）",
+   "geometrySource": "https://www.openstreetmap.org/way/266233208",
+   "surface": "两层窗带、浅灰石材、门前玻璃挑棚与金属斜拉杆",
+   "id": "chunheyuan",
+   "position": [
+    317.95,
+    0,
+    -336.45
+   ],
+   "model": "buildings/chunheyuan.glb"
+  },
+  {
+   "oid": "way/266233209",
+   "name": "教学配套建筑",
+   "style": "academic",
+   "height": 17.5,
+   "levels": 4,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    285.55,
+    341.17
+   ],
+   "area": 1557.86,
+   "size": [
+    52.84,
+    48.76
+   ],
+   "rs": {
+    "median": 17.5,
+    "n": 15,
+    "pixels": 15,
+    "q25": 17.4,
+    "q75": 18.2
+   },
+   "osmName": "教学配套建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/266233209",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266233209",
+   "position": [
+    285.55,
+    0,
+    -341.17
+   ],
+   "model": "buildings/way-266233209.glb"
+  },
+  {
+   "oid": "way/266233212",
+   "name": "满天星广场商业街（南侧）",
+   "style": "retail",
+   "height": 8.85,
+   "levels": 2,
+   "grade": "照片比例估算",
+   "note": "沿街商户：动感地带、肥锅港式米线、吉祥馄饨、粤兴发茶餐厅、梦飨、罗森、L’ORÉAL HAIRCUT、同济大学主题邮局、潮汕粿条、学子书店、学子书店门楼、晨光文具。轮廓来自 OSM，两层由现场照片确认；门宽、高度和未标注铺位按照片估算。",
+   "refs": [
+    "osm",
+    "marketMap"
+   ],
+   "center": [
+    294.85,
+    279.61
+   ],
+   "area": 1193.49,
+   "size": [
+    91.6,
+    25.92
+   ],
+   "osmName": "",
+   "geometrySource": "https://www.openstreetmap.org/way/266233212",
+   "surface": "两层商业街、内退玻璃店面、灰砖骑楼柱、二层露台及深色廊架",
+   "id": "way-266233212",
+   "position": [
+    294.85,
+    0,
+    -279.61
+   ],
+   "model": "buildings/way-266233212.glb",
+   "shops": [
+    "动感地带",
+    "肥锅港式米线",
+    "吉祥馄饨",
+    "粤兴发茶餐厅",
+    "梦飨",
+    "罗森",
+    "L’ORÉAL HAIRCUT",
+    "同济大学主题邮局",
+    "潮汕粿条",
+    "学子书店",
+    "学子书店门楼",
+    "晨光文具"
+   ],
+   "facadeDescription": "贴砖柱、门头灯箱、百叶和挑梁；按现场照片重建。"
+  },
+  {
+   "oid": "way/266233217",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    393.01,
+    294.23
+   ],
+   "area": 56.03,
+   "size": [
+    7.52,
+    7.46
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/266233217",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266233217",
+   "position": [
+    393.01,
+    0,
+    -294.23
+   ],
+   "model": "buildings/way-266233217.glb"
+  },
+  {
+   "oid": "way/266345018",
+   "name": "同济大学风洞中心",
+   "style": "windlab",
+   "height": 17.3,
+   "levels": 4,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -248.38,
+    625.75
+   ],
+   "area": 9883.53,
+   "size": [
+    150.33,
+    115.6
+   ],
+   "rs": {
+    "median": 17.3,
+    "n": 97,
+    "pixels": 97,
+    "q25": 16.5,
+    "q75": 18.7
+   },
+   "osmName": "同济大学风洞中心",
+   "geometrySource": "https://www.openstreetmap.org/way/266345018",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266345018",
+   "position": [
+    -248.38,
+    0,
+    -625.75
+   ],
+   "model": "buildings/way-266345018.glb"
+  },
+  {
+   "oid": "way/266345019",
+   "name": "同济新能源工程实验中心",
+   "style": "industrial",
+   "height": 18.6,
+   "levels": 4,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -104.76,
+    607.85
+   ],
+   "area": 5825.25,
+   "size": [
+    102.24,
+    61.41
+   ],
+   "rs": {
+    "median": 18.6,
+    "n": 55,
+    "pixels": 59,
+    "q25": 17.5,
+    "q75": 19
+   },
+   "osmName": "同济新能源工程实验中心",
+   "geometrySource": "https://www.openstreetmap.org/way/266345019",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-266345019",
+   "position": [
+    -104.76,
+    0,
+    -607.85
+   ],
+   "model": "buildings/way-266345019.glb"
+  },
+  {
+   "oid": "way/303454714",
+   "name": "磁悬浮试验中心",
+   "style": "industrial",
+   "height": 20.9,
+   "levels": 5,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -653.3,
+    491.43
+   ],
+   "area": 2488.04,
+   "size": [
+    96.49,
+    25.82
+   ],
+   "rs": {
+    "median": 20.9,
+    "n": 23,
+    "pixels": 23,
+    "q25": 19.7,
+    "q75": 21.4
+   },
+   "osmName": "磁悬浮试验中心",
+   "geometrySource": "https://www.openstreetmap.org/way/303454714",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-303454714",
+   "position": [
+    -653.3,
+    0,
+    -491.43
+   ],
+   "model": "buildings/way-303454714.glb"
+  },
+  {
+   "oid": "way/303455672",
+   "name": "同济新能源工程研究中心",
+   "style": "academic",
+   "height": 23.6,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -22.01,
+    576.81
+   ],
+   "area": 2726.77,
+   "size": [
+    96.7,
+    48.04
+   ],
+   "rs": {
+    "median": 23.6,
+    "n": 27,
+    "pixels": 27,
+    "q25": 22.6,
+    "q75": 23.8
+   },
+   "osmName": "同济新能源工程研究中心",
+   "geometrySource": "https://www.openstreetmap.org/way/303455672",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-303455672",
+   "position": [
+    -22.01,
+    0,
+    -576.81
+   ],
+   "model": "buildings/way-303455672.glb"
+  },
+  {
+   "oid": "way/368398620",
+   "name": "迩楼",
+   "style": "academic",
+   "height": 25,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    223.99,
+    -28.11
+   ],
+   "area": 3034.68,
+   "size": [
+    97.11,
+    32.05
+   ],
+   "rs": {
+    "median": 25,
+    "n": 30,
+    "pixels": 30,
+    "q25": 24.3,
+    "q75": 25.6
+   },
+   "facadeKey": "teach",
+   "photoKey": "lib2",
+   "facadeDescription": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "osmName": "迩楼（E楼）",
+   "geometrySource": "https://www.openstreetmap.org/way/368398620",
+   "surface": "图书馆俯拍的教学组团：浅色实墙、成带开窗与山墙按组团归纳。窗框细节、各楼背立面推定。",
+   "id": "way-368398620",
+   "position": [
+    223.99,
+    0,
+    28.11
+   ],
+   "model": "buildings/way-368398620.glb"
+  },
+  {
+   "oid": "way/384611959",
+   "name": "友园19号楼",
+   "style": "dorm",
+   "height": 19.47,
+   "levels": 6,
+   "grade": "公开层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "https://www.zhuangxiuzhaobiao.cn/news-281dd7976016fd4e3dd581480f315346/",
+    "res21"
+   ],
+   "center": [
+    541.72,
+    581.99
+   ],
+   "area": 1349.06,
+   "size": [
+    64.16,
+    21.05
+   ],
+   "rs": {
+    "median": 23.4,
+    "n": 15,
+    "pixels": 15,
+    "q25": 23.1,
+    "q75": 23.8
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园19号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/384611959",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-384611959",
+   "position": [
+    541.72,
+    0,
+    -581.99
+   ],
+   "model": "buildings/way-384611959.glb"
+  },
+  {
+   "oid": "way/384611960",
+   "name": "友园20号楼",
+   "style": "dorm",
+   "height": 22.59,
+   "levels": 7,
+   "grade": "公开层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "https://www.zhuangxiuzhaobiao.cn/news-281dd7976016fd4e3dd581480f315346/",
+    "res21"
+   ],
+   "center": [
+    541.47,
+    623.8
+   ],
+   "area": 1543.18,
+   "size": [
+    79.11,
+    19.53
+   ],
+   "rs": {
+    "median": 22.9,
+    "n": 15,
+    "pixels": 16,
+    "q25": 22.2,
+    "q75": 23.5
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园20号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/384611960",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-384611960",
+   "position": [
+    541.47,
+    0,
+    -623.8
+   ],
+   "model": "buildings/way-384611960.glb"
+  },
+  {
+   "oid": "way/384611961",
+   "name": "友园18号楼",
+   "style": "dorm",
+   "height": 18.9,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    407.04,
+    691.97
+   ],
+   "area": 1152.31,
+   "size": [
+    53.45,
+    38.3
+   ],
+   "rs": {
+    "median": 18.9,
+    "n": 13,
+    "pixels": 13,
+    "q25": 18.3,
+    "q75": 19.2
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园18号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/384611961",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-384611961",
+   "position": [
+    407.04,
+    0,
+    -691.97
+   ],
+   "model": "buildings/way-384611961.glb"
+  },
+  {
+   "oid": "way/384611962",
+   "name": "友园17号楼",
+   "style": "dorm",
+   "height": 20.3,
+   "levels": 6,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    411.11,
+    651.85
+   ],
+   "area": 1344.58,
+   "size": [
+    68.63,
+    37.57
+   ],
+   "rs": {
+    "median": 20.3,
+    "n": 15,
+    "pixels": 15,
+    "q25": 19.5,
+    "q75": 20.6
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园17号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/384611962",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-384611962",
+   "position": [
+    411.11,
+    0,
+    -651.85
+   ],
+   "model": "buildings/way-384611962.glb"
+  },
+  {
+   "oid": "way/384611963",
+   "name": "友园16号楼",
+   "style": "dorm",
+   "height": 22.4,
+   "levels": 7,
+   "grade": "遥感估高",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    414.76,
+    613.02
+   ],
+   "area": 1665.14,
+   "size": [
+    91.17,
+    18.27
+   ],
+   "rs": {
+    "median": 22.4,
+    "n": 17,
+    "pixels": 17,
+    "q25": 21.3,
+    "q75": 23
+   },
+   "facadeKey": "you",
+   "photoKey": "you2",
+   "facadeDescription": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "osmName": "友园16号楼",
+   "geometrySource": "https://www.openstreetmap.org/way/384611963",
+   "surface": "来自同济大学研究生会 2021 年友园组团实拍。粉白上层、粉红基座与山墙按组团归纳，细砂墙面由 ImageGen 合成，窗位推定。",
+   "id": "way-384611963",
+   "position": [
+    414.76,
+    0,
+    -613.02
+   ],
+   "model": "buildings/way-384611963.glb"
+  },
+  {
+   "oid": "way/384612822",
+   "name": "开物馆",
+   "style": "academic",
+   "height": 21,
+   "levels": 7,
+   "grade": "地图标高",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -177.09,
+    469.97
+   ],
+   "area": 5661.24,
+   "size": [
+    125.93,
+    76.18
+   ],
+   "rs": {
+    "median": 22.8,
+    "n": 57,
+    "pixels": 57,
+    "q25": 22.2,
+    "q75": 23.3
+   },
+   "osmName": "开物馆（机械与能源工程学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/384612822",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-384612822",
+   "position": [
+    -177.09,
+    0,
+    -469.97
+   ],
+   "model": "buildings/way-384612822.glb"
+  },
+  {
+   "oid": "way/384612823",
+   "name": "德才馆",
+   "style": "academic",
+   "height": 22,
+   "levels": 7,
+   "grade": "地图标高",
+   "note": "",
+   "refs": [
+    "osm",
+    "walk25"
+   ],
+   "center": [
+    -259.66,
+    364.57
+   ],
+   "area": 4750.4,
+   "size": [
+    127.7,
+    70.15
+   ],
+   "rs": {
+    "median": 22.8,
+    "n": 46,
+    "pixels": 46,
+    "q25": 21.7,
+    "q75": 23.9
+   },
+   "facadeKey": "dec",
+   "photoKey": "decai",
+   "facadeDescription": "临街外景取样。长翼的棕色窗间带与灰色实体端墙分别铺设，首层另设深色窗带，背面开窗推定。",
+   "osmName": "德才馆（材料科学与工程学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/384612823",
+   "surface": "临街外景取样。长翼的棕色窗间带与灰色实体端墙分别铺设，首层另设深色窗带，背面开窗推定。",
+   "id": "way-384612823",
+   "position": [
+    -259.66,
+    0,
+    -364.57
+   ],
+   "model": "buildings/way-384612823.glb"
+  },
+  {
+   "oid": "way/384612824",
+   "name": "宁远馆",
+   "style": "windoffice",
+   "height": 18.8,
+   "levels": 4,
+   "grade": "校方高度",
+   "note": "基建处所载总高 18.8 m。2021 年修缮公告载 17.4 m。资料中同为 2008 年建成、12,831 ㎡、地上四层。",
+   "refs": [
+    "osm",
+    "wind",
+    "wind2"
+   ],
+   "center": [
+    -314.34,
+    494.78
+   ],
+   "area": 4834.5,
+   "size": [
+    93.35,
+    88.47
+   ],
+   "rs": {
+    "median": 23,
+    "n": 52,
+    "pixels": 52,
+    "q25": 22.3,
+    "q75": 23.9
+   },
+   "facadeKey": "wind",
+   "photoKey": "wind2",
+   "facadeDescription": "基建处外景取样。主翼暖色墙面与窄竖窗使用新纹理，屋檐与上层条窗分开表现。",
+   "osmName": "宁远馆（汽车学院）",
+   "geometrySource": "https://www.openstreetmap.org/way/384612824",
+   "surface": "基建处外景取样。主翼暖色墙面与窄竖窗使用新纹理，屋檐与上层条窗分开表现。",
+   "id": "way-384612824",
+   "position": [
+    -314.34,
+    0,
+    -494.78
+   ],
+   "model": "buildings/way-384612824.glb"
+  },
+  {
+   "oid": "way/384792927",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    100.12,
+    206.15
+   ],
+   "area": 50.87,
+   "size": [
+    11.54,
+    4.44
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/384792927",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-384792927",
+   "position": [
+    100.12,
+    0,
+    -206.15
+   ],
+   "model": "buildings/way-384792927.glb"
+  },
+  {
+   "oid": "way/384792928",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    75.17,
+    170.91
+   ],
+   "area": 99.93,
+   "size": [
+    15.43,
+    6.6
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/384792928",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-384792928",
+   "position": [
+    75.17,
+    0,
+    -170.91
+   ],
+   "model": "buildings/way-384792928.glb"
+  },
+  {
+   "oid": "way/384792929",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    152.96,
+    172.75
+   ],
+   "area": 294.04,
+   "size": [
+    30.86,
+    9.63
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/384792929",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-384792929",
+   "position": [
+    152.96,
+    0,
+    -172.75
+   ],
+   "model": "buildings/way-384792929.glb"
+  },
+  {
+   "oid": "way/384792930",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    125.46,
+    133.56
+   ],
+   "area": 241.42,
+   "size": [
+    28.76,
+    8.57
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/384792930",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-384792930",
+   "position": [
+    125.46,
+    0,
+    -133.56
+   ],
+   "model": "buildings/way-384792930.glb"
+  },
+  {
+   "oid": "way/479430618",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -517.35,
+    636.78
+   ],
+   "area": 208.61,
+   "size": [
+    21.22,
+    9.86
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/479430618",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-479430618",
+   "position": [
+    -517.35,
+    0,
+    -636.78
+   ],
+   "model": "buildings/way-479430618.glb"
+  },
+  {
+   "oid": "way/628240638",
+   "name": "嘉定校区图书馆",
+   "style": "library",
+   "height": 67.3,
+   "levels": 12,
+   "grade": "校方高度",
+   "note": "基建处记载总高 67.3 m、地上 12 层。馆方记载 65.1 m、地上 14 层。中央空调改造公告另载建筑高度 62.9 m、地上 12 层。玻璃主立面依据实景照片进行透视校正。 东侧入口平台按校方公布的 25 m 宽制作。东南角设开顶庭院，庭院尺寸与平台进深为近似。",
+   "refs": [
+    "osm",
+    "lib",
+    "lib2",
+    "lib3",
+    "walk25"
+   ],
+   "center": [
+    -187.04,
+    231.51
+   ],
+   "area": 2801.54,
+   "size": [
+    54.58,
+    52.5
+   ],
+   "rs": {
+    "median": 32.4,
+    "n": 27,
+    "pixels": 27,
+    "q25": 32,
+    "q75": 32.8
+   },
+   "roofCourt": [
+    [
+     -180.16,
+     196.382
+    ],
+    [
+     -175.745,
+     202.994
+    ],
+    [
+     -181.755,
+     206.866
+    ],
+    [
+     -186.17,
+     200.255
+    ]
+   ],
+   "entryDeck": [
+    [
+     -172.119,
+     206.605
+    ],
+    [
+     -168.387,
+     204.2
+    ],
+    [
+     -154.504,
+     224.991
+    ],
+    [
+     -158.236,
+     227.396
+    ]
+   ],
+   "facadeKey": "lib",
+   "photoKey": "lib1",
+   "facadeDescription": "正立面玻璃网格与侧面暖色条板分别取自校区外景，经透视校正。下部被树木遮挡，背面与底层按同材质延展。",
+   "osmName": "同济大学嘉定校区图书馆",
+   "geometrySource": "https://www.openstreetmap.org/way/628240638",
+   "surface": "正立面玻璃网格与侧面暖色条板分别取自校区外景，经透视校正。下部被树木遮挡，背面与底层按同材质延展。",
+   "id": "library",
+   "position": [
+    -187.04,
+    0,
+    -231.51
+   ],
+   "model": "buildings/library.glb"
+  },
+  {
+   "oid": "way/697909729",
+   "name": "朋园5号公寓",
+   "style": "dorm",
+   "height": 31.95,
+   "levels": 10,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    460.49,
+    -4.01
+   ],
+   "area": 268.76,
+   "size": [
+    28.78,
+    9.73
+   ],
+   "rs": null,
+   "facadeKey": "peng",
+   "photoKey": "peng",
+   "facadeDescription": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "osmName": "朋园5号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/697909729",
+   "surface": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "id": "way-697909729",
+   "position": [
+    460.49,
+    0,
+    4.01
+   ],
+   "model": "buildings/way-697909729.glb"
+  },
+  {
+   "oid": "way/697909730",
+   "name": "朋园4号公寓",
+   "style": "dorm",
+   "height": 19.47,
+   "levels": 6,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    531.16,
+    -60.12
+   ],
+   "area": 1373.73,
+   "size": [
+    106.91,
+    14.13
+   ],
+   "rs": {
+    "median": 21.5,
+    "n": 13,
+    "pixels": 13,
+    "q25": 21.1,
+    "q75": 23.7
+   },
+   "facadeKey": "peng",
+   "photoKey": "peng",
+   "facadeDescription": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "osmName": "朋园4号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/697909730",
+   "surface": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "id": "way-697909730",
+   "position": [
+    531.16,
+    0,
+    60.12
+   ],
+   "model": "buildings/way-697909730.glb"
+  },
+  {
+   "oid": "way/697909731",
+   "name": "朋园1号公寓",
+   "style": "dorm",
+   "height": 19.47,
+   "levels": 6,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    444.78,
+    -49.8
+   ],
+   "area": 971.43,
+   "size": [
+    66.64,
+    16.22
+   ],
+   "rs": {
+    "median": 24.3,
+    "n": 11,
+    "pixels": 11,
+    "q25": 24,
+    "q75": 24.5
+   },
+   "facadeKey": "peng",
+   "photoKey": "peng",
+   "facadeDescription": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "osmName": "朋园1号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/697909731",
+   "surface": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "id": "way-697909731",
+   "position": [
+    444.78,
+    0,
+    49.8
+   ],
+   "model": "buildings/way-697909731.glb"
+  },
+  {
+   "oid": "way/697909732",
+   "name": "朋园3号公寓",
+   "style": "dorm",
+   "height": 19.47,
+   "levels": 6,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    521.66,
+    -101.34
+   ],
+   "area": 1043.94,
+   "size": [
+    78.35,
+    13.98
+   ],
+   "rs": {
+    "median": 22.3,
+    "n": 10,
+    "pixels": 11,
+    "q25": 21.7,
+    "q75": 22.9
+   },
+   "facadeKey": "peng",
+   "photoKey": "peng",
+   "facadeDescription": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "osmName": "朋园3号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/697909732",
+   "surface": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "id": "way-697909732",
+   "position": [
+    521.66,
+    0,
+    101.34
+   ],
+   "model": "buildings/way-697909732.glb"
+  },
+  {
+   "oid": "way/697909733",
+   "name": "朋园2号公寓",
+   "style": "dorm",
+   "height": 19.47,
+   "levels": 6,
+   "grade": "地图层数换算",
+   "note": "",
+   "refs": [
+    "osm",
+    "res21"
+   ],
+   "center": [
+    439.15,
+    -97.73
+   ],
+   "area": 1466.2,
+   "size": [
+    110.08,
+    22.59
+   ],
+   "rs": {
+    "median": 22.8,
+    "n": 14,
+    "pixels": 14,
+    "q25": 22.3,
+    "q75": 23.5
+   },
+   "facadeKey": "peng",
+   "photoKey": "peng",
+   "facadeDescription": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "osmName": "朋园2号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/697909733",
+   "surface": "2021 年朋园低层组团照片。砖红开窗面与浅色外廊分别取样，逐栋朝向和窗数推定。",
+   "id": "way-697909733",
+   "position": [
+    439.15,
+    0,
+    97.73
+   ],
+   "model": "buildings/way-697909733.glb"
+  },
+  {
+   "oid": "way/703847709",
+   "name": "校园附属建筑",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    -698.42,
+    727.42
+   ],
+   "area": 105.14,
+   "size": [
+    11.65,
+    9.06
+   ],
+   "rs": null,
+   "osmName": "校园附属建筑",
+   "geometrySource": "https://www.openstreetmap.org/way/703847709",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-703847709",
+   "position": [
+    -698.42,
+    0,
+    -727.42
+   ],
+   "model": "buildings/way-703847709.glb"
+  },
+  {
+   "oid": "way/1456310339",
+   "name": "艺嘉楼",
+   "style": "activity",
+   "height": 40,
+   "levels": 8,
+   "grade": "校方高度",
+   "note": "校方资料载塔楼 40 m、裙房 12.7 m。裙楼用地图外轮廓，塔楼平面按校图比例近似。",
+   "refs": [
+    "osm",
+    "new",
+    "artcenter",
+    "walk25",
+    "yijiaDesign"
+   ],
+   "center": [
+    285.58,
+    -105.99
+   ],
+   "area": 6183.18,
+   "size": [
+    84.34,
+    74.32
+   ],
+   "rs": null,
+   "facadeKey": "yi",
+   "photoKey": "yijia",
+   "facadeDescription": "近景实拍与设计方项目摄影。按塔楼、裙房和首层分开建模；玻璃取样，竖向构件有实际几何深度。背面分格和构件尺寸推定。",
+   "osmName": "艺嘉楼（学生活动中心）",
+   "geometrySource": "https://www.openstreetmap.org/way/1456310339",
+   "surface": "近景实拍与设计方项目摄影。按塔楼、裙房和首层分开建模；玻璃取样，竖向构件有实际几何深度。背面分格和构件尺寸推定。",
+   "id": "way-1456310339",
+   "position": [
+    285.58,
+    0,
+    105.99
+   ],
+   "model": "buildings/way-1456310339.glb"
+  },
+  {
+   "oid": "way/1456414426",
+   "name": "菜鸟驿站",
+   "style": "academic",
+   "height": 16.95,
+   "levels": 4,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    480.65,
+    297.42
+   ],
+   "area": 1305.02,
+   "size": [
+    62.85,
+    21.07
+   ],
+   "rs": null,
+   "osmName": "菜鸟驿站",
+   "geometrySource": "https://www.openstreetmap.org/way/1456414426",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1456414426",
+   "position": [
+    480.65,
+    0,
+    -297.42
+   ],
+   "model": "buildings/way-1456414426.glb"
+  },
+  {
+   "oid": "way/1456432428",
+   "name": "嘉定同济体育中心",
+   "style": "sports",
+   "height": 19.35,
+   "levels": 2,
+   "grade": "校方高度",
+   "note": "按修缮公告的结构最高点 19.35 m。交付报道另载建筑高度 19.7 m。主馆采用单曲面屋盖。",
+   "refs": [
+    "osm",
+    "sport",
+    "sport2",
+    "sportsroof",
+    "walk25"
+   ],
+   "center": [
+    168.94,
+    621.71
+   ],
+   "area": 8888.64,
+   "size": [
+    114.86,
+    106.31
+   ],
+   "rs": {
+    "median": 15.1,
+    "n": 91,
+    "pixels": 91,
+    "q25": 13.8,
+    "q75": 16.6
+   },
+   "facadeKey": "stadium",
+   "photoKey": "sport",
+   "facadeDescription": "入口上方的白色金属网格与分格面板经透视校正。仅对围护立面复用，阶梯图案未作为立面纹理。",
+   "osmName": "嘉定同济体育中心",
+   "geometrySource": "https://www.openstreetmap.org/way/1456432428",
+   "surface": "入口上方的白色金属网格与分格面板经透视校正。仅对围护立面复用，阶梯图案未作为立面纹理。",
+   "id": "way-1456432428",
+   "position": [
+    168.94,
+    0,
+    -621.71
+   ],
+   "model": "buildings/way-1456432428.glb"
+  },
+  {
+   "oid": "way/1456440740",
+   "name": "嘉定校区体育教学部",
+   "style": "service",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    129.59,
+    509.61
+   ],
+   "area": 247.17,
+   "size": [
+    19.34,
+    12.92
+   ],
+   "rs": null,
+   "osmName": "嘉定校区体育教学部",
+   "geometrySource": "https://www.openstreetmap.org/way/1456440740",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1456440740",
+   "position": [
+    129.59,
+    0,
+    -509.61
+   ],
+   "model": "buildings/way-1456440740.glb"
+  },
+  {
+   "oid": "way/1456440746",
+   "name": "同济大学嘉定校区小别墅",
+   "style": "house",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    329.84,
+    -573.75
+   ],
+   "area": 260.65,
+   "size": [
+    18,
+    16.75
+   ],
+   "rs": null,
+   "osmName": "同济大学嘉定校区小别墅",
+   "geometrySource": "https://www.openstreetmap.org/way/1456440746",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1456440746",
+   "position": [
+    329.84,
+    0,
+    573.75
+   ],
+   "model": "buildings/way-1456440746.glb"
+  },
+  {
+   "oid": "way/1456440747",
+   "name": "校园住宅",
+   "style": "house",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    297.99,
+    -572.15
+   ],
+   "area": 221.79,
+   "size": [
+    15.71,
+    14.77
+   ],
+   "rs": null,
+   "osmName": "校园住宅",
+   "geometrySource": "https://www.openstreetmap.org/way/1456440747",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1456440747",
+   "position": [
+    297.99,
+    0,
+    572.15
+   ],
+   "model": "buildings/way-1456440747.glb"
+  },
+  {
+   "oid": "way/1456440748",
+   "name": "校园住宅",
+   "style": "house",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    336.17,
+    -544.32
+   ],
+   "area": 122.2,
+   "size": [
+    12.2,
+    10.6
+   ],
+   "rs": null,
+   "osmName": "校园住宅",
+   "geometrySource": "https://www.openstreetmap.org/way/1456440748",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1456440748",
+   "position": [
+    336.17,
+    0,
+    544.32
+   ],
+   "model": "buildings/way-1456440748.glb"
+  },
+  {
+   "oid": "way/1456440749",
+   "name": "校园住宅",
+   "style": "house",
+   "height": 4.8,
+   "levels": 1,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    290.48,
+    -546.6
+   ],
+   "area": 108.76,
+   "size": [
+    10.88,
+    10.46
+   ],
+   "rs": null,
+   "osmName": "校园住宅",
+   "geometrySource": "https://www.openstreetmap.org/way/1456440749",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1456440749",
+   "position": [
+    290.48,
+    0,
+    546.6
+   ],
+   "model": "buildings/way-1456440749.glb"
+  },
+  {
+   "oid": "way/1459780531",
+   "name": "致臻楼",
+   "style": "innovation",
+   "height": 23.95,
+   "levels": 5,
+   "grade": "校方高度",
+   "note": "学校公布的设计高度为 23.95 m、地上五层。开窗与屋顶细部为外观近似。 两处采光庭院按校区地图近似定位。",
+   "refs": [
+    "osm",
+    "new"
+   ],
+   "center": [
+    -371.63,
+    403.94
+   ],
+   "area": 7667.25,
+   "size": [
+    92.32,
+    84.82
+   ],
+   "rs": {
+    "median": 20.2,
+    "n": 75,
+    "pixels": 78,
+    "q25": 19.1,
+    "q75": 21.3
+   },
+   "osmName": "致臻楼（工程实践教育中心）",
+   "geometrySource": "https://www.openstreetmap.org/way/1459780531",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1459780531",
+   "position": [
+    -371.63,
+    0,
+    -403.94
+   ],
+   "model": "buildings/way-1459780531.glb"
+  },
+  {
+   "oid": "way/1459780532",
+   "name": "多灾害防控工程馆",
+   "style": "disaster",
+   "height": 24,
+   "levels": 2,
+   "grade": "类型估算",
+   "note": "按设计资料表现错动的体块与金属外壳，建筑高度待复核。",
+   "refs": [
+    "osm",
+    "disaster"
+   ],
+   "center": [
+    -475.92,
+    509.09
+   ],
+   "area": 5952.54,
+   "size": [
+    104.69,
+    64.68
+   ],
+   "rs": null,
+   "osmName": "多灾害防控工程馆",
+   "geometrySource": "https://www.openstreetmap.org/way/1459780532",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1459780532",
+   "position": [
+    -475.92,
+    0,
+    -509.09
+   ],
+   "model": "buildings/way-1459780532.glb"
+  },
+  {
+   "oid": "way/1540669968",
+   "name": "朋园6号公寓",
+   "style": "newdorm",
+   "height": 53.79,
+   "levels": 17,
+   "grade": "地图层数换算",
+   "note": "整项学生社区公布高度为 63.85 m，未见逐栋高度表。",
+   "refs": [
+    "osm",
+    "community"
+   ],
+   "center": [
+    601.95,
+    -121.84
+   ],
+   "area": 1223.51,
+   "size": [
+    54.58,
+    24.21
+   ],
+   "rs": null,
+   "osmName": "朋园6号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/1540669968",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1540669968",
+   "position": [
+    601.95,
+    0,
+    121.84
+   ],
+   "model": "buildings/way-1540669968.glb"
+  },
+  {
+   "oid": "way/1540669969",
+   "name": "朋园7号公寓",
+   "style": "newdorm",
+   "height": 52,
+   "levels": 16,
+   "grade": "类型估算",
+   "note": "整项学生社区公布高度为 63.85 m，未见逐栋高度表。 按同组楼体估算，可替换。",
+   "refs": [
+    "osm",
+    "community"
+   ],
+   "center": [
+    632.28,
+    -183.97
+   ],
+   "area": 1631.14,
+   "size": [
+    59.69,
+    28.15
+   ],
+   "rs": null,
+   "osmName": "朋园7号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/1540669969",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1540669969",
+   "position": [
+    632.28,
+    0,
+    183.97
+   ],
+   "model": "buildings/way-1540669969.glb"
+  },
+  {
+   "oid": "way/1540669970",
+   "name": "朋园8号公寓",
+   "style": "newdorm",
+   "height": 52,
+   "levels": 16,
+   "grade": "类型估算",
+   "note": "整项学生社区公布高度为 63.85 m，未见逐栋高度表。 按同组楼体估算，可替换。",
+   "refs": [
+    "osm",
+    "community"
+   ],
+   "center": [
+    640.22,
+    -259.35
+   ],
+   "area": 1321.84,
+   "size": [
+    52.88,
+    25.71
+   ],
+   "rs": {
+    "median": 17,
+    "n": 10,
+    "pixels": 13,
+    "q25": 16.4,
+    "q75": 17.9
+   },
+   "osmName": "朋园8号公寓",
+   "geometrySource": "https://www.openstreetmap.org/way/1540669970",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1540669970",
+   "position": [
+    640.22,
+    0,
+    259.35
+   ],
+   "model": "buildings/way-1540669970.glb"
+  },
+  {
+   "oid": "way/1560972528",
+   "name": "夏菽苑食堂",
+   "style": "canteen",
+   "height": 8.85,
+   "levels": 2,
+   "grade": "类型估算",
+   "note": "",
+   "refs": [
+    "osm"
+   ],
+   "center": [
+    640.01,
+    -171.79
+   ],
+   "area": 4347.39,
+   "size": [
+    83.26,
+    57.09
+   ],
+   "rs": null,
+   "osmName": "夏菽苑食堂",
+   "geometrySource": "https://www.openstreetmap.org/way/1560972528",
+   "surface": "按建筑类型重建的材质和细部",
+   "id": "way-1560972528",
+   "position": [
+    640.01,
+    0,
+    171.79
+   ],
+   "model": "buildings/way-1560972528.glb"
+  },
+  {
+   "id": "campus-clinic",
+   "name": "嘉定校区校医院",
+   "oid": "campus-clinic",
+   "position": [
+    96,
+    0,
+    -397
+   ],
+   "center": [
+    96,
+    397
+   ],
+   "height": 10.03,
+   "size": [
+    25.5,
+    16.6
+   ],
+   "area": 423.3,
+   "levels": 2,
+   "style": "service",
+   "grade": "照片比例估算",
+   "aliases": [
+    "校医院",
+    "医院",
+    "医务室"
+   ],
+   "refs": [
+    "clinic"
+   ],
+   "note": "按现场圈图定位于操场西侧、河岸与球场之间。两层洋房形制和红十字按现场描述，屋顶、开窗及尺寸为估算。",
+   "surface": "按现场圈图定位于操场西侧、河岸与球场之间。两层洋房形制和红十字按现场描述，屋顶、开窗及尺寸为估算。",
+   "facadeDescription": "按现场圈图定位于操场西侧、河岸与球场之间。两层洋房形制和红十字按现场描述，屋顶、开窗及尺寸为估算。",
+   "model": "buildings/campus-clinic.glb"
+  },
+  {
+   "id": "ceremonial-flags",
+   "name": "校前区旗杆",
+   "oid": "ceremonial-flags",
+   "position": [
+    -65.7,
+    0,
+    103.92
+   ],
+   "center": [
+    -65.7,
+    -103.92
+   ],
+   "height": 12.8,
+   "size": [
+    11.8,
+    2.7
+   ],
+   "area": 31.860000000000003,
+   "levels": 0,
+   "style": "landmark",
+   "grade": "照片比例估算",
+   "aliases": [
+    "三根旗杆",
+    "升旗台",
+    "国旗",
+    "校旗"
+   ],
+   "refs": [],
+   "note": "同德楼与济人楼之间的三杆旗台。国旗居中，校旗采用简化字样，第三杆暂空。",
+   "surface": "同德楼与济人楼之间的三杆旗台。国旗居中，校旗采用简化字样，第三杆暂空。",
+   "facadeDescription": "同德楼与济人楼之间的三杆旗台。国旗居中，校旗采用简化字样，第三杆暂空。",
+   "model": "buildings/ceremonial-flags.glb"
+  },
+  {
+   "id": "gate-stone",
+   "name": "南门校名石",
+   "oid": "gate-stone",
+   "position": [
+    -147.1,
+    0,
+    229.75
+   ],
+   "center": [
+    -147.1,
+    -229.75
+   ],
+   "height": 5.16,
+   "size": [
+    21,
+    21
+   ],
+   "area": 441,
+   "levels": 0,
+   "style": "landmark",
+   "grade": "照片比例估算",
+   "aliases": [
+    "正门石头",
+    "同济大学校名石",
+    "景观石"
+   ],
+   "refs": [],
+   "note": "按正门现场照片还原斜顶独石、浅色刻字面和环形低花坛。",
+   "surface": "按正门现场照片还原斜顶独石、浅色刻字面和环形低花坛。",
+   "facadeDescription": "按正门现场照片还原斜顶独石、浅色刻字面和环形低花坛。",
+   "model": "buildings/gate-stone.glb"
+  },
+  {
+   "id": "south-gate",
+   "name": "嘉定校区正门",
+   "oid": "south-gate",
+   "position": [
+    -194,
+    0,
+    291.5
+   ],
+   "center": [
+    -194,
+    -291.5
+   ],
+   "height": 5.4,
+   "size": [
+    52.3,
+    7.5
+   ],
+   "area": 392.25,
+   "levels": 1,
+   "style": "gate",
+   "grade": "照片比例估算",
+   "aliases": [
+    "南门",
+    "正门",
+    "校门"
+   ],
+   "refs": [],
+   "note": "按正门街景还原两侧红褐色低门房、白色构架与蓝色雨棚。位置对齐南入口道路中线，尺寸按照片估算。",
+   "surface": "按正门街景还原两侧红褐色低门房、白色构架与蓝色雨棚。位置对齐南入口道路中线，尺寸按照片估算。",
+   "facadeDescription": "按正门街景还原两侧红褐色低门房、白色构架与蓝色雨棚。位置对齐南入口道路中线，尺寸按照片估算。",
+   "model": "buildings/south-gate.glb"
+  }
+ ]
+}

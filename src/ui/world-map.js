@@ -1,0 +1,73 @@
+import {Vector3} from 'three'
+import {command,keyName,editing} from './keymap.js'
+
+const points=[
+  ['正门校名石',-187,281,-.67],['仰望星空',98,-143,-.64],['田径场',195,-414,2.5],
+  ['满天星广场',286,-294,2.22],['友园四号楼商铺',379,-286,-2.7],
+]
+export function bindWorldMap(viewer,nav){
+  const panel=document.getElementById('spawnPanel'),list=document.getElementById('spawnList')
+  const pins=document.getElementById('mapPins'),you=document.createElement('span')
+  const button=document.getElementById('worldMap'),title=panel.querySelector('h2')
+  you.className='mapYou';you.textContent='你';pins.append(you)
+  let session=null
+  function close(){
+    session=null;document.body.classList.remove('worldMap')
+    button.textContent='全图';viewer.renderer.domElement.focus({preventScroll:true})
+  }
+  function spawn(i){
+    close()
+    const [,x,z,heading]=points[i]
+    viewer.explorer.enterAt(new Vector3(x,.11,z),heading)
+    viewer.invalidate()
+  }
+  const marks=points.map(([label,x,z],i)=>{
+    const pin=document.createElement('button'),entry=document.createElement('button')
+    pin.className='mapPin';pin.textContent=String(i+1);pin.title=label;pin.setAttribute('aria-label',label)
+    entry.textContent=(i+1)+'　'+label
+    pin.onclick=entry.onclick=()=>spawn(i);pins.append(pin);list.append(entry)
+    return {pin,point:new Vector3(x,1,z)}
+  })
+  function open(initial=false){
+    session={view:nav.active,walking:viewer.explorer.active, initial,target:viewer.controls.target.clone(),
+      offset:viewer.camera.position.clone().sub(viewer.controls.target),fov:viewer.camera.fov,polar:viewer.controls.maxPolarAngle}
+    document.body.classList.add('worldMap')
+    for(const id of ['searchPanel','infoPanel','card'])document.getElementById(id).classList.add('hidden')
+    title.textContent=initial?'选择出生点':'校园全图'
+    button.textContent=initial?'从正门进入':'返回';you.hidden=!session.walking
+    nav.go('plan',false)
+    if(document.activeElement instanceof HTMLElement)document.activeElement.blur()
+  }
+  function toggle(){
+    if(!session){open();return}
+    const old=session
+    if(old.initial){spawn(0);return}
+    close()
+    if(old.walking)viewer.explorer.enter()
+    else{
+      nav.restore(old.view??'object')
+      viewer.controls.maxPolarAngle=old.polar;viewer.camera.fov=old.fov;viewer.camera.updateProjectionMatrix()
+      viewer.fly(old.target,old.offset,0)
+    }
+  }
+  button.onclick=toggle
+  document.addEventListener('keydown',e=>{
+    if(editing(e)||document.querySelector('dialog[open]')||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+    if(command(e.code)==='Tab'&&!e.repeat){if(session?.initial && e.code==='Tab')return;e.preventDefault();toggle();return}
+    if(session&&!e.repeat&&/^[1-5]$/.test(e.key)){e.preventDefault();spawn(+e.key-1)}
+  })
+  const projected=new Vector3()
+  function locate(el,p){
+    projected.copy(p).project(viewer.camera)
+    el.style.left=((projected.x+1)*50)+'%';el.style.top=((1-projected.y)*50)+'%'
+  }
+  viewer.onFrame(()=>{
+    if(!session)return
+    if(viewer.explorer.active||nav.active!=='plan'){close();return}
+    for(const m of marks)locate(m.pin,m.point)
+    if(session.walking)locate(you,viewer.explorer.position)
+  })
+  function hint(){button.title='全览地图（'+keyName('Tab')+'）'}
+  hint();document.addEventListener('campuskeys',hint)
+  return {open}
+}

@@ -1,0 +1,19 @@
+{
+  "name": "virtual-tongji-university",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "asset:build": "node tools/build-overview.mjs",
+    "build": "node tools/build-overview.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "meshoptimizer": "0.22.0",
+    "vite": "6.4.3"
+  }
+}
