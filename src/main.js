@@ -1,11 +1,12 @@
+import {bindRain} from './viewer/rain.js'
 import {indoorCollisions} from './campus/room-collision.js'
 import {mapPlaces} from './ui/place-labels.js'
 import {bindRadar} from './ui/radar.js'
 import {bindChannels} from './ui/channels.js'
 import {campusAudio} from './campus/audio.js'
-import {waterLevel,waterMask,animateWater} from './campus/water.js'
+import {createGround} from './campus/ground.js'
 import { createViewer } from './viewer/viewer.js'
-import { getCatalog, loadModel } from './campus/assets.js'
+import { getCatalog } from './campus/assets.js'
 import { createBuildings } from './campus/buildings.js'
 import { createForest } from './campus/vegetation.js'
 import { navigation } from './campus/navigation.js'
@@ -15,39 +16,35 @@ import { addCampusTraffic } from './campus/traffic.js'
 import { showStatus } from './ui/status.js'
 import { bindWorldMap } from './ui/world-map.js'
 import { addShops } from './campus/shops.js'
+import {addStorefronts} from './campus/storefronts.js'
+import {bindShopGuide} from './ui/shop-guide.js'
 import { eveningWalk } from './campus/evening-walk.js'
 import {addMarketPets} from './campus/market-pets.js'
+import {createCharacters} from './campus/characters.js'
+import {bindPlayerCharacter} from './campus/player-character.js'
+import {profile} from './campus/player-profile.js'
+import {saveVisits} from './campus/last-visit.js'
 import { campusAlbum } from './ui/album.js'
+import {bindMobileMenus} from './ui/mobile-layout.js'
 
 export async function start() {
   const catalogRequest = getCatalog()
   const viewer = createViewer(document.querySelector('#canvas'))
   campusAudio(viewer)
-  showStatus(viewer)
-  bindMovementSettings(viewer)
-  const groundRequest = Promise.all([loadModel('ground.glb'),loadModel('site-fittings.glb'),loadModel('basketball-fittings.glb'),loadModel('campus-amenities.glb')]).then(([model,fittings,courts,amenities]) => {
-    model.add(fittings,courts,amenities)
-    for(const name of ['桥面与栏杆','中央大道','南门拱形通道','操场铁护栏','篮球场围栏','篮球架','网球场围栏','健身器材','路牌立柱']){
-      model.getObjectByName(name)?.traverse(part=>{
-        if(part.isMesh)viewer.explorer.walls.addGeometry(part.geometry,part.position)
-      })
-    }
-    const water=model.getObjectByName('济海与校园水系')
-    const contains=waterMask(water.geometry)
-    water.position.y=waterLevel-water.geometry.attributes.position.getY(0)
-    viewer.explorer.setWater(contains)
-    const display = model.clone()
-    if (viewer.software) display.traverse(m => { if (m.isMesh) m.material = viewer.displayMaterial(m.material) })
-    animateWater(viewer,display.getObjectByName('济海与校园水系'),contains)
-    viewer.scene.add(display); viewer.invalidate(true); return model
-  })
+  const setConnection=showStatus(viewer)
+  bindRain(viewer)
+  const groundRequest = createGround(viewer)
   const catalog = await catalogRequest
   viewer.explorer.walls.setRooms(indoorCollisions(catalog.buildings))
   const nav = navigation(viewer, catalog)
+  bindMovementSettings(viewer,()=>nav.go('sky',false))
   const places=mapPlaces(catalog),worldMap=bindWorldMap(viewer,nav,places)
+  saveVisits(viewer,places)
   const shops=addShops(viewer,catalog.buildings.filter(b=>b.interiors?.length),catalog.buildings.filter(b=>b.entryHall))
+  const listShops=bindShopGuide(viewer,addStorefronts(viewer,catalog.buildings))
   let buildings, forest, forestRequest, treesVisible = true, gradeMode = false, pinned
   const ui = bindControls(viewer, catalog, nav, {
+    listShops,
     useDoor:shops.useDoor,
     pick: (x, y) => buildings?.pick(x, y),
     pin: id => { pinned = id; buildings?.pin(id) },
@@ -55,7 +52,8 @@ export async function start() {
     setGrades: value => { gradeMode = value; buildings?.setGrades(value) },
     exportAll: async () => {
       const { exportCampus } = await import('./campus/export.js')
-      await exportCampus(catalog, await groundRequest, await forestRequest)
+      const [ground, trees] = await Promise.all([groundRequest.then(layer => layer.fullModel()), getForest()])
+      await exportCampus(catalog, ground, trees)
     },
   })
   const query = new URLSearchParams(location.search)
@@ -98,28 +96,40 @@ export async function start() {
     })
   }
   const building = catalog.buildings.find(b => b.id === query.get('building'))
-  if (building) ui.select(building, false)
-  else if(query.get('view'))nav.go(query.get('view'),false)
-  else nav.go('plan',false)
+  function openLink(){
+    if(building)ui.select(building,false)
+    else nav.go(query.get('view')||'all',false)
+  }
+  nav.go('all',false)
   const buildingsRequest = createBuildings(viewer, catalog).then(layer => {
     buildings = layer; layer.pin(pinned); layer.setGrades(gradeMode)
   })
-  await Promise.all([groundRequest, buildingsRequest])
+  const [ground] = await Promise.all([groundRequest, buildingsRequest])
   viewer.explorer.setReady()
-  const street=eveningWalk(viewer,shops,worldMap)
-  const actors=addCampusTraffic(viewer,shops,street)
-  addMarketPets(viewer)
-  bindRadar(viewer,actors,places);bindChannels(viewer,actors)
-  campusAlbum(viewer,street,catalog)
-  forestRequest = createForest(viewer).then(layer => {
-    forest = layer; layer.setVisible(treesVisible); return layer
-  })
-  forestRequest.catch(error => console.warn('植被资源加载失败', error))
+  let storage
+  try{storage=window.localStorage}catch{}
+  const characters=createCharacters({storage})
+  const player=bindPlayerCharacter(characters,viewer,profile)
+  const street=eveningWalk(viewer,shops,worldMap,characters,player)
+  const actors=addCampusTraffic(viewer,shops,street,characters,player)
+  const pets=addMarketPets(viewer,characters,player)
+  bindRadar(viewer,actors,places);bindChannels(viewer,actors,street,pets,characters,setConnection)
+  const openCamera=campusAlbum(viewer,street,catalog)
+  bindMobileMenus(viewer,openCamera,ui.inspectAhead)
+  function getForest() {
+    return forestRequest ??= createForest(viewer).then(layer => {
+      forest = layer; layer.setVisible(treesVisible); return layer
+    }).catch(error => { forestRequest = null; throw error })
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    ground.enhance()
+    getForest().catch(error => console.warn('植被资源加载失败', error))
+  }))
   viewer.invalidate(true)
   if (import.meta.env.DEV) {
     // Live renderer counters for profiling the actual active camera in DevTools.
     window.campusStats = () => ({ ...viewer.renderer.info.render, ...viewer.renderer.info.memory,
       position: viewer.camera.position.toArray(), view: nav.active })
   }
-  return worldMap
+  return {...worldMap,openLink,aerial:nav.aerial}
 }

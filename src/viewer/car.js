@@ -1,6 +1,7 @@
 import {Box3,MathUtils,BoxGeometry,BufferAttribute,Color,CylinderGeometry,Group,Mesh,MeshLambertMaterial,Vector3} from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {body,place,touchesCircle} from './contacts.js'
+import {fadeNearCamera} from './near-camera-fade.js'
 
 export function fitSedan(model){
   const bounds=new Box3().setFromObject(model),size=bounds.getSize(new Vector3()),mid=bounds.getCenter(new Vector3())
@@ -14,6 +15,7 @@ export function fitSedan(model){
 
 export function carModel(loadSedan,invalidate=()=>{}){
   const car=new Group(),paint=new MeshLambertMaterial({vertexColors:true})
+  const exteriorPaint=fadeNearCamera(paint.clone())
   const shell=[],cabin=[]
   function add(parts,geo,color,x,y,z){
     const tint=new Color(color),rgb=new Float32Array(geo.attributes.position.count*3)
@@ -42,12 +44,13 @@ export function carModel(loadSedan,invalidate=()=>{}){
   add(cabin,new BoxGeometry(1.46,.69,.08).rotateX(-.49),glass,0,1.18,-.78)
   add(cabin,new BoxGeometry(1.48,.68,.08).rotateX(.48),glass,0,1.18,1.1)
   box(shell,trim,0,.96,-.59,1.52,.19,.33)
-  const roof=new Mesh(mergeGeometries(cabin),paint)
-  const fallback=new Mesh(mergeGeometries(shell),paint)
+  const roof=new Mesh(mergeGeometries(cabin),exteriorPaint)
+  const fallback=new Mesh(mergeGeometries(shell),exteriorPaint)
   car.add(fallback,roof);
   let sedan,requested=false,external=true
   const wheels=[]
   function visibility(){
+    fallback.material=external?exteriorPaint:paint
     fallback.visible=!sedan||!external
     roof.visible=!sedan&&external
     if(sedan)sedan.visible=external
@@ -78,15 +81,17 @@ export function campusCar(scene,walls,loadSedan,invalidate=()=>{}){
   let driving=false,speed=0,heading=0,travelHeading=0,steering=0,fuel=100,gear=1,rpm=850,reverseHold=0
   const ratios=[0,8.5,15,21,26,31]
   function chase(current,target,amount){return current+MathUtils.clamp(target-current,-amount,amount)}
-  function fits(x,y,z,angle){
-    const sin=Math.sin(angle),cos=Math.cos(angle),flat=walls.openRoad(x,z,y)
+  function fits(x,y,z,angle,flat=walls.openRoad(x,z,y)){
+    // Check the enclosing circle first. Only nearby actors, cars or doors need
+    // the five capsule probes. Static geometry and wheel heights remain exact.
+    const nearby=walls.dynamicBlocked(x,z,y+.17,y+1.58,hull.half+hull.r,parkedHit)
+    if(flat&&!nearby)return true
+    const sin=Math.sin(angle),cos=Math.cos(angle)
     for(const along of [-1.21,-.61,0,.61,1.21]){
       const cx=x+along*sin,cz=z+along*cos
-      if(flat){
-        if(walls.dynamicBlocked(cx,cz,y+.17,y+1.58,hull.r,parkedHit))return false
-        continue
-      }
-      if(walls.blocked(cx,cz,y+.17,y+1.58,hull.r,parkedHit))return false
+      if(nearby&&walls.dynamicBlocked(cx,cz,y+.17,y+1.58,hull.r,parkedHit))return false
+      if(flat)continue
+      if(walls.cameraBlocked(cx,cz,y+.17,y+1.58,hull.r))return false
       for(const side of [-.68,.68]){
         const floor=walls.floorAt(cx+side*cos,cz-side*sin,y+.26)
         if(floor<y-.46||floor>y+.23)return false
@@ -152,8 +157,9 @@ export function campusCar(scene,walls,loadSedan,invalidate=()=>{}){
     return depth
   }
   function driveTo(p,dx,dz,angle){
-    const x=p.x+dx,z=p.z+dz,y=walls.floorAt(x,z,p.y+.23)
-    if(Math.abs(y-p.y)>.23||!fits(x,y,z,angle))return false
+    const x=p.x+dx,z=p.z+dz,flat=walls.openRoad(x,z,p.y)
+    const y=flat?p.y:walls.floorAt(x,z,p.y+.23)
+    if(Math.abs(y-p.y)>.23||!fits(x,y,z,angle,flat))return false
     p.set(x,y,z);lastClear.copy(p);escapeDir=null;return true
   }
   function resolve(p,dx,dz,angle,dt){

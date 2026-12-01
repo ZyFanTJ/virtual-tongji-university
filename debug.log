@@ -40,3 +40,126 @@
 [1201/094930.485:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
 [1201/094930.532:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
 [1201/094930.542:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/171015.458:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171015.490:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/171015.600:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/171015.637:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/171217.300:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171217.331:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/171217.423:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/171217.451:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/171306.626:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171306.664:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/171306.755:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/171306.782:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/171311.643:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171321.657:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171341.767:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171537.561:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171537.588:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/171537.679:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/171537.714:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/171542.582:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171552.736:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171612.967:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171632.819:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/171632.889:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/171632.911:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/171633.044:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171638.409:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171650.477:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171713.928:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/171722.079:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/171730.760:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/173021.043:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173021.077:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/173021.169:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/173021.198:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/173026.063:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173027.659:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/173307.878:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173307.904:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/173307.950:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/173307.962:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/173404.660:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173404.689:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/173404.739:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/173404.753:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/173404.909:ERROR:gl_utils.cc(431)] [.WebGL-0x179c000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173404.977:ERROR:gl_utils.cc(431)] [.WebGL-0x179c000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173405.350:ERROR:gl_utils.cc(431)] [.WebGL-0x179c000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173405.672:ERROR:gl_utils.cc(431)] [.WebGL-0x179c000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[1201/173409.673:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173419.693:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173632.519:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173632.547:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/173632.598:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/173632.615:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/173632.775:ERROR:gl_utils.cc(431)] [.WebGL-0x71dc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173632.834:ERROR:gl_utils.cc(431)] [.WebGL-0x71dc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173633.006:ERROR:gl_utils.cc(431)] [.WebGL-0x71dc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173633.399:ERROR:gl_utils.cc(431)] [.WebGL-0x71dc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[1201/173637.532:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173647.546:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173949.463:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/173949.490:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/173949.540:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/173949.553:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/173949.696:ERROR:gl_utils.cc(431)] [.WebGL-0x59cc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173949.764:ERROR:gl_utils.cc(431)] [.WebGL-0x59cc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173950.129:ERROR:gl_utils.cc(431)] [.WebGL-0x59cc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[1201/173950.430:ERROR:gl_utils.cc(431)] [.WebGL-0x59cc000dea00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[1201/173954.479:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/174004.489:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/174024.492:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/192831.324:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/192831.358:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/192831.453:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/192831.481:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/192836.328:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/192842.693:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/195501.275:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/195501.304:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/195501.348:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/195501.361:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/195620.778:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/195620.805:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/195620.861:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/195620.876:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/202650.352:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202650.403:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/202650.457:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/202650.470:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/202655.359:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202723.578:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202723.614:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/202723.664:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/202723.677:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/202728.589:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202738.595:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202740.460:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202740.461:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202740.461:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202740.461:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202740.461:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202740.462:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202740.462:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202740.462:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202744.892:WARNING:sync_reader.cc(148)] ASR: No room in socket buffer.: 管道正在被关闭。 (0xE8)
+[1201/202751.844:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202751.845:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202817.308:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202817.338:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/202817.387:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/202817.403:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/202822.323:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202832.356:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202835.150:WARNING:sync_reader.cc(148)] ASR: No room in socket buffer.: 管道正在被关闭。 (0xE8)
+[1201/202908.694:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202908.733:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/202908.782:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/202908.795:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/202911.063:WARNING:sync_reader.cc(148)] ASR: No room in socket buffer.: 管道正在被关闭。 (0xE8)
+[1201/202913.700:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/202914.375:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[1201/202914.376:ERROR:shared_image_manager.cc(401)] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.

@@ -1,4 +1,5 @@
 import {command,keyName,editing} from './keymap.js'
+import {touchLayout} from './touch-input.js'
 
 export function playerInteractions(viewer,nearby,perform){
   const dialog=document.querySelector('#social'),target=document.querySelector('#socialTarget'),toast=document.querySelector('#socialInvite')
@@ -59,13 +60,13 @@ export function playerInteractions(viewer,nearby,perform){
   accept.onclick=()=>{if(invite)run({command:'accept',invitation:invite.id})}
   reject.onclick=()=>{if(invite)run({command:'reject',invitation:invite.id})}
   function clear(){invite=null;toast.hidden=inviteBox.hidden=true}
-  dialog.addEventListener('close',()=>viewer.renderer.domElement.focus({preventScroll:true}))
+  dialog.addEventListener('close',()=>viewer.explorer.resumeMouseLook())
   return {clear,receive(data){
     if(data.type==='clear'){if(data.id===invite?.id)clear();return}
     if(data.type==='note'){viewer.explorer.tell(data.message);return}
     if(data.type!=='invite')return
     invite=data;const line=data.name+' 邀请你'+(data.kind==='shake'?'握手':'一起跳舞')
-    note.textContent=line;toast.firstElementChild.textContent=line+' · '+keyName('KeyH')+' 查看'
+    note.textContent=line;toast.firstElementChild.textContent=touchLayout.matches?line:line+' · '+keyName('KeyH')+' 查看'
     toast.hidden=inviteBox.hidden=false
   }}
 }

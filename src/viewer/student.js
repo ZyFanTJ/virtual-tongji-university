@@ -1,5 +1,6 @@
 import {AdditiveBlending,BoxGeometry,BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,MeshLambertMaterial,Points,Quaternion,ShaderMaterial,TorusGeometry,Vector3,Color} from 'three'
 import {defaultLook,lookKey} from '../campus/appearance.js'
+import {fadeNearCamera} from './near-camera-fade.js'
 
 const cube=new BoxGeometry(),ring=new TorusGeometry(1,.067,5,32),palette=new Map()
 const clothes=[
@@ -14,7 +15,10 @@ sparks.setAttribute('position',new Float32BufferAttribute(seeds,3))
 const down=new Vector3(0,-1,0),reach=new Vector3(),direction=new Vector3(),rotation=new Quaternion()
 function part(parent,color,x,y,z,w,h,d,lit=false,geometry=cube){
   const key=color+lit
-  if(!palette.has(key))palette.set(key,lit?new MeshBasicMaterial({color,toneMapped:false}):new MeshLambertMaterial({color}))
+  if(!palette.has(key)){
+    const material=lit?new MeshBasicMaterial({color,toneMapped:false}):new MeshLambertMaterial({color})
+    palette.set(key,fadeNearCamera(material))
+  }
   const mesh=new Mesh(geometry,palette.get(key));mesh.position.set(x,y,z);mesh.scale.set(w,h,d)
   mesh.castShadow=!lit;mesh.receiveShadow=true;parent.add(mesh);return mesh
 }
@@ -32,6 +36,9 @@ function auraMaterial(){
 export function createStudent(initial=defaultLook){
   const body=new Group(),figure=new Group(),head=new Group(),torso=new Group(),arms=[],legs=[]
   body.add(figure);figure.add(torso,head);head.position.y=1.49
+  const notebook=part(figure,'#e3d4ad',0,1.2,-.35,.35,.035,.24)
+  const camera=part(figure,'#37454b',0,1.47,-.27,.24,.14,.14)
+  notebook.visible=camera.visible=false
   for(const side of [-1,1]){
     const leg=new Group(),arm=new Group()
     leg.position.set(side*.115,.75,0);arm.position.set(side*.29,1.29,0)
@@ -99,9 +106,21 @@ export function createStudent(initial=defaultLook){
       legs[i].rotation.set(riding?.79+(i?1:-1)*swing*.38:i?-swing-air*.24:swing+air*.40,0,0)
     }
     if(meal){arms[1].rotation.x=.32+1.82*lift;arms[1].rotation.z=-.19*lift}
+    notebook.visible=['read','sketch'].includes(gesture?.kind)
+    camera.visible=gesture?.kind==='photo'
     if(!gesture)return
     const age=Math.max(0,(now-gesture.start)*.001),gain=Math.min(1,age*6,Math.max(0,(gesture.end-now)*.006))
     if(gesture.kind==='wave'){arms[1].rotation.z=(2.56+.29*Math.sin(age*11))*gain;head.rotation.z=.08*Math.sin(age*6)*gain}
+    if(notebook.visible||camera.visible||gesture.kind==='inspect'){
+      arms[0].rotation.x=(camera.visible?1.98:1.05)*gain
+      arms[1].rotation.x=(camera.visible?1.98:1.15+.13*Math.sin(age*5))*gain
+      head.rotation.x=(camera.visible?-.06:.18)*gain
+    }
+    if(['give','take','put','pet','play','feed'].includes(gesture.kind)){
+      figure.rotation.x=(gesture.kind==='pet'||gesture.kind==='feed'?-.32:-.12)*gain
+      arms[1].rotation.x=(.95+.18*Math.sin(age*4))*gain
+    }
+    if(gesture.kind==='look'||gesture.kind==='wait')head.rotation.y=.35*Math.sin(age*1.6)*gain
     if(gesture.kind==='shake'){
       reach.set(-.29,(1.09+.052*Math.sin(age*13))/figure.scale.y-1.29,-gesture.distance*.5)
       rotation.setFromUnitVectors(down,direction.copy(reach).normalize())

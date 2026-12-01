@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, PlaneGeometry, Quaternion, Vector3 } from 'three'
+import { BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, IcosahedronGeometry, PlaneGeometry, Quaternion, Vector3 } from 'three'
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
 import { edit } from './edit-model.mjs'
 const root = new URL('../public/campus/', import.meta.url)
@@ -11,6 +11,10 @@ const finishes={
   metal:'#b1b9ba',brass:'#c7a359',green:'#698051',pink:'#a67592',yellow:'#cca770',
   border:'#706e68',granite:'#997e66',entryStone:'#946e65',joints:'#705854',awning:'#3a56a1',
   roof:'#b7b6ab',white:'#edece3',dark:'#3d4447',red:'#b44038',
+  clinicBrick:['clinic-brick.jpg','#906957'],clinicTile:['clinic-roof.jpg','#995a52'],
+  clinicBand:['clinic-aggregate.jpg','#bfb5a5'],clinicTrim:'#d2d3c7',clinicRidge:'#a64c51',
+  recess:'#424a4c',clinicGlass:['front-hall-glazing.jpg','#506974'],
+  clinicPaving:'#a39181',hedge:'#556247',purpleShrub:'#644c53',
   sign:['clinic-sign.png','#e2d7c3'], rock:['gate-boulder.jpg','#a4754d'], inscription:['gate-inscription.jpg','#d0ad82'],
   national:['flag-national.png','#d12637'], school:['flag-tongji.png','#ecebe5']
 }
@@ -66,41 +70,131 @@ function builder(asset,angle=0) {
   return {add,box,cyl,face,sign,beam,finish}
 }
 
-function hipRoof(b,x,z,w,d,y,h) {
-  const a=[x-w/2,y,z+d/2],c=[x+w/2,y,z+d/2],e=[x+w/2,y,z-d/2],f=[x-w/2,y,z-d/2]
-  const ridge=Math.max(.4,(w-d*.75)/2),l=[x-ridge,y+h,z],r=[x+ridge,y+h,z]
-  b.face('tile',a,c,r,l); b.face('tile',e,f,l,r)
-  b.add('tile',geometry([c,e,r],[0,1,2])); b.add('tile',geometry([f,a,l],[0,1,2]))
-  for(const [from,to] of [[a,l],[c,r],[e,r],[f,l],[l,r]])b.beam('ridge',from,to,.18)
-  b.box('ledge',x,y-.12,z,w,.25,d)
-}
 function clinic(){
   const b=builder(edit('buildings/campus-clinic.glb',true),.96)
-  b.box('stone',0,.32,0,24.5,.64,12.1)
-  b.box('plaster',0,3.93,0,24,6.65,11.8)
-  for(const y of [3.72,7.18])b.box('ledge',0,y,0,24.4,.23,12.1)
-  hipRoof(b,0,0,25.5,13,7.38,2.65)
+  // Fit the courtyard to the original site. Local +Z faces the approach.
+  function tiledBox(f,x,y,z,w,h,d,tileW,tileH){
+    const geo=new BoxGeometry(w,h,d), {uv,normal}=geo.attributes
+    for(let i=0;i<uv.count;i++){
+      const side=Math.abs(normal.getX(i))>.5, top=Math.abs(normal.getY(i))>.5
+      uv.setXY(i,uv.getX(i)*(side?d:w)/tileW,uv.getY(i)*(top?d:h)/tileH)
+    }
+    b.add(f,geo,x,y,z)
+  }
+  function block(x,z,w,d,h,storeys){
+    tiledBox('clinicBrick',x,h/2,z,w,h,d,2.45,1.80)
+    b.box('stone',x,.20,z,w+.09,.4,d+.09)
+    for(let floor=1;floor<storeys;floor++)
+      tiledBox('clinicBand',x,h*floor/storeys,z,w+.12,.23,d+.12,2.5,.23)
+    b.box('clinicTrim',x,h,z,w+.45,.28,d+.45)
+  }
+  function gable(x,z,w,d,y,rise,yaw=0){
+    const c=Math.cos(yaw),s=Math.sin(yaw)
+    const pt=(u,v,n)=>[x+c*u+s*n,y+v,z-s*u+c*n]
+    const e=w/2, half=d/2
+    function slope(l,lh,r,rh){
+      const pts=[pt(l,lh,half),pt(r,rh,half),pt(r,rh,-half),pt(l,lh,-half)]
+      const tiles=Math.hypot(r-l,rh-lh)/1.36
+      b.add('clinicTile',geometry(pts,[0,1,2,0,2,3],[[0,0],[0,tiles],[d/2.1,tiles],[d/2.1,0]]))
+    }
+    slope(-e,0,0,rise);slope(0,rise,e,0)
+    for(const side of [-1,1]){
+      const n=side*(half-.20)
+      b.add('clinicBrick',geometry([pt(-e,0,n),pt(e,0,n),pt(0,rise,n)],
+        side===1?[0,1,2]:[2,1,0],[[0,0],[w/2.45,0],[w/4.9,rise/1.8]]))
+      for(const u of [-e,e])b.beam('clinicRidge',pt(u,0,side*half),pt(0,rise,side*half),.16,.17)
+    }
+    b.beam('clinicRidge',pt(0,rise,half),pt(0,rise,-half),.16)
+  }
+  function windowAt(x,y,z,width,height,yaw=0,door=false){
+    const origin=(u,v,n)=>[x+Math.cos(yaw)*u+Math.sin(yaw)*n,y+v,z-Math.sin(yaw)*u+Math.cos(yaw)*n]
+    const panel=(f,u,v,n,w,h,d)=>b.add(f,new BoxGeometry(w,h,d).rotateY(yaw),...origin(u,v,n))
+    panel('clinicTrim',0,0,.035,width+.16,height+.16,.13)
+    panel('recess',0,0,.108,width,height,.035)
+    panel('clinicGlass',0,0,.132,width-.12,height-.12,.032)
+    panel('clinicTrim',0,height*.30,.17,width,.075,.047)
+    panel('clinicTrim',0,-height*.09,.17,.052,height*.73,.048)
+    panel('stone',0,-height/2-.035,.15,width+.21,.085,.24)
+    if(door)panel('metal',.11,-.17,.215,.04,.38,.08)
+  }
+  function louvers(x,z,w,base,top,yaw=0){
+    const rail=(f,u,y,n,width,height,depth)=>{
+      const geo=new BoxGeometry(width,height,depth).rotateY(yaw)
+      b.add(f,geo,x+Math.cos(yaw)*u+Math.sin(yaw)*n,y,z-Math.sin(yaw)*u+Math.cos(yaw)*n)
+    }
+    rail('recess',0,(base+top)/2,0,w,top-base,.10)
+    for(let y=base+.07;y<top;y+=.205)rail('clinicTrim',0,y,.09,w,.115,.22)
+    for(const u of [-w/2,0,w/2])rail('clinicTrim',u,(base+top)/2,.13,.085,top-base,.19)
+  }
+  // Three-storey brick block, recessed landing and the low perpendicular wing.
+  block(2.05,-.95,7.8,10.0,10.32,3)
+  block(9.04,-1.56,6.18,8.78,10.10,3)
+  block(-7.35,-3.69,11.02,6.60,6.55,2)
+  gable(2.05,-.95,7.48,9.70,10.47,2.28)
+  gable(9.04,-1.67,6.0,8.22,10.25,1.42)
+  gable(-7.35,-3.69,7.27,11.58,6.70,1.50,Math.PI/2)
+  for(let floor=0;floor<3;floor++){
+    const y=1.87+floor*3.43
+    for(const x of [.95,3.00])windowAt(x,y,4.06,1.14,1.97)
+    for(const x of [-.16,2.52,5.06])windowAt(x,y,-5.96,1.12,1.92,Math.PI)
+    for(const z of [-3.65,.95])windowAt(12.14,y,z,1.16,1.86,Math.PI/2)
+    windowAt(-1.86,y,2.75,.9,1.86,-Math.PI/2)
+    if(floor!==1)windowAt(8.10,y,2.84,2.0,1.92)
+    for(const x of [7.63,10.50])windowAt(x,y,-5.96,1.09,1.88,Math.PI)
+  }
+  for(let floor=0;floor<2;floor++)for(const x of [-11.16,-8.42,-5.69,-3.0]){
+    if(floor||x!==-8.42)windowAt(x,1.79+3.27*floor,-.38,1.41,1.65)
+    windowAt(x,1.79+3.27*floor,-7.00,1.38,1.64,Math.PI)
+  }
+  windowAt(-8.42,1.48,-.38,1.90,2.48,0,true)
+  for(const x of [-9.70,-7.14])tiledBox('clinicBrick',x,1.60,.12,.40,3.20,1.03,2.45,1.80)
+  tiledBox('clinicBrick',-8.42,3.0,.12,2.97,.48,1.03,2.45,1.80)
+  b.sign('sign',-8.42,3.02,.65,1.37,.27)
+  // Full-height side sunscreen and the separate white slatted bay on the right.
+  louvers(-1.94,.62,2.63,.50,10.08,-Math.PI/2)
+  tiledBox('clinicBrick',11.01,3.58,3.69,2.50,7.16,1.72,2.45,1.80)
+  louvers(11.01,4.59,2.79,.31,7.47)
+  b.box('clinicTrim',11.01,7.52,3.76,2.88,.20,1.94)
+  windowAt(7.63,4.73,2.84,1.83,2.50,0,true)
+  // The exposed straight stair climbs parallel to the front wall to level two.
+  const risers=20, rise=.170, tread=.28, start=.83, z=5.64, width=1.55
+  const end=start+risers*tread, level=risers*rise
+  for(let i=0;i<risers;i++){
+    const y=(i+1)*rise
+    b.box('granite',start+(i+.5)*tread,y-.105,z,tread+.004,.21,width)
+  }
   for(const side of [-1,1]){
-    const z=side*5.94
-    for(const x of [-9.6,-6.4,-3.2,0,3.2,6.4,9.6])for(const y of [2.15,5.54]){
-      if(side===1 && x===0 && y<3)continue
-      b.box('trim',x,y,z,1.86,2.13,.16);b.box('glass',x,y,z+side*.11,1.54,1.85,.09)
-      b.box('trim',x,y,z+side*.18,.065,1.85,.06);b.box('ledge',x,y-.99,z+side*.1,2.03,.12,.3)
-    }
-    for(const z of [-3,1.9])for(const y of [2.15,5.54]){
-      b.box('trim',12.07*side,y,z,.17,2.1,1.73);b.box('glass',12.18*side,y,z,.08,1.8,1.48)
+    const edge=z+side*(width/2-.08)
+    b.beam('stone',[start,.02,edge],[end,level-.17,edge],.22,.22)
+    b.beam('metal',[start+.12,1.06,edge],[end,level+.92,edge],.058)
+    b.beam('metal',[start+.12,.58,edge],[end,level+.44,edge],.038)
+    for(let i=0;i<risers;i+=3){
+      const y=(i+1)*rise
+      b.box('metal',start+(i+.5)*tread,y+.45,edge,.046,.90,.046)
     }
   }
-  b.box('door',0,1.78,5.99,2.7,2.52,.16)
-  b.box('glass',0,1.82,6.11,2.4,2.21,.08); b.box('trim',0,1.82,6.17,.08,2.3,.05)
-  for(let i=0;i<3;i++)b.box('stone',0,.1+i*.13,7.43-i*.31,5.6,.19+i*.22,3.1-i*.49)
-  for(const x of [-2.45,2.45]){
-    b.cyl('trim',x,2.12,8.1,.22,.29,3.24,12); b.box('ledge',x,.75,8.1,.78,.44,.78)
+  const landingEnd=9.42, front=z+width/2, back=2.87
+  b.box('granite',(end+landingEnd)/2,level-.13,(front+back)/2,landingEnd-end,.26,front-back)
+  for(const x of [end+.11,landingEnd-.11]){
+    b.box('stone',x,(level-.26)/2,front-.15,.19,level-.26,.19)
+    b.box('metal',x,level+.47,front-.08,.052,.94,.052)
   }
-  b.box('ledge',0,3.8,7.13,6,.42,3.33);hipRoof(b,0,7.13,6.27,3.48,4.03,.83)
-  b.sign('sign',0,3.79,8.82,3,.59)
-  b.box('trim',0,6.05,6.02,2.05,2.03,.17)
-  b.box('cross',0,6.05,6.14,.49,1.62,.12);b.box('cross',0,6.05,6.16,1.62,.49,.13)
+  for(const y of [level+.43,level+.94]){
+    b.box('metal',(end+landingEnd)/2,y,front-.08,landingEnd-end,.052,.052)
+    b.box('metal',landingEnd-.10,y,(front+back)/2,.052,.052,front-back)
+  }
+  for(const v of [back+.12,(front+back)/2])b.box('metal',landingEnd-.10,level+.47,v,.052,.94,.052)
+  // Small raised white medical emblem, centred in the red-edged brick gable.
+  b.box('white',2.05,11.27,3.76,.37,1.06,.12)
+  b.box('white',2.05,11.29,3.78,1.08,.35,.13)
+  for(const s of [-1,1])b.beam('clinicTrim',[2.05,10.60,3.77],[2.05+s*.60,11.22,3.77],.10)
+  b.box('clinicPaving',-7.37,.085,2.79,11.0,.09,6.49)
+  b.box('clinicPaving',5.14,.085,6.31,14.18,.09,4.74)
+  for(const [x,z,r,f] of [[-11.0,.25,.85,'hedge'],[-5.67,.27,.92,'hedge'],[-4.14,.42,.74,'hedge'],
+    [-2.60,3.42,.77,'purpleShrub'],[-1.70,4.43,.92,'purpleShrub'],[-.51,4.62,.78,'purpleShrub'],
+    [3.86,4.37,.55,'hedge'],[10.31,5.29,.61,'hedge'],[11.47,5.13,.76,'hedge']]){
+    b.add(f,new IcosahedronGeometry(r,1).scale(1.1,.83,.94).rotateY(x),x,.16+r*.66,z)
+  }
   b.finish()
 }
 function pavilion(){
@@ -266,15 +360,18 @@ function record(id,name,x,z,height,size,levels,style,aliases,note,refs=[]){
   const current=catalog.buildings.find(b=>b.id===id)
   if(current)Object.assign(current,data);else catalog.buildings.push(data)
 }
-clinic();flags();stone();southGate();pavilion();garden();pruneTrees()
+clinic()
 Object.assign(catalog.sources,{clinic:'https://www.tongji.edu.cn/info/1214/21227.htm'})
-record('campus-clinic','嘉定校区校医院',96,-397,10.03,[25.5,16.6],2,'service',['校医院','医院','医务室'],'按现场圈图定位于操场西侧、河岸与球场之间。两层洋房形制和红十字按现场描述，屋顶、开窗及尺寸为估算。',['clinic'])
-record('ceremonial-flags','校前区旗杆',-65.7,103.92,12.8,[11.8,2.7],0,'landmark',['三根旗杆','升旗台','国旗','校旗'],'同德楼与济人楼之间的三杆旗台。国旗居中，校旗采用简化字样，第三杆暂空。')
-record('gate-stone','南门校名石',-147.1,229.75,5.16,[21,21],0,'landmark',['正门石头','同济大学校名石','景观石'],'按正门现场照片还原斜顶独石、浅色刻字面和环形低花坛。')
-record('south-gate','嘉定校区正门',-194,291.5,5.4,[52.3,7.5],1,'gate',['南门','正门','校门'],'按正门街景还原两侧红褐色低门房、白色构架与蓝色雨棚。位置对齐南入口道路中线，尺寸按照片估算。')
-const star=catalog.buildings.find(b=>b.id==='yangwangxingkong')
-star.position=[116.19,0,-169.55]
-star.center=[116.19,169.55]
-if(!star.note?.includes('连廊'))star.note='上部环体、露天天井沿用原轮廓。底部由四个独立角部支脚承托，四侧地面贯通，支脚断面按比例估算。'
-star.surface=star.facadeDescription='四角支承的跨路架空环体、圆形天井、内圈玻璃分格。'
+record('campus-clinic','嘉定校区校医院',96,-397,12.85,[25.7,13.8],3,'service',['校医院','医院','医务室'],'依现场照片建模：三层红褐砖主楼、两层退后侧翼、红瓦山墙、白色医疗标志、通往二层的室外楼梯和双侧百叶。位置沿用现场圈图，建筑尺寸、背面及屋顶遮挡部分为估算。',['clinic'])
+if (!process.argv.includes('--clinic')) {
+  flags();stone();southGate();pavilion();garden();pruneTrees()
+  record('ceremonial-flags','校前区旗杆',-65.7,103.92,12.8,[11.8,2.7],0,'landmark',['三根旗杆','升旗台','国旗','校旗'],'同德楼与济人楼之间的三杆旗台。国旗居中，校旗采用简化字样，第三杆暂空。')
+  record('gate-stone','南门校名石',-147.1,229.75,5.16,[21,21],0,'landmark',['正门石头','同济大学校名石','景观石'],'按正门现场照片还原斜顶独石、浅色刻字面和环形低花坛。')
+  record('south-gate','嘉定校区正门',-194,291.5,5.4,[52.3,7.5],1,'gate',['南门','正门','校门'],'按正门街景还原两侧红褐色低门房、白色构架与蓝色雨棚。位置对齐南入口道路中线，尺寸按照片估算。')
+  const star=catalog.buildings.find(b=>b.id==='yangwangxingkong')
+  star.position=[116.19,0,-169.55]
+  star.center=[116.19,169.55]
+  if(!star.note?.includes('连廊'))star.note='上部环体、露天天井沿用原轮廓。底部由四个独立角部支脚承托，四侧地面贯通，支脚断面按比例估算。'
+  star.surface=star.facadeDescription='四角支承的跨路架空环体、圆形天井、内圈玻璃分格。'
+}
 fs.writeFileSync(file('campus.json'),JSON.stringify(catalog,null,1)+'\n')

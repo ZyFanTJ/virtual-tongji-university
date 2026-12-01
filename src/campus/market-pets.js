@@ -1,4 +1,8 @@
-import {BoxGeometry, Color, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, Mesh, MeshLambertMaterial, Vector3} from 'three'
+import {meetPet} from './pet-life.js'
+import {fadeNearCamera} from '../viewer/near-camera-fade.js'
+import {command,keyName} from '../ui/keymap.js'
+import {touchLayout} from '../ui/touch-input.js'
+import {DynamicDrawUsage, InstancedMesh, BoxGeometry, Color, ConeGeometry, CylinderGeometry, Group, IcosahedronGeometry, Mesh, MeshLambertMaterial, Vector3} from 'three'
 
 const fur = new IcosahedronGeometry(1,1), block = new BoxGeometry(1,1,1)
 const ear = new ConeGeometry(1,1,3), bowl = new CylinderGeometry(1,.78,1,10)
@@ -46,31 +50,49 @@ function animal(cat,x,z){
   toy.visible=dish.visible=false
   return {root,body,head,legs,tail,toy,dish,cat,x,z,phase:cat?0:2,action:'',since:0}
 }
-const replies={
-  pet:['橘猫眯起眼睛，用脸颊蹭了蹭你的手。','小黄狗把头凑过来，尾巴摇了起来。'],
-  play:['橘猫压低身子，扑向滚动的小球。','小黄狗追着小球扑了两步。'],
-  feed:['橘猫低下头，嚼起碗里的猫粮。','小黄狗嗅了嗅碗，低头吃起狗粮。'],
-}
-export function addMarketPets(viewer){
-  const pets=[animal(true,285,-295.4),animal(false,290,-296.3)]
+export function addMarketPets(viewer,world,player){
+  const pets=[animal(true,285.1,-293.45),animal(false,281.2,-292.6)]
+  for(const pet of pets){
+    pet.character=world.register({id:pet.cat?'market-cat':'market-dog',name:pet.cat?'橘猫':'小黄狗',controller:'resident',species:'animal'})
+    pet.character.position=pet.root.position
+  }
   const {explorer}=viewer, {walls}=explorer
-  for(const pet of pets)viewer.scene.add(pet.root)
+  // Animate the joints individually, but draw both animals in one batch per shape.
+  const counts=new Map(),batches=new Map(),paint=fadeNearCamera(new MeshLambertMaterial({flatShading:true}))
+  for(const pet of pets)pet.root.traverse(part=>{
+    if(part.isMesh)counts.set(part.geometry,(counts.get(part.geometry)??0)+1)
+  })
+  for(const [geometry,count] of counts){
+    const batch=new InstancedMesh(geometry,paint,count)
+    batch.count=0;batch.frustumCulled=false
+    batch.instanceMatrix.setUsage(DynamicDrawUsage)
+    batches.set(geometry,batch);viewer.scene.add(batch)
+  }
   const dialog=document.getElementById('petVisit'),line=dialog.querySelector('output')
   let visiting=null,last=0
   function open(pet){
     visiting=pet; pet.root.rotation.y=Math.atan2(explorer.position.x-pet.root.position.x,explorer.position.z-pet.root.position.z)
     dialog.querySelector('h2').textContent=pet.cat?'满天星的橘猫':'满天星的小黄狗'
-    line.textContent=pet.cat?'它停下来，抬头看着你。':'它朝你摇了摇尾巴。'
+    line.textContent=(pet.character.relationships[player.id]??0)>=2?'它认出了你，主动凑过来。':pet.cat?'它停下来，抬头看着你。':'它朝你摇了摇尾巴。'
     explorer.pauseInput();if(document.pointerLockElement)document.exitPointerLock()
+    dialog.querySelector('form button').textContent=touchLayout.matches?'离开':keyName('KeyF')+' · 离开'
     dialog.showModal();viewer.invalidate()
   }
   dialog.addEventListener('click',e=>{
     const action=e.target.closest('[data-pet-action]')?.dataset.petAction
-    if(!visiting||!replies[action])return
-    visiting.action=action;visiting.since=performance.now()
-    line.textContent=replies[action][visiting.cat?0:1];viewer.invalidate()
+    if(!visiting||!action)return
+    line.textContent=meetPet(world,player,visiting.character,action,visiting.cat)
+    if(visiting.character.action!==visiting.lastAction){
+      visiting.lastAction=visiting.character.action;visiting.since=performance.now()
+    }
+    viewer.invalidate()
   })
-  dialog.addEventListener('close',()=>{visiting=null;viewer.renderer.domElement.focus({preventScroll:true});viewer.invalidate()})
+  dialog.addEventListener('keydown',e=>{
+    if(command(e.code)==='KeyF'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
+      e.preventDefault();e.stopPropagation();dialog.close()
+    }
+  })
+  dialog.addEventListener('close',()=>{visiting=null;explorer.resumeMouseLook();viewer.invalidate()})
   explorer.addInteraction(()=>{
     let nearest=null,best=2.7
     for(const pet of pets){
@@ -80,11 +102,12 @@ export function addMarketPets(viewer){
       for(let t=.25;t<d;t+=.25)if(walls.cameraBlocked(me.x+(p.x-me.x)*t/d,me.z+(p.z-me.z)*t/d,p.y+.35,p.y+.49,.06)){clear=false;break}
       if(clear){nearest=pet;best=d}
     }
-    return nearest?{distance:best,label:nearest.cat?'看看橘猫':'看看小黄狗',use:()=>open(nearest)}:null
+    return nearest?{distance:best,label:nearest.cat?'和橘猫互动':'和小黄狗互动',use:()=>open(nearest)}:null
   })
   const target=new Vector3()
   viewer.onAnimationFrame(now=>{
     const dt=Math.min(.08,(now-last)/1000);last=now
+    for(const batch of batches.values())batch.count=0
     let visible=false
     for(const pet of pets){
       const {root,head,body,legs,tail,toy,dish,cat}=pet,p=root.position
@@ -92,13 +115,22 @@ export function addMarketPets(viewer){
       if(!root.visible)continue
       visible=true
       const elapsed=(now-pet.since)*.001
-      if(elapsed>3)pet.action=''
+      const tired=(pet.character.needs.restUntil??0)>world.date()
+      world.routine(pet.character,tired?'rest':'watch')
+      const behavior=world.current(pet.character)
+      pet.action=pet.character.action?.kind??''
       let stride=0
-      if(visiting!==pet&&!pet.action){
+      const me=explorer.position,dxToPlayer=me.x-p.x,dzToPlayer=me.z-p.z
+      const greeting=explorer.active&&explorer.drivingSpeed===null&&Math.abs(me.y-p.y)<.8&&dxToPlayer**2+dzToPlayer**2<1.4**2
+      if(greeting&&!pet.action)root.rotation.y=Math.atan2(dxToPlayer,dzToPlayer)
+      const follows=!tired && (pet.character.relationships[player.id]??0)>=2 && explorer.active && !explorer.flying &&
+        explorer.drivingSpeed===null && Math.abs(me.y-p.y)<.8 && Math.hypot(me.x-pet.x,me.z-pet.z)<4.5
+      if(visiting!==pet&&!pet.action&&!greeting&&!tired){
         pet.phase+=dt*.43
         target.set(pet.x+1.25*Math.sin(pet.phase),p.y,pet.z+.65*Math.sin(2*pet.phase))
+        if(follows)target.set(me.x,p.y,me.z)
         const dx=target.x-p.x,dz=target.z-p.z,d=Math.hypot(dx,dz)
-        if(d>.015 && Math.cos(pet.phase*.7)>-.55){
+        if(d>.015 && (follows||Math.cos(pet.phase*.7)>-.55)){
           const step=Math.min(d,dt*(cat?.55:.75)),x=p.x+step*dx/d,z=p.z+step*dz/d
           const y=walls.floorAt(x,z,p.y+.21)
           if(Math.abs(y-p.y)<.22&&!walls.blocked(x,z,y+.09,y+.45,.16)){
@@ -106,15 +138,27 @@ export function addMarketPets(viewer){
           }
         }
       }
-      const wave=Math.sin(elapsed*8),play=pet.action==='play'
+      const wave=Math.sin(elapsed*8),play=behavior==='chase'
       const leap=play?Math.max(0,wave):0
+      body.scale.y=behavior==='rest'?.70:1
       body.position.set(0,leap*.12,leap*.21)
-      head.rotation.x=pet.action==='feed'?.64+.12*wave:play?.25:0
-      head.rotation.z=pet.action==='pet'?.27*Math.sin(elapsed*4):0
-      tail.rotation.z=Math.sin(now*(cat?.004:.008))*(pet.action==='pet'?.68:.30)
+      head.rotation.x=behavior==='eat'?.64+.12*wave:play?.25:behavior==='sniff'?.42:0
+      head.rotation.z=behavior==='nuzzle'?.27*Math.sin(elapsed*4):0
+      tail.rotation.z=Math.sin(now*(cat?.004:.008))*(behavior==='nuzzle'?.68:.30)
       for(let i=0;i<legs.length;i++)legs[i].rotation.x=(i===0||i===3?1:-1)*stride+leap*.34
-      toy.visible=play;toy.position.z=.48+leap*.32;dish.visible=pet.action==='feed'
+      toy.visible=play;toy.position.z=.48+leap*.32;dish.visible=behavior==='eat'
+      root.updateMatrixWorld()
+      root.traverseVisible(part=>{
+        if(!part.isMesh)return
+        const batch=batches.get(part.geometry),slot=batch.count++
+        batch.setMatrixAt(slot,part.matrixWorld);batch.setColorAt(slot,part.material.color)
+      })
+    }
+    for(const batch of batches.values()){
+      batch.visible=batch.count>0
+      if(batch.visible){batch.instanceMatrix.needsUpdate=true;batch.instanceColor.needsUpdate=true}
     }
     return visible
   })
+  return pets
 }

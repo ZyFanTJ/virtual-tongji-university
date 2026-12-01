@@ -1,13 +1,17 @@
+import {rememberStreetEvent} from './street-memories.js'
 import {BoxGeometry, BufferAttribute, CanvasTexture, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial,
   PlaneGeometry, SRGBColorSpace, Vector3} from 'three'
 import {command,editing,keyName} from '../ui/keymap.js'
-import {anchors,host,itemNames,rider,streetDay,streetPosition} from './street-day.js'
+import {touchLayout} from '../ui/touch-input.js'
+import {anchors,departureTime,host,itemNames,itemPoint,recipient,rider,streetEnd,streetPosition,waitingForGuests} from './street-day.js'
+import {streetSession} from './street-session.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
-export function eveningWalk(viewer,shops,worldMap){
+export function eveningWalk(viewer,shops,worldMap,characters,player){
   let storage
   try{storage=window.localStorage}catch{}
-  const day=streetDay(storage),state=day.data,explorer=viewer.explorer
+  const day=streetSession(storage,event),explorer=viewer.explorer
+  let state=day.data
   const print=shops.locations.find(s=>s.kind==='print')
   const root=new Group(),cube=new BoxGeometry(),materials=new Map()
   root.position.copy(print.root.position);root.rotation.y=Math.PI+print.root.rotation.y
@@ -68,8 +72,8 @@ export function eveningWalk(viewer,shops,worldMap){
   const boothPoster=props.poster.clone();boothPoster.position.set(45,1.06,7.36)
   boothPoster.rotation.x=Math.PI/2;root.add(boothPoster)
   const prompt=document.getElementById('carryPrompt'),notice=document.getElementById('streetNotice')
-  let actors=[],sharing=null,last=performance.now(),action=null,noticeTimer,arrivalAnnounced=false
-  const targetMeal='陆舟',targetKeys='陶然'
+  let actors=[],sharing=null,last=performance.now(),action=null,noticeTimer
+  let starting=false,checkingArrival=false,nextArrival=0,nextStart=0
   function say(line){
     clearTimeout(noticeTimer);notice.textContent=line;notice.hidden=false
     noticeTimer=setTimeout(()=>{notice.hidden=true},6200)
@@ -78,29 +82,34 @@ export function eveningWalk(viewer,shops,worldMap){
     const dx=point.x-actor.x,dz=point.z-actor.z,d=Math.hypot(dx,dz)
     if(d>max)return false
     for(let k=.65;k<d-.45;k+=.8){
-      if(explorer.walls.blocked(actor.x+dx*k/d,actor.z+dz*k/d,1.31,1.45,.04))return false
+      if(explorer.walls.cameraBlocked(actor.x+dx*k/d,actor.z+dz*k/d,1.31,1.45,.04))return false
     }
     return true
   }
-  function witness(line,uv,participants=[]){
-    const p=world(uv)
-    const nearby=actors.filter(a=>{
-      const uv=streetPosition(a.person.name,viewer.clock.minutes,state)
-      return !a.asleep&&sight(uv?world(uv):a,p,15)
-    }).map(a=>a.person.name)
-    day.remember(new Set([...nearby,...participants]),line)
+  function event(e,owner,historical){
+    const scene=day.data,point=world(e.uv),atEvent={...scene,seconds:e.seconds}
+    if(e.seconds<scene.finished)atEvent.ending=''
+    const line=rememberStreetEvent(characters,player,actors,e,owner,day.story,a=>{
+      const uv=streetPosition(a.person.name,e.minute??viewer.clock.minutes,atEvent,e.wallSeconds)
+      if(a.asleep||(!uv&&!a.shop&&(historical||!a.collider.active)))return false
+      return sight(uv?world(uv):a,point,15)
+    })
+    visitLabel()
+    if(!historical&&line&&(e.by===owner||(['posted','returned','found'].includes(e.kind)&&explorer.active&&point.distanceTo(explorer.position)<18)))say(line)
   }
-  const notices={left:'我看见江澈从打印店门口往面馆那头骑走了。',arrived:'我刚看到江澈停在面馆过去一点的街角。',returned:'我看见江澈自己折回打印店，把海报取走了。'}
-  function event(kind,uv){witness(notices[kind],uv,[rider]);if(kind==='returned'&&world(uv).distanceTo(explorer.position)<18)say('江澈折回来，拿走了落下的海报。')}
   function pose(actor){
-    const p=streetPosition(actor.person.name,viewer.clock.preciseMinutes??viewer.clock.minutes,state)
+    const p=streetPosition(actor.person.name,viewer.clock.preciseMinutes??viewer.clock.minutes,state,day.wallSeconds)
     if(!p)return false
-    actor.asleep=(viewer.clock.minutes<340||viewer.clock.minutes>=1400)&&(!state.active||!!state.ending)
-    if(actor===sharing)return true
+    const onDuty=state.active&&(actor.person.name===rider||actor.person.name===host)&&(!state.ending||state.seconds<streetEnd(state))
+    actor.asleep=(viewer.clock.minutes<340||viewer.clock.minutes>=1400)&&!onDuty
+    if(actor===sharing&&(!day.shared||!onDuty)){
+      actor.detour=null;actor.walking=false
+      return true
+    }
     const next=world(p),dx=next.x-actor.x,dz=next.z-actor.z
-    if(Number.isFinite(actor.lastStreetX) && Math.hypot(next.x-actor.lastStreetX,next.z-actor.lastStreetZ)>.001)
+    if(!actor.collider.active)actor.yaw=root.rotation.y
+    else if(Number.isFinite(actor.lastStreetX) && Math.hypot(next.x-actor.lastStreetX,next.z-actor.lastStreetZ)>.001)
       actor.yaw=Math.atan2(next.x-actor.lastStreetX,next.z-actor.lastStreetZ)
-    else if(!Number.isFinite(actor.lastStreetX))actor.yaw=root.rotation.y
     actor.walking=Number.isFinite(actor.lastStreetX)&&Math.abs(dx)+Math.abs(dz)>.001
     actor.x=actor.lastStreetX=next.x;actor.z=actor.lastStreetZ=next.z
     // Leave the sliding door open while a scheduled pedestrian is in its path.
@@ -110,24 +119,16 @@ export function eveningWalk(viewer,shops,worldMap){
     }
     return true
   }
-  function locate(id){
-    const owner=state.items[id]
-    if(owner==='ground')return state.dropped[id]
-    if(id==='poster'&&owner==='print')return [...anchors.print,.88]
-    if(owner==='lunch')return [anchors.lunch[0]-1.6,-1.94,.83]
-    if(owner==='lost')return [...anchors.lost,.025]
-    return null
-  }
   function nearActor(name,feet){
     const actor=actors.find(a=>a.person.name===name)
-    if(!actor || actor.asleep || Math.hypot(actor.x-feet.x,actor.z-feet.z)>3.3 || !sight(actor,feet,3.3))return null
+    if(!actor?.collider.active||actor.asleep||Math.abs(feet.y-actor.collider.y)>1.5||Math.hypot(actor.x-feet.x,actor.z-feet.z)>3.3 || !sight(actor,feet,3.3))return null
     return actor
   }
   function interaction(){
-    if(!explorer.active||explorer.flying||document.querySelector('dialog[open]'))return null
+    if(!explorer.active||explorer.flying||!['idle','walk','meal'].includes(player.routine)||document.querySelector('dialog[open]'))return null
     const p=explorer.position,uv=local(p.x,p.z),held=day.held()
     if(held){
-      const name=held==='poster'?rider:held==='meal'?targetMeal:targetKeys
+      const name=recipient[held]
       if(nearActor(name,p))return {kind:'give',id:held,name,text:'把'+itemNames[held]+'交给'+name}
       if(held==='poster' && Math.abs(p.y-.12)<1.6 && Math.hypot(uv[0]-45,uv[1]-7.5)<3)
         return {kind:'stall',id:held,text:'把海报送到骑行社摊位'}
@@ -136,7 +137,7 @@ export function eveningWalk(viewer,shops,worldMap){
     let nearest=null,best=2.7
     for(const id of Object.keys(props)){
       if(id==='poster'&&!state.active)continue
-      const at=locate(id);if(!at)continue
+      const at=itemPoint(state,id);if(!at)continue
       const spot=world(at,at[2]),dist=spot.distanceTo(p)
       if(dist<best && shops.localShop(p)===shops.localShop(spot)){
         best=dist;nearest={id,kind:'pick',text:'拿起'+itemNames[id]}
@@ -144,27 +145,16 @@ export function eveningWalk(viewer,shops,worldMap){
     }
     return nearest
   }
-  function use(){
+  function issue(cmd){
+    const p=explorer.position
+    return day.command(cmd,[...local(p.x,p.z),p.y-root.position.y+.025],player.name,viewer.clock.minutes)
+  }
+  async function use(){
     const a=interaction();if(!a)return
-    const p=explorer.position,uv=local(p.x,p.z),id=a.id
-    if(a.kind==='pick'&&day.move(id,state.items[id],'player')){
-      say(id==='poster'?'海报上写着「骑行社 · 面馆旁集合」。':id==='meal'?'袋子上订着小票：陆舟，打包。':'钥匙扣背面写着「陶然 · 修车」。')
-      if(id==='poster')witness('我看到有人拿起了骑行社的海报。',uv)
-    }else if(a.kind==='drop'){
-      const atPrint=id==='poster'&&Math.hypot(uv[0]-anchors.print[0],uv[1]-anchors.print[1])<2.5
-      day.move(id,'player',atPrint?'print':'ground',[...uv,p.y-root.position.y+.025])
-      say(atPrint?'海报放回了打印店门口的桌子。':'已放下'+itemNames[id])
-    }else if(a.kind==='stall'||a.kind==='give'){
-      if(id==='poster'){
-        const at=streetPosition(rider,viewer.clock.minutes,state)
-        if(day.finish(a.kind==='stall'?'stall':'rider',at,'player')){
-          const line=a.kind==='stall'?'海报已经送到摊位，今晚从这里集合。':'江澈接过了海报，准备送到集合点。'
-          witness(line,uv,[a.kind==='stall'?host:rider]);say(line)
-        }
-      }else if(day.move(id,'player',a.name)){
-        state.favors[a.name]=id==='meal'?'谢谢你捎来的晚饭！面还热着。':'原来是你捡到我的钥匙。我的工具柜总算能打开了！'
-        day.save();say(a.name+'：'+state.favors[a.name])
-      }
+    if(await issue({kind:a.kind,id:a.id})){
+      if(a.kind==='pick')say(a.id==='poster'?'海报上写着「骑行社 · 面馆旁集合」。':a.id==='meal'?'袋子上订着小票：陆舟，打包。':'钥匙扣背面写着「陶然 · 修车」。')
+    }else{
+      say('这次没能交接，请靠近物品或收件人再试。')
     }
     viewer.invalidate()
   }
@@ -174,25 +164,34 @@ export function eveningWalk(viewer,shops,worldMap){
   })
   document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)day.save()})
   window.addEventListener('pagehide',day.save)
-  function begin(){
-    if(day.start())witness('江澈把海报落在打印店门口的桌上了。',anchors.print,['薛宁',rider])
-    if(!arrivalAnnounced && !state.ending){arrivalAnnounced=true;say('打印店门口 ·「同学，骑行社的海报落这儿了！」')}
+  async function begin(replay=false){
+    if(starting||state.active&&!replay||!replay&&performance.now()<nextStart)return
+    nextStart=performance.now()+1500
+    starting=true
+    try{
+      if(await issue({kind:replay?'replay':'start'})){say('打印店门口 ·「同学，骑行社的海报落这儿了！」')}
+    }finally{starting=false}
   }
   const visit=document.getElementById('visitEvening');visit.hidden=false
-  function visitLabel(){visit.textContent=state.ending?'友四 · 重玩海报事件':'友四 · 傍晚散步'}
+  function visitLabel(){visit.textContent=waitingForGuests(state)?'友四 · 去骑行社集合':state.ending?'友四 · 重玩海报事件':'友四 · 傍晚散步'}
   visitLabel()
   visit.onclick=()=>{
-    if(day.replay()){arrivalAnnounced=false;day.remember(['薛宁',rider],'江澈把海报落在打印店门口的桌上了。');visitLabel()}
-    worldMap.close();viewer.clock.setTime(17*60+40);if(!viewer.clock.rate)viewer.clock.setRate(30)
-    const p=world([-.55,3.72]),target=world(anchors.print)
-    explorer.enterAt(p,Math.atan2(p.x-target.x,p.z-target.z));begin()
+    worldMap.close()
+    const meeting=waitingForGuests(state)
+    const p=world(meeting?[42,9]:anchors.visit),target=world(meeting?anchors.meet:anchors.print)
+    explorer.enterAt(p,Math.atan2(p.x-target.x,p.z-target.z));if(!meeting)begin(!!state.ending)
   }
   viewer.onAnimationFrame(now=>{
     const dt=Math.max(0,(now-last)/1000);last=now
-    const ending=state.ending
-    if(sharing?.person.name!==rider&&!document.hidden)day.tick(dt,event)
-    if(ending!==state.ending || (state.ending&&!visit.textContent.includes('重玩')))visitLabel()
+    const ending=state.ending,waiting=waitingForGuests(state)
+    if(!document.hidden&&(day.shared||sharing?.person.name!==rider))day.tick(dt)
+    if(ending!==state.ending||waiting!==waitingForGuests(state))visitLabel()
     const feet=explorer.position
+    if(day.attendance==='expected'&&state.items.poster==='stallOwner'&&state.seconds<=departureTime(state)&&
+        explorer.active&&!checkingArrival&&now>=nextArrival&&world(anchors.meet).distanceToSquared(feet)<25){
+      checkingArrival=true;nextArrival=now+1500
+      issue({kind:'arrive'}).finally(()=>{checkingArrival=false})
+    }
     const held=day.held()
     carried.visible=!!held&&explorer.active&&!explorer.flying
     if(carried.visible){
@@ -212,17 +211,39 @@ export function eveningWalk(viewer,shops,worldMap){
     root.visible=viewer.camera.position.distanceToSquared(print.root.position)<250**2
     if(root.visible){
       for(const [id,m] of Object.entries(props)){
-        const at=locate(id);m.visible=!!at && (id!=='poster'||state.active)
+        const at=itemPoint(state,id);m.visible=!!at && (id!=='poster'||state.active)
         if(m.visible)m.position.set(at[0],at[2],at[1])
       }
-      boothPoster.visible=state.ending==='stall'||(!!state.ending&&state.seconds>=state.finished+23)
+      boothPoster.visible=state.items.poster==='stallOwner'
+      if(state.items.poster===rider){
+        const a=actors.find(a=>a.person.name===rider)
+        if(a?.collider.active){
+          const at=local(a.x,a.z);props.poster.position.set(at[0],1.1,at[1]);props.poster.visible=true
+        }
+      }
     }
     action=interaction();prompt.hidden=!action
-    if(action){const label=keyName('KeyG')+' · '+action.text;if(prompt.textContent!==label)prompt.textContent=label}
+    if(action){const label=(touchLayout.matches?'':keyName('KeyG')+' · ')+action.text;if(prompt.textContent!==label)prompt.textContent=label}
     return state.active && !state.ending && root.visible
   })
-  return {pose,attach(list){actors=list},speaking(a){sharing=a},witnessReply(actor){
-    return state.witness[actor.person.name]?.at(-1)??'那段我没看见。打印店的薛宁可能知道。'
-  },get active(){return state.active},favor(name){return state.favors[name]},
+  return {pose,heldBy(id){return Object.keys(itemNames).find(key=>state.items[key]===id)},
+    carriedModel(id){return handItems[id].clone()},
+    canInvite(name){return state.active&&!state.ending&&!day.attendance&&(name===rider||name===host)},
+    joinRide(name){return issue({kind:'joinRide',organizer:name})},
+    attach(list){
+      actors=list
+      for(const a of list){
+        const line=state.favors[a.person.name]
+        if(line&&!characters.recall(a.character,player.id,'favor'))characters.observe(a.character,{kind:'favor',subject:player.id,line,weight:3})
+      }
+    },speaking(a){sharing=a},get story(){return day.story},get state(){return state},
+    connect(id,request,packet){day.connect(id,request,packet);state=day.data;visitLabel();viewer.invalidate()},
+    sync(packet){day.sync(packet);visitLabel();viewer.invalidate()},disconnect:day.disconnect,
+    witnessReply(actor){
+    return characters.recall(actor.character,day.story,'poster')?.line??state.witness[actor.person.name]?.at(-1)??'那段我没看见。打印店的薛宁可能知道。'
+  },get active(){return state.active},favor(name){
+    const a=actors.find(a=>a.person.name===name)
+    return (a&&characters.recall(a.character,player.id,'favor')?.line)??state.favors[name]
+  },
   getActors:()=>actors,nearStreet(p){return p.distanceToSquared(print.root.position)<75**2},sight}
 }

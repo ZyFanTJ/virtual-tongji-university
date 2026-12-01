@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#e5e5df"><title>同济大学嘉定校区 · 虚拟校园</title>
-<link rel="stylesheet" href="/src/ui/campus.css"><link rel="stylesheet" href="/src/ui/exploration.css"></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"><meta name="theme-color" content="#e5e5df"><title>同济大学嘉定校区 · 虚拟校园</title>
+<link rel="preload" as="fetch" href="./campus/arrival.glb" crossorigin><link rel="preload" as="fetch" href="./campus/overview.glb" crossorigin><link rel="preload" as="fetch" href="./campus/campus.json" crossorigin>
+<link rel="stylesheet" href="/src/ui/campus.css"><link rel="stylesheet" href="/src/ui/exploration.css"><link rel="stylesheet" href="/src/ui/campus-menu.css"><link rel="stylesheet" href="/src/ui/mobile.css"></head><body>
 <canvas tabindex="0" id="canvas" aria-label="嘉定校区交互三维场景"></canvas><div class="mast"><div class="wordmark">TONGJI &nbsp; / &nbsp; JIADING</div><h1>同济大学嘉定校区</h1><p>三维建筑图志</p></div>
-<aside id="liveStatus" aria-label="运行状态"><span data-position></span><time data-clock title="校园时间"></time><span data-fps>FPS …</span><span id="playerCount">联机连接中</span><span data-connection>正在连接</span></aside>
-<div class="top"><button class="iconBtn" id="perspective" title="切换玩家视角（V）">返回步行</button><button class="iconBtn" id="overhead" title="切换当前位置俯瞰或落地（M）">在此落地</button><button class="iconBtn" id="worldMap">全图</button><button class="iconBtn" id="showKeys">操作键位</button><button class="iconBtn" id="settings">Esc 菜单</button><button class="iconBtn" id="find">查找建筑</button><button class="iconBtn" id="layers">图层与资料</button></div>
+<div id="worldNotice" hidden><b></b><div><span></span></div></div><div id="noticeReader" class="srOnly" role="status"></div>
+<aside id="liveStatus" aria-label="运行状态"><span data-position></span><time data-clock title="校园时间"></time><span data-fps>FPS …</span><span id="playerCount" hidden></span><span data-connection><span role="status">连接中</span><small data-latency></small></span><span id="travelHints"><kbd data-fly>Alt</kbd> 按住飞行　<kbd data-map>Tab</kbd> 全图</span></aside>
+<div class="top"><button class="iconBtn" id="perspective" title="切换玩家视角（V）">返回步行</button><button class="iconBtn" id="overhead" title="切换当前位置俯瞰或落地（M）">在此落地</button><button class="iconBtn" id="worldMap">全图</button><button class="iconBtn" id="showKeys">操作键位</button><button class="iconBtn touchOnly" id="openKit" aria-haspopup="dialog">装备</button><button class="iconBtn" id="settings"><span class="desktopOnly">Esc </span>菜单</button><button class="iconBtn" id="find">查找建筑</button><button class="iconBtn" id="layers">图层与资料</button></div>
 <section id="searchPanel" class="panel hidden"><button class="dismiss" aria-label="关闭查找">×</button><h2>查找建筑</h2><input id="query" placeholder="输入楼名，如「济事楼」" aria-label="筛选建筑"><div class="list" id="list"></div></section>
 <section id="infoPanel" class="panel hidden"><button class="dismiss" aria-label="关闭资料">×</button><h2>图层与资料</h2><div class="actions"><button id="toggleTrees" aria-pressed="true">树木</button><button id="toggleGrades" aria-pressed="false">高度依据</button><button id="toggleLabels" aria-pressed="false">地标名称</button></div><div id="legend" class="hidden"></div>
 <details open><summary>数据与比例</summary><p id="stats"></p><p>平面采用 WGS84 局部米制坐标。纵向与横向等比例，地面取统一高程。校园范围采用开放地图边界。</p><p>建筑位置与轮廓来自开放地图。图书馆等重点建筑采用校方尺寸和外观资料。通用立面、树位及道路宽度含估算。</p></details>
@@ -12,45 +14,98 @@
 <section id="card" class="panel card hidden" aria-labelledby="bName">
 <button class="dismiss" aria-label="关闭建筑信息">×</button><span id="bKind"></span><h2 id="bName"></h2>
 <dl class="buildingFacts"><div><dt>楼层</dt><dd id="bFloors"></dd></div><div><dt>高度</dt><dd id="bHeight"></dd></div><div><dt>平面尺寸</dt><dd id="bSize"></dd></div></dl>
-<p id="bInterior" hidden></p><p id="bNote"></p><details><summary>建模依据</summary><span id="bGrade"></span><p id="bSource"></p></details></section>
+<p id="bInterior" hidden></p><div id="buildingShops" aria-label="楼内商铺" hidden></div><p id="bNote"></p><details><summary>建模依据</summary><span id="bGrade"></span><p id="bSource"></p></details></section>
 <dialog id="buildingInspect" aria-labelledby="bName"></dialog>
+<dialog id="shopGuide" class="gameDialog" aria-labelledby="shopName">
+<form method="dialog"><button aria-label="关闭店铺资料">×</button></form>
+<small data-category></small><h2 id="shopName"></h2><output></output>
+<dl><dt>营业时间</dt><dd data-hours></dd><dt>主营</dt><dd data-services></dd><dt>位置</dt><dd data-address></dd></dl>
+<small>营业时间采用虚拟校园设定</small></dialog>
 <nav class="dock" aria-label="预设视角"><button data-view="qiu">秋谷苑</button><button data-view="market">满天星商业街</button><button data-view="chun">春禾苑</button><button data-view="star">仰望星空</button><button data-view="sky">天井仰视</button><button data-view="southgate">南门</button><button data-view="gate">校前区门楼</button><button data-view="all" class="active">全校鸟瞰</button><button data-view="lake">济海图书馆</button><button data-view="front">校前区</button><button data-view="academic">教学组团</button><button data-view="sports">体育中心</button><button data-view="plan">总平面</button></nav>
 <button class="compass" id="north" title="转向正北" aria-label="转向正北">N<i id="needle"></i></button><div class="zoom"><button id="plus" aria-label="拉近">+</button><button id="minus" aria-label="拉远">−</button></div><div class="readout"><span id="scaleNum"></span><div class="scale" id="scale"></div></div><div class="hint">拖动旋转 · 右键平移 · 滚轮缩放 · 点击建筑查看资料</div>
 <div id="mapPins" aria-label="出生点地图"></div>
-<section id="spawnPanel"><h2>选择出生点</h2><div id="spawnList"></div><button id="visitEvening" hidden>友四 · 傍晚散步</button></section>
-<aside id="radar" aria-label="附近地图和前进方向"><canvas aria-label="校园道路、建筑和附近角色"></canvas><output></output></aside>
+<section id="spawnPanel"><h2>选择出生点</h2><div id="spawnList"></div><select id="touchDestination" class="touchOnly" aria-label="选择传送地点"><option value="">选择传送地点…</option></select><button id="visitEvening" hidden>友四 · 傍晚散步</button></section>
+<select class="touchOnly" id="touchViews" aria-label="选择地标视角"><option value="">地标视角…</option></select>
+<aside id="radar" aria-label="附近地图和前进方向"><canvas aria-label="校园道路、建筑和附近角色"></canvas><output></output><button class="touchOnly" id="radarMap" aria-label="打开校园全图">地图</button></aside>
 <aside id="instruments" hidden aria-label="载具仪表"><small data-kind></small><div class="speedDial"><span><strong>00</strong><small>KM/H</small></span></div><div class="driveDetail"><b data-gear></b><span data-rpm></span></div><label data-fuel>油量 <meter min="0" max="100" value="100"></meter> <b>100%</b></label><small data-controls></small></aside>
 <button type="button" id="vehiclePrompt" hidden></button><div id="itemFeedback" role="status"></div><div id="hotbar" role="toolbar" aria-label="玩家快捷栏"></div>
 <button id="doorPrompt" hidden></button><span id="insideShop" hidden></span>
 <button id="carryPrompt" hidden></button><div id="streetNotice" role="status" hidden></div>
-<div class="reticle" aria-hidden="true"></div><div class="walkPad" aria-label="步行方向"><button data-walk="KeyW" aria-label="向前走">↑</button><button data-walk="KeyA" aria-label="向左走">←</button><button data-walk="KeyS" aria-label="向后走">↓</button><button data-walk="KeyD" aria-label="向右走">→</button></div>
+<div class="reticle" aria-hidden="true"></div>
+<div id="touchHUD" class="touchOnly">
+  <div id="walkStick" class="joystick" role="group" aria-label="移动摇杆"><i></i></div>
+  <span id="touchLookHint">滑动空白处转向</span>
+  <div class="thumbActions"><button id="touchLand" hidden>降落</button><button id="touchSecondary">飞行</button><button id="touchPrimary">跳跃</button></div>
+</div>
+<dialog id="touchKit" class="gameDialog pauseMenu" aria-labelledby="kitTitle">
+  <header><h2 id="kitTitle">随身装备</h2><form method="dialog"><button>关闭</button></form></header>
+  <div id="kitSlots"></div><button id="openCamera">打开相机</button>
+</dialog>
 <div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Copernicus Sentinel 2025</div>
-<div id="loading" class="curtain"><strong>同济大学嘉定校区</strong><span id="status">正在读取三维场景…</span></div>
+<dialog id="loading" class="curtain" aria-labelledby="arrivalTitle">
+<div class="arrivalScenery" aria-hidden="true"></div><div class="arrivalInner">
+<p class="arrivalMark" lang="en">TONGJI UNIVERSITY <i></i> JIADING</p>
+<h1 id="arrivalTitle">同济大学<em>嘉定校区</em></h1>
+<div id="arrivalHome"><button type="button" class="entryPrimary" id="startJourney">进入校园 <span>→</span></button><button type="button" id="arrivalRename">更换昵称或抵达地点</button></div>
+<form id="arrivalForm" hidden><label for="arrivalName">玩家名称</label><div class="nameRow"><input id="arrivalName" type="text" autocomplete="nickname" maxlength="32" placeholder="输入你的名称" required><button type="button" id="rollName">随机取名</button></div>
+<label for="arrivalPlace">抵达地点</label><select id="arrivalPlace"></select><button class="entryPrimary" type="submit">出发 <span>→</span></button></form>
+<p id="status" role="status">正在准备校园…</p><button type="button" class="entryPrimary" id="arrivalRetry" hidden>重新加载</button>
+<footer class="arrivalCredits" aria-label="作者、版权与鸣谢">
+  <p>作者 <b>范兆宇（ZyFan）</b> · © 2026</p>
+  <details>
+    <summary>项目鸣谢</summary>
+    <dl>
+      <dt>地图与影像</dt><dd>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a>、Copernicus Sentinel</dd>
+      <dt>三维与星空</dt><dd>Three.js、Astronomy Engine 与<a href="./campus/sky-sources.txt" target="_blank" rel="noopener">星表贡献者</a></dd>
+      <dt>模型与声音</dt><dd>Kenney、Tistou Blomberg 与 OpenMSX。<a href="./campus/ASSET-CREDITS.txt" target="_blank" rel="noopener">素材署名与许可</a></dd>
+    </dl>
+  </details>
+</footer>
+</div></dialog>
 <aside id="chatDock" aria-label="聊天频道"><button type="button" id="openChannels"><b data-channel></b><span><kbd></kbd> 聊天</span></button><ol aria-live="polite" aria-relevant="additions text"></ol></aside>
 <dialog id="conversation" aria-labelledby="speaker">
 <div class="chatHead"><div id="npcPortrait" aria-hidden="true"><canvas></canvas></div><div><small id="npcRole"></small><h2 id="speaker"></h2></div><span id="npcMood"></span></div>
-<p id="speech" aria-live="polite"></p><div class="chatChoices"><button id="askLife">聊聊近况</button><button id="askNearby">问问附近</button><button id="askPast">说说你的故事</button><button id="askPoster" hidden>打听海报</button><form method="dialog"><button>再见</button></form></div></dialog>
+<p id="speech" aria-live="polite"></p><div class="chatChoices"><button id="askLife">聊聊近况</button><button id="askNearby">问问附近</button><button id="meetRide" hidden>答应去骑行社集合</button><button id="joinResident">挥手道别</button><button id="askPast">说说你的故事</button><button id="askPoster" hidden>打听海报</button><form method="dialog"><button>再见</button></form></div></dialog>
 <dialog id="movementSettings" class="gameDialog pauseMenu" aria-labelledby="settingsTitle">
-<header><button type="button" id="menuBack" aria-label="返回上一级">‹</button><h2 id="settingsTitle">游戏菜单</h2><kbd>ESC</kbd></header>
-<div data-page="root"><button data-menu="wardrobe">更衣橱 <span>›</span></button><button data-menu="player">玩家名称 <span>›</span></button><button data-menu="input">操作参数 <span>›</span></button><button data-menu="keys">键位设置 <span>›</span></button><button data-menu="time">世界时间 <span id="menuClock"></span></button><button id="openSocial">玩家互动 <span>›</span></button><button id="openAlbum">校园相册 <span>›</span></button><button id="flightFullscreen">切换全屏</button><button id="resumeGame" autofocus>返回校园</button></div>
+<header><button type="button" id="menuBack" aria-label="返回上一级">‹</button><h2 id="settingsTitle">游戏菜单</h2><kbd class="desktopOnly">ESC</kbd><form class="touchOnly" method="dialog"><button>关闭</button></form></header>
+<div data-page="root">
+<button class="touchOnly" id="sceneMenuEntry" data-menu="scene">视角与建筑 <span>›</span></button>
+<button data-menu="wardrobe">更衣橱 <span>›</span></button><button data-menu="player">玩家名称 <span>›</span></button><button data-menu="input">操作参数 <span>›</span></button><button data-menu="keys">键位设置 <span>›</span></button><button data-menu="time">世界时间与星空 <span id="menuClock"></span></button><button id="openSocial">玩家互动 <span>›</span></button><button id="openAlbum">校园相册 <span>›</span></button><button id="flightFullscreen">切换全屏</button><button id="resumeGame" autofocus>返回校园</button></div>
+<div id="touchSceneMenu" data-page="scene" hidden>
+  <button data-control="perspective">切换视角</button><button data-control="overhead">俯瞰</button>
+  <button data-control="find">查找建筑</button><button data-control="layers">图层与资料</button>
+  <button id="inspectAhead">查看面前建筑</button>
+</div>
 <div data-page="wardrobe" hidden><div class="lookPreview"><canvas aria-label="角色试穿预览，可拖动旋转"></canvas></div><div class="lookSets" aria-label="角色套装"></div><div class="lookFields"></div><div class="wearRow"><output aria-live="polite"></output><button class="wear">穿戴这套造型</button></div></div>
 <div data-page="player" hidden><form id="nameForm"><label for="playerName">头顶名称</label><input id="playerName" type="text" maxlength="32" autocomplete="off" required><button type="submit">保存名称</button><output id="nameFeedback" aria-live="polite"></output></form></div>
 <div data-page="input" hidden>
-<label for="sensitivity">鼠标灵敏度 <output for="sensitivity"></output></label><input id="sensitivity" type="range" min="0.25" max="3" step="0.05">
+<label for="sensitivity">视角灵敏度 <output for="sensitivity"></output></label><input id="sensitivity" type="range" min="0.25" max="3" step="0.05">
 <label for="speed">移动速度 <output for="speed"></output></label><input id="speed" type="range" min="0.5" max="2.5" step="0.05">
 <label for="music">背景音乐 <output for="music"></output></label><input id="music" type="range" min="0" max="1" step="0.05">
 <label for="volume">交互音量 <output for="volume"></output></label><input id="volume" type="range" min="0" max="1" step="0.05">
 <button id="resetMovement">恢复默认参数</button></div>
-<div data-page="keys" hidden><p>Esc 返回菜单。鼠标环顾，拖动也可转向。俯瞰时滚轮缩放，右键平移，Home 返回全校。</p><div id="keyList"></div><p id="keyFeedback" role="status"></p><button id="resetKeys">恢复默认键位</button></div>
-<div data-page="time" hidden><label for="timeSlider">校园时间 <output id="worldHour"></output></label>
-<input type="range" id="timeSlider" min="0" max="1439" step="1"><div class="timePresets"><button data-hour="6">清晨</button><button data-hour="12">正午</button><button data-hour="18">黄昏</button><button data-hour="22">夜晚</button><button data-hour="2">深夜</button></div>
-<label for="clockRate">时间流速</label><select id="clockRate"><option value="0">固定时间</option><option value="1">实时</option><option value="30">30 倍速</option><option value="120">120 倍速</option></select></div></dialog>
+<div data-page="keys" hidden><div class="touchOnly touchGuide"><p>左手推摇杆移动，推到底可加速。右手滑动场景转向。</p><p>靠近角色、车辆或店门时，点屏幕上的互动提示。骑车和驾驶时，前后推摇杆控制车速，左右推转弯。</p><p>点飞行起飞，按住上升或下降调整高度。点左上角地图可选择传送地点。</p></div><div class="desktopOnly"><p>Esc 返回菜单。鼠标环顾，拖动也可转向。俯瞰时滚轮缩放，右键平移，Home 返回全校。</p><div id="keyList"></div><p id="keyFeedback" role="status"></p><button id="resetKeys">恢复默认键位</button></div></div>
+<div data-page="time" hidden>
+<p>校园时间 <output id="worldHour"></output><br><span id="clockMode"></span></p>
+<form id="skyForm"><label for="skyDate">观测日期与时间（上海 UTC+8）</label>
+<input type="datetime-local" id="skyDate" required step="60">
+<div class="skyActions"><button type="submit">预览星空</button><button type="button" id="followSky">跟随校园时间</button></div></form>
+<section class="skyReport" aria-labelledby="skyHeading"><h3 id="skyHeading">嘉定天空</h3><p id="skyState"></p>
+<p id="skyMoon"></p><ul id="skyTargets" aria-label="亮星与行星方位"></ul>
+<button type="button" id="viewCourtyardSky">从「仰望星空」天井观星</button></section>
+<small>预览仅在本机生效。管理员可用 /time 调整全服日期和时间。</small></div></dialog>
 <dialog id="social" class="gameDialog pauseMenu" aria-labelledby="socialTitle"><header><h2 id="socialTitle">玩家互动</h2><form method="dialog"><button>返回</button></form></header><label>附近玩家<select id="socialTarget"></select></label><div class="socialChoices"><button value="wave">👋 打招呼</button><button value="shake">🤝 握手</button><button value="dance">♫ 跳舞</button></div><output id="socialFeedback" aria-live="polite"></output></dialog>
 <div id="socialInvite" hidden><span></span><button type="button">查看邀请</button></div>
-<dialog id="photoStudio" aria-label="自由相机"><div id="viewfinder" tabindex="0"><i></i><i></i><i></i><i></i></div><div class="photoInfo"><strong>自由相机</strong><span>WASD 移动 · Q / E 升降 · 拖动转向 · 滚轮变焦</span></div><div class="cameraBar"><button id="leaveCamera">退出</button><button id="shutter">拍摄</button><select id="photoLook" aria-label="成片色调"><option value="0">原色</option><option value="1">暖调胶片</option><option value="2">黑白</option></select><output id="lensReadout"></output></div><div id="photoFlash"></div><section id="photoProof" hidden><img alt="拍摄成片"><div><button id="retake">重拍</button><button id="keepPhoto">收入相册</button><a id="downloadShot" download>下载 JPG</a><button id="finishPhoto">完成</button></div><output></output></section></dialog>
+<dialog id="photoStudio" aria-label="自由相机">
+<div id="viewfinder" tabindex="0"><i></i><i></i><i></i><i></i></div>
+<div class="photoInfo"><strong>自由相机</strong><span class="desktopOnly">拖动转向 · 滚轮变焦</span></div>
+<div class="touchOnly photoTouch"><div class="joystick" id="cameraStick" aria-label="相机移动摇杆" role="group"><i></i></div>
+<div class="lensControls"><button id="zoomInPhoto" aria-label="拉近镜头">＋</button><button id="zoomOutPhoto" aria-label="拉远镜头">−</button></div>
+<div class="heightControls"><button data-lift="1">上升</button><button data-lift="-1">下降</button></div></div>
+<div class="cameraBar"><button id="leaveCamera">退出</button><button id="shutter">拍摄</button><select id="photoLook" aria-label="成片色调"><option value="0">原色</option><option value="1">暖调胶片</option><option value="2">黑白</option></select><output id="lensReadout"></output></div><div id="photoFlash"></div><section id="photoProof" hidden><img alt="拍摄成片"><div><button id="retake">重拍</button><button id="keepPhoto">收入相册</button><a id="downloadShot" download>下载 JPG</a><button id="finishPhoto">完成</button></div><output></output></section></dialog>
 <dialog id="album" class="gameDialog pauseMenu" aria-labelledby="albumHeading"><header><h2 id="albumHeading">校园相册</h2><form method="dialog"><button>返回</button></form></header><div id="albumEntries"></div></dialog>
 <dialog id="renderProof"><form method="dialog"><button>关闭</button></form><img alt="嘉定校区地标渲染参考"></dialog>
-<dialog id="channels" class="gameDialog" aria-label="校园聊天"><header><h2>校园频道</h2><button type="button" aria-label="关闭">×</button></header><nav aria-label="频道"></nav><ol aria-live="polite"></ol><form><input placeholder="输入消息…" aria-label="消息" maxlength="280" autocomplete="off"><button type="submit">发送</button></form></dialog>
+<dialog id="channels" class="gameDialog" aria-label="校园聊天"><header><h2>校园频道</h2><button type="button" aria-label="关闭">×</button></header><nav aria-label="频道"></nav><ol aria-live="polite"></ol><div id="commandHints" hidden aria-label="指令提示"></div><pre id="consoleReply" role="status" hidden></pre><form><input placeholder="输入消息，或 / 查看指令" aria-label="消息" maxlength="280" autocomplete="off"><button type="submit">发送</button></form></dialog>
 <dialog id="petVisit" aria-labelledby="petTitle"><form method="dialog"><button aria-label="结束互动">关闭</button></form><h2 id="petTitle"></h2><output aria-live="polite"></output><div class="actions"><button data-pet-action="pet">抚摸</button><button data-pet-action="play">玩球</button><button data-pet-action="feed">喂食</button></div></dialog>
 <script type="module" src="/src/entry.js"></script>
 </body></html>

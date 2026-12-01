@@ -21,8 +21,12 @@ function makeTile(records, material) {
       positions[at] = pos.getX(i) + r.data.position[0]
       positions[at + 1] = pos.getY(i) + r.data.position[1]
       positions[at + 2] = pos.getZ(i) + r.data.position[2]
-      colors.set([color.getX(i) * 255, color.getY(i) * 255, color.getZ(i) * 255], at)
-      gradeColors.set([grade.r * 255, grade.g * 255, grade.b * 255], at)
+      colors[at] = color.getX(i) * 255
+      colors[at + 1] = color.getY(i) * 255
+      colors[at + 2] = color.getZ(i) * 255
+      gradeColors[at] = grade.r * 255
+      gradeColors[at + 1] = grade.g * 255
+      gradeColors[at + 2] = grade.b * 255
       const j=vertex+i
       uvs[j*2]=uv.getX(i); uvs[j*2+1]=uv.getY(i); layers[j]=layer.getX(i)
     }
@@ -90,14 +94,19 @@ export async function createBuildings(viewer, catalog) {
   })
   addNightLights(viewer,records)
   const farMaterial = viewer.displayMaterial(new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.94, side: T.DoubleSide }))
-  const showGrades=await facadeMaterial(farMaterial,far.userData.facadeAtlas,viewer.renderer)
+  let gradeMode = false, showGrades
+  facadeMaterial(farMaterial,far.userData.facadeAtlas,viewer.renderer).then(toggle => {
+    showGrades=toggle
+    toggle(gradeMode)
+    viewer.invalidate()
+  }).catch(error => console.warn('远景立面贴图加载失败',error))
   const tiles = [...cells.values()].map(cell => makeTile(cell, farMaterial))
   for (const tile of tiles) group.add(tile.mesh)
   releaseModel(far)
   const thematic = new Map(Object.entries(grades).map(([key, color]) =>
     [key, new T.MeshStandardMaterial({ color, roughness: 0.93 })]))
   const normal = new WeakMap()
-  let gradeMode = false, loading = 0, pinned
+  let loading = 0, pinned, fastTravel = false
   const matrix = new T.Matrix4(), frustum = new T.Frustum(), ray = new T.Raycaster()
   function paint(r, mode) {
     r.model.traverse(m => {
@@ -139,7 +148,9 @@ export async function createBuildings(viewer, catalog) {
       }
     }
     candidates.sort((a, b) => a.score - b.score)
-    const wanted = new Set(candidates.slice(0, 10).map(c => c.r))
+    const speed = viewer.explorer.drivingSpeed ?? 0
+    fastTravel = speed > (fastTravel ? 18 : 28)
+    const wanted = new Set(candidates.slice(0, fastTravel ? 5 : 10).map(c => c.r))
     const dirty = new Set()
     for (const r of records) {
       const show = !!r.model && wanted.has(r)
@@ -160,7 +171,7 @@ export async function createBuildings(viewer, catalog) {
     for (const tile of dirty) tile.refresh()
     if (dirty.size) viewer.renderer.shadowMap.needsUpdate = true
     for (const r of wanted) {
-      if (loading >= 2) break
+      if (loading >= (fastTravel ? 1 : 2)) break
       if (!r.pending && !r.model && now >= r.retryAfter) void fetchDetail(r)
     }
     const cached = records.filter(r => r.model && !r.visible).sort((a, b) => b.used - a.used)
@@ -174,7 +185,7 @@ export async function createBuildings(viewer, catalog) {
     get loading() { return loading },
     setGrades(enabled) {
       gradeMode = enabled
-      showGrades(enabled)
+      showGrades?.(enabled)
       for (const tile of tiles) tile.setGrades(enabled)
       for (const r of records) if (r.model) paint(r, enabled)
       viewer.invalidate()

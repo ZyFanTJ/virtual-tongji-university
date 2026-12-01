@@ -1,44 +1,34 @@
-import {BackSide, Color, Mesh, ShaderMaterial, SphereGeometry, Vector3} from 'three'
+import {Color, MathUtils, Vector3} from 'three'
+import {skyAt,skyConditions} from './astronomy.js'
+import {campusSky} from './sky-renderer.js'
+import {worldMinutes,worldTimestamp,clockLabel,realClock} from './world-settings.js'
 
 export const outdoorTint={value:new Color(1,1,1)}
 export const solarDirection={value:new Vector3()}
 export const localLamp={value:new Vector3(0,-500,0)}, lampStrength={value:0}
-const storage='jiading.clock.v1'
 export function worldTime(scene,sun,hemi,renderer,invalidate){
-  const chinaTime=new Date(Date.now()+8*3600000)
-  let minutes=chinaTime.getUTCHours()*60+chinaTime.getUTCMinutes(),rate=1,explicitRate=false
-  try{const v=JSON.parse(localStorage.getItem(storage));if(v&&Number.isFinite(v.minutes)&&v.minutes>=0&&v.minutes<1440)minutes=v.minutes
-    if([1,30,120].includes(v?.rate)||v?.explicitRate&&v.rate===0)rate=v.rate;explicitRate=!!v?.explicitRate}catch{}
+  let clock=realClock(),offset=0,weather='clear',preview=null,sky,conditions,lastWorldMinute
+  const fogColor=new Color('#84999f')
+  const current=()=>worldMinutes(clock,Date.now()+offset)
+  const instant=()=>worldTimestamp(clock,Date.now()+offset)
   const direction=solarDirection.value,top=new Color(),horizon=new Color()
-  const mat=new ShaderMaterial({side:BackSide,depthWrite:false,fog:false,uniforms:{top:{value:top},horizon:{value:horizon},sunDir:{value:direction},disc:{value:new Color()},nightSky:{value:0}},
-    vertexShader:'varying vec3 skyRay; void main(){skyRay=position;vec4 clip=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position=clip.xyww;}',
-    fragmentShader:`varying vec3 skyRay; uniform vec3 top,horizon,sunDir,disc;
-    uniform float nightSky;
-    float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,39.425)))*43758.5453);}
-    void main(){vec3 n=normalize(skyRay);float h=smoothstep(-.04,.83,n.y);vec3 sky=mix(horizon,top,h);
-    float s=max(0.,dot(n,sunDir));sky+=disc*(pow(s,140.)*.28+smoothstep(.9993,.9998,s));
-    if(nightSky>.015 && n.y>.01){
-    vec3 moon=normalize(-sunDir+vec3(.13,.06,.19));float alignment=dot(n,moon);
-    float phase=1.-.72*smoothstep(.99978,.99992,dot(n,normalize(moon+vec3(.012,.006,-.007))));
-    vec3 cell=n*122.;float star=step(.963,hash(floor(cell)))*(1.-smoothstep(.035,.27,length(fract(cell)-.5)));
-    sky+=nightSky*smoothstep(.01,.18,n.y)*(vec3(.50,.60,.78)*(smoothstep(.99978,.99993,alignment)*phase+.035*pow(max(0.,alignment),190.))+star*vec3(.46,.52,.62));
-    }
-    gl_FragColor=vec4(sky,1.);
-    #include <colorspace_fragment>
-    }`})
-  const sky=new Mesh(new SphereGeometry(1,24,12),mat);sky.frustumCulled=false;sky.renderOrder=1000;scene.add(sky)
+  const paintSky=campusSky(scene,top,horizon,direction)
   let night=false
-  function apply(){
-    const a=(minutes/1440-.25)*Math.PI*2,alt=Math.sin(a),day=Math.min(1,Math.max(0,(alt+.11)/.40))
+  function apply(time){
+    sky=skyAt(time);conditions=skyConditions(sky,weather)
+    direction.copy(sky.sun.direction)
+    const alt=direction.y,day=MathUtils.smoothstep(alt,-.18,.26)
     const dusk=(1-Math.min(1,Math.abs(alt)/.42))*day
-    direction.set(Math.cos(a),alt,.4*Math.cos(a-.5)).normalize()
-    top.set('#17223b').lerp(new Color('#74a9d1'),day).lerp(new Color('#888bb8'),dusk)
+    top.set('#101a30').lerp(new Color('#74a9d1'),day).lerp(new Color('#888bb8'),dusk)
     horizon.set('#26324b').lerp(new Color('#e0e8e5'),day).lerp(new Color('#f4ab80'),dusk*.95)
-    mat.uniforms.disc.value.set('#fff0c9').multiplyScalar(day)
-    mat.uniforms.nightSky.value=1-day
+    const cloud=({clear:0,cloudy:.55,rain:.77,fog:.66})[weather]??0
+    fogColor.set(day<.25?'#293849':'#9caaae')
+    top.lerp(fogColor,cloud);horizon.lerp(fogColor,cloud)
+    scene.fog.density=({clear:.000185,cloudy:.00036,rain:.0019,fog:.0055})[weather]
+    paintSky(sky,conditions)
     scene.background.copy(horizon);scene.fog.color.copy(horizon)
     sun.color.set('#fff0dc').lerp(new Color('#ffac70'),dusk)
-    sun.intensity=day*(.9+1.5*Math.max(0,alt))
+    sun.intensity=day*(.9+1.5*Math.max(0,alt))*(1-cloud)
     hemi.intensity=.37+1.05*day;hemi.color.set('#8caae8').lerp(new Color('#f2f5f4'),day)
     hemi.groundColor.set('#495268').lerp(new Color('#a9afa1'),day)
     scene.environmentIntensity=.07+.45*day
@@ -46,19 +36,26 @@ export function worldTime(scene,sun,hemi,renderer,invalidate){
     sun.position.copy(sun.target.position).addScaledVector(direction,3900)
     renderer.shadowMap.needsUpdate=true;night=alt<.13
     document.body.classList.toggle('campusNight',night)
-    document.dispatchEvent(new Event('campustime'));invalidate()
+    invalidate()
   }
-  function save(){try{localStorage.setItem(storage,JSON.stringify({minutes,rate,explicitRate}))}catch{}}
-  let last=performance.now()
-  setInterval(()=>{
-    const now=performance.now(),dt=(now-last)/60000;last=now
-    if(rate&&!document.hidden){const prev=Math.floor(minutes);minutes=(minutes+dt*rate)%1440;if(prev!==Math.floor(minutes))apply()}
-  },1000)
-  window.addEventListener('pagehide',save)
-  apply()
-  return {direction,get night(){return night},get minutes(){return Math.floor(minutes)},get rate(){return rate},
-    get preciseMinutes(){return (minutes+(document.hidden?0:(performance.now()-last)*rate/60000))%1440},
-    setTime(m){minutes=Math.min(1439,Math.max(0,Number(m)));last=performance.now();apply();save()},
-    setRate(r){explicitRate=true;rate=Number(r);last=performance.now();save();apply()},
-    label(){const m=Math.floor(minutes);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}}
+  function update(force=false){
+    const world=instant(),time=preview??world,worldMinute=Math.floor(world/60000)
+    const step=clock.rate>1?10000:60000
+    if(force||!sky||Math.floor(time/step)!==Math.floor(sky.instant/step))apply(time)
+    if(force||worldMinute!==lastWorldMinute){
+      lastWorldMinute=worldMinute;document.dispatchEvent(new Event('campustime'))
+    }
+  }
+  setInterval(()=>{if(!document.hidden)update()},250)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)update(true)})
+  update(true)
+  return {direction,get night(){return night},get minutes(){return Math.floor(current())},get rate(){return clock.rate},
+    get preciseMinutes(){return current()},get mode(){return clock.mode},get weather(){return weather},
+    get instant(){return instant()},get sky(){return sky},get conditions(){return conditions},get preview(){return preview},
+    observe(time){if(time===null||Number.isFinite(time)){preview=time;update(true)}},
+    label(){return clockLabel(current())},
+    sync(settings){
+      clock=settings.clock;weather=settings.weather;offset=settings.serverTime-Date.now()
+      update(true)
+    }}
 }

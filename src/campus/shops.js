@@ -2,6 +2,7 @@ import { BoxGeometry, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, Point
 import {localLamp,lampStrength} from './world-time.js'
 import {keyName} from '../ui/keymap.js'
 import {shopChime} from './shop-chime.js'
+import {shopProfile,shopIsOpen} from './shop-directory.js'
 
 const staff = {
   print: ['打印店店员','你好，要打印论文还是装订资料？','黑白打印、彩印和装订都在这里，复印机在旁边。'],
@@ -42,7 +43,9 @@ export function addShops(viewer,buildings,halls) {
     for(const x of [-.82,.82])part(metal,x,1.17,0,.055,2.36,.10)
     for(const y of [.05,1.01,2.32])part(metal,0,y,0,1.68,.055,.10)
     part(metal,.61,1.12,-.09,.045,.39,.08)
-    const shop={name,kind,root,leaf,open:false,slide:0,glow,manualLight:null,lastChime:-Infinity,
+    const profile=shopProfile(name,record.building.id)
+    const shop={name,kind,root,leaf,open:false,slide:0,glow,manualLight:null,lastChime:-Infinity,profile,
+      get trading(){return !profile||shopIsOpen(profile,viewer.clock.minutes)},
       lampPosition:root.localToWorld(new Vector3(0,hall?3.6:2.52,hall?record.depth*.44:3.35)),
       localX(x,z){return (x-root.position.x)*c+(z-root.position.z)*s},
       localZ(x,z){return -(x-root.position.x)*s+(z-root.position.z)*c},
@@ -61,12 +64,12 @@ export function addShops(viewer,buildings,halls) {
   explorer.walls.addObstacle((x,z,low,high,r)=>high>.12&&low<2.46&&shops.some(s=>inDoor(s,x,z,r)))
   function useDoor(){
     if(!explorer.active||explorer.flying||!nearby||document.querySelector('dialog[open]'))return false
-    if(nearSwitch){document.dispatchEvent(new Event('campusswitch'));nearby.manualLight=!(nearby.manualLight??viewer.clock.night);viewer.invalidate();return true}
+    if(nearSwitch){document.dispatchEvent(new Event('campusswitch'));nearby.manualLight=!(nearby.manualLight??nearby.trading);viewer.invalidate();return true}
     if(nearby.open && Math.abs(nearby.localX(explorer.position.x,explorer.position.z))<1.19 &&
         Math.abs(nearby.localZ(explorer.position.x,explorer.position.z))<.42)return true
     nearby.open=!nearby.open;document.dispatchEvent(new Event(nearby.open?'campusdooropen':'campusdoorclose'));viewer.invalidate();return true
   }
-  function actionName(){return nearSwitch?((nearby.manualLight??viewer.clock.night)?'关灯':'开灯'):(nearby.open?'关门':'开门')}
+  function actionName(){return nearSwitch?((nearby.manualLight??nearby.trading)?'关灯':'开灯'):(nearby.open?'关门':'开门')}
   explorer.addInteraction(()=>nearby?{distance:interactionDistance,door:true,label:actionName()+' · '+nearby.name,use:useDoor}:null)
   prompt.onclick=useDoor
   viewer.onAnimationFrame(now=>{
@@ -78,7 +81,7 @@ export function addShops(viewer,buildings,halls) {
     let nearestLamp=null,minDistance=20**2
     for(const shop of shops){
       shop.root.visible=viewer.camera.position.distanceToSquared(shop.root.position)<190**2
-      const on=shop.kind==='hall'||(shop.manualLight??viewer.clock.night)
+      const on=shop.manualLight??shop.trading
       shop.glow.color.setHex(on?0xffe4ae:0x8b8f86)
       const lampDistance=viewer.camera.position.distanceToSquared(shop.lampPosition)
       if(on&&lampDistance<minDistance){nearestLamp=shop;minDistance=lampDistance}

@@ -32,8 +32,8 @@ try {
     }
     Invoke-Checked 'npm.cmd' @('run', 'build')
     $files = @('dist', 'package.json', 'deploy/catnex', 'tools/chat-server.mjs',
-        'tools/world-server.mjs', 'tools/social-world.mjs', 'src/campus/appearance.js',
-        'src/campus/channel-message.js', 'src/viewer/contacts.js')
+        'tools/admin-world.mjs', 'src/campus/world-settings.js', 'src/campus/spawns.js', 'src/campus/residents.js', 'tools/world-server.mjs', 'tools/social-world.mjs', 'tools/street-world.mjs', 'src/campus/street-day.js', 'src/campus/appearance.js',
+        'src/campus/channel-message.js', 'src/campus/characters.js', 'src/viewer/contacts.js')
     Invoke-Checked 'tar' (@('-czf', $archive) + $files)
     $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLowerInvariant()
     $remote = (& ssh @sshOptions $SshHost 'mktemp -d /tmp/virtual-tongji.XXXXXXXX')

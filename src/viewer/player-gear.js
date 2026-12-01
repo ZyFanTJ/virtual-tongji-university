@@ -1,6 +1,7 @@
 import { BoxGeometry, BufferAttribute, Color, Group, InstancedMesh, Object3D, Mesh, MeshLambertMaterial, TorusGeometry } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { figure } from './figure.js'
+import { fadeNearCamera } from './near-camera-fade.js'
 
 export const activities=[
   {id:'walk',label:'步行',icon:'🥾'},
@@ -25,7 +26,7 @@ function coloredPart(geo,color) {
 let bikeTemplate
 export function bicycle(){
   if(bikeTemplate)return bikeTemplate.clone(true)
-  const material=new MeshLambertMaterial({vertexColors:true})
+  const material=fadeNearCamera(new MeshLambertMaterial({vertexColors:true}))
   const rider=[],cycle=[]
   for(const p of figure('bike',0)){
     const geometry=p.wheel?new TorusGeometry(1,.095,4,12).rotateY(Math.PI/2):new BoxGeometry()

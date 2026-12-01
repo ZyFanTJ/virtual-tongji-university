@@ -1,0 +1,200 @@
+.touchOnly { display:none }
+.touchLayout {
+  --left: max(12px, env(safe-area-inset-left));
+  --right: max(12px, env(safe-area-inset-right));
+  --top: max(10px, env(safe-area-inset-top));
+  --bottom: max(10px, env(safe-area-inset-bottom));
+  --thumb-bottom: calc(var(--bottom) + 23px);
+  --stick: clamp(94px, 24vmin, 124px);
+  --glass: #172e29e6;
+  --rim: 1px solid #c4d6be71;
+  -webkit-text-size-adjust:100%;
+}
+.touchLayout .touchOnly:not([hidden]) { display:block }
+.touchLayout .desktopOnly,.touchLayout [hidden] { display:none!important }
+.touchLayout :is(button,select,summary) { touch-action:manipulation }
+.touchLayout :is(input:not([type=range]), select) { font-size:16px }
+.touchLayout .hint,.touchLayout .walking:not(.worldMap) .hint,.touchLayout .dock,
+.touchLayout .mast,.touchLayout .zoom,.touchLayout .compass,.touchLayout .readout,
+.touchLayout #showKeys,.touchLayout .top :is(#perspective,#overhead,#find,#layers),
+.touchLayout :is(body:not(.walking),.worldMap) #openKit,.touchLayout .walking #worldMap,
+.touchLayout .walking #touchViews,.touchLayout .worldMap #touchViews { display:none }
+
+/* Keep the middle of the viewport available for looking and interacting. */
+.touchLayout body .top {
+  z-index:4; inset:var(--top) var(--right) auto auto; display:flex; flex-direction:row;
+  align-items:center; gap:6px; max-height:none; overflow:visible;
+}
+.touchLayout .top .iconBtn,.touchLayout #touchViews {
+  background:var(--glass); border:var(--rim); border-radius:22px; color:#fff7df;
+  font:600 14px/1 system-ui; min-height:44px; padding:0 14px; box-shadow:0 2px 8px #102a272b;
+}
+.touchLayout #touchViews { position:absolute; bottom:var(--thumb-bottom); left:var(--left); max-width:55vw; }
+.touchLayout #liveStatus,.touchLayout .walking #liveStatus {
+  inset:var(--top) auto auto var(--left); width:auto; display:block; background:var(--glass);
+  border:var(--rim); border-radius:20px; padding:6px 10px;
+}
+.touchLayout .walking #liveStatus { left:calc(var(--left) + 78px) }
+.touchLayout body #liveStatus > :not([data-clock]):not([data-connection]) { display:none }
+.touchLayout body #liveStatus [data-connection] { display:block; margin:0; font-size:10px; line-height:1.4; }
+.touchLayout #liveStatus [data-latency] { display:none }
+.touchLayout .walking #liveStatus #travelHints { display:none }
+.touchLayout body #liveStatus [data-clock] { margin:0; font:600 14px/1.2 Consolas,monospace; letter-spacing:.04em; color:#edf2dc; }
+.touchLayout .walking:not(.worldMap) #radar { top:var(--top); left:var(--left); bottom:auto; width:66px; }
+.touchLayout .walking:not(.worldMap) #radar canvas { width:66px; height:66px; border-width:2px; }
+.touchLayout #radar output { display:none }
+.touchLayout #radarMap {
+  pointer-events:auto; position:absolute; inset:0; width:100%; height:100%; padding:42px 0 0;
+  background:linear-gradient(0deg,#152b27e6,transparent 46%); border-radius:50%; color:#fff6de;
+  font:650 12px system-ui; text-shadow:0 1px 2px #102723;
+}
+.touchLayout #credit,.touchLayout .walking #credit {
+  top:auto; right:var(--right); bottom:env(safe-area-inset-bottom,0px);
+  max-width:95vw; font-size:8px; z-index:1;
+}
+.touchLayout #chatDock,.touchLayout .walking:has(#instruments:not([hidden])) #chatDock {
+  inset:calc(var(--top) + 50px) var(--right) auto auto; width:max-content; max-width:min(46vw,230px);
+  border:var(--rim); border-radius:12px; padding:0 10px; background:#18312ad9; font-size:12px;
+}
+.touchLayout #openChannels { min-height:44px; gap:8px }
+.touchLayout #openChannels b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.touchLayout #chatDock kbd,.touchLayout #chatDock li:not(:last-child),
+.touchLayout #chatDock[data-empty=true] ol,.touchLayout .worldMap #chatDock { display:none }
+.touchLayout #chatDock ol { display:block; margin:-3px 0 6px; max-height:1.4em }
+.touchLayout .walking:not(.worldMap) #instruments:not([hidden]) {
+  inset:calc(var(--top) + 80px) auto auto var(--left); display:flex; gap:8px; align-items:center;
+  width:auto; border-radius:8px; padding:5px 8px; background:var(--glass); border:var(--rim);
+}
+.touchLayout #instruments :is([data-kind],[data-rpm],[data-controls],meter),.touchLayout .speedDial:before { display:none }
+.touchLayout #instruments .speedDial { height:auto; display:block }
+.touchLayout .speedDial strong { font-size:19px }
+.touchLayout #instruments :is(.driveDetail,label) { margin:0 }
+.touchLayout #instruments label b { margin-left:3px }
+.touchLayout #worldNotice { top:calc(var(--top) + 119px); width:min(92%,480px); font-size:12px }
+.touchLayout #streetNotice:not([hidden]),.touchLayout #socialInvite:not([hidden]) { top:calc(var(--top) + 123px); width:max-content; max-width:88vw; z-index:6; }
+
+.touchLayout body #touchHUD { display:none }
+.touchLayout .walking:not(.worldMap):not(:has(dialog[open])) #touchHUD { display:block; position:fixed; inset:0; pointer-events:none; z-index:3; user-select:none; -webkit-user-select:none; }
+.touchLayout .joystick {
+  position:absolute; left:var(--left); bottom:var(--thumb-bottom); width:var(--stick); aspect-ratio:1;
+  border-radius:50%; border:1.5px solid #ecf5df96; background:radial-gradient(circle,#6179634a 35%,#17352c78 37%,#213e359e 67%,#c1cbb94d 69%,#26483b80 71%);
+  box-shadow:0 2px 10px #0a1e2033; touch-action:none; pointer-events:auto;
+}
+.joystick i {
+  position:absolute; width:39%; aspect-ratio:1; top:50%; left:50%; border-radius:50%;
+  transform:translate(calc(-50% + var(--stick-x,0px)),calc(-50% + var(--stick-y,0px)));
+  background:#e0e7d6d9; border:1px solid #fffbe7d9; box-shadow:0 2px 6px #142c2480; pointer-events:none;
+}
+.joystick.engaged i { background:#f5dfaa }
+.touchLayout #touchLookHint {
+  position:absolute; bottom:calc(var(--thumb-bottom) + var(--stick) + 8px); left:var(--left);
+  color:#fff8e4; font-size:11px; padding:3px 9px; border-radius:12px; background:#172e29c9;
+}
+.thumbActions { position:absolute; right:var(--right); bottom:var(--thumb-bottom); display:flex; align-items:end; gap:9px; }
+.touchLayout .thumbActions button {
+  pointer-events:auto; touch-action:none; border:var(--rim); width:52px; height:52px; border-radius:50%;
+  background:var(--glass); color:#f5f2de; font:650 14px system-ui; user-select:none; -webkit-touch-callout:none;
+}
+.touchLayout .thumbActions #touchPrimary { width:64px; height:64px; background:#e8d5a8ed; border-color:#fff0ca; color:#263b31; }
+.touchLayout .thumbActions #touchLand { position:absolute; bottom:72px; right:3px; height:44px; border-radius:18px; }
+.touchLayout .thumbActions button:is(:active,.engaged),.touchLayout .photoTouch button.engaged { background:#8fa87e!important; color:#132b24!important }
+.touchLayout .walking #hotbar { display:none }
+.touchLayout #vehiclePrompt:not([hidden]),.touchLayout #carryPrompt:not([hidden]),.touchLayout #doorPrompt:not([hidden]) {
+  left:auto; right:var(--right); transform:none; max-width:min(56vw,300px); width:max-content; bottom:calc(var(--thumb-bottom) + 74px);
+  min-height:44px; white-space:normal; border-radius:22px; text-align:center; padding:7px 16px;
+}
+.touchLayout .walking #doorPrompt { display:none }
+.touchLayout #carryPrompt:not([hidden]) { bottom:calc(var(--thumb-bottom) + 130px) }
+.touchLayout .walking #itemFeedback:not(:empty),.touchLayout #insideShop:not([hidden]) {
+  top:auto; bottom:calc(var(--thumb-bottom) + 2px); max-width:90vw; text-align:center; white-space:normal; pointer-events:none;
+}
+.touchLayout .walking #itemFeedback:not(:empty) { bottom:calc(var(--thumb-bottom) + var(--stick) + 92px); }
+.touchLayout #insideShop:not([hidden]) { top:calc(var(--top) + 42px); left:calc(var(--left) + 76px); bottom:auto; transform:none; max-width:36vw; font-size:11px }
+.touchLayout body:has(.panel:not(.hidden)):not(:has(#buildingInspect[open])) :is(#touchHUD,#chatDock,#vehiclePrompt,#carryPrompt) { visibility:hidden }
+
+/* Game sheets scroll within the visible area, including above the soft keyboard. */
+.touchLayout :is(.gameDialog,#conversation,#petVisit,#buildingInspect) {
+  box-sizing:border-box; position:fixed; inset:auto var(--right) max(var(--bottom),calc(100dvh - var(--visible-top,0px) - var(--visible-height,100dvh) + 6px)) var(--left);
+  margin:0 auto; width:min(100% - var(--left) - var(--right),480px);
+  max-height:calc(var(--visible-height,100dvh) - var(--top) - var(--bottom) - 8px);
+  overflow:auto; overscroll-behavior:contain; border-radius:15px;
+}
+.touchLayout :is(.gameDialog,#conversation,#petVisit,.panel,#photoProof) :is(button,select,summary,a[download]) { min-height:44px }
+.touchLayout :is(.gameDialog,.panel) input:not([type=range]),.touchLayout #arrivalForm :is(input,select) { min-height:44px; font-size:16px }
+.touchLayout .gameDialog header { position:static; padding-bottom:8px; margin-bottom:8px }
+.touchLayout .pauseMenu [data-page=root]:not([hidden]),.touchLayout #touchSceneMenu:not([hidden]),.touchLayout .chatChoices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+.pauseMenu [data-page=root] > #sceneMenuEntry { display:none }
+.touchLayout .pauseMenu [data-page=root] > #sceneMenuEntry:not([hidden]) { display:block }
+.touchLayout #menuClock { display:none }
+.touchLayout .pauseMenu [data-page=root] > button { margin:0; width:auto; font-size:14px; }
+.touchLayout #resumeGame { grid-column:1/-1; text-align:center }
+.touchLayout .lookFields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.touchLayout .lookFields select { min-width:0; font-size:14px }
+.touchLayout .touchGuide p { font-size:14px; line-height:1.6 }
+.touchLayout .chatChoices button { width:100%; font-size:14px }
+.touchLayout #touchKit #hotbar {
+  position:static; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px;
+  transform:none; background:none; border:0; box-shadow:none; padding:0;
+}
+.touchLayout #touchKit #hotbar button { min-width:0; height:68px; border-radius:8px }
+.touchLayout #touchKit #hotbar kbd { display:none }
+.touchLayout #touchKit #hotbar b { font-size:12px }
+.touchLayout #openCamera { width:100%; margin-top:10px }
+.touchLayout #channels[open] {
+  inset-inline:var(--left) var(--right); margin-inline:auto; top:auto;
+  bottom:max(var(--bottom),calc(100dvh - var(--visible-height,100dvh) - var(--visible-top,0px) + 6px));
+  max-height:calc(var(--visible-height,100dvh) - var(--top) - var(--bottom));
+  display:flex; flex-direction:column; padding:12px; color:#edeedd;
+}
+.touchLayout #channels header { margin:0; padding:0 }
+.touchLayout #channels ol { min-height:36px; height:min(28dvh,180px); flex:1 1 auto; margin:6px 0; }
+.touchLayout #channels :is(header,nav,form) { flex-shrink:0 }
+.touchLayout #channels #commandHints { max-height:68px; overflow:auto; flex-shrink:0 }
+.touchLayout #channels #commandHints button { min-height:32px }
+.touchLayout #consoleReply { flex-shrink:1; min-height:0 }
+.touchLayout :is(#searchPanel,#infoPanel,#card):not(.hidden) {
+  top:auto; bottom:max(var(--bottom),calc(100dvh - var(--visible-height,100dvh) - var(--visible-top,0px) + 6px)); left:var(--left); right:var(--right); width:auto; max-width:480px; margin:auto;
+  max-height:calc(var(--visible-height,100dvh) - var(--top) - 62px); z-index:5; overscroll-behavior:contain;
+}
+.touchLayout #buildingInspect #card { position:static; width:100%; margin:0; max-height:inherit }
+.touchLayout .panel .dismiss { min-width:44px }
+.touchLayout .worldMap #spawnPanel {
+  inset:auto var(--right) calc(var(--bottom) + 12px) var(--left); width:auto; max-width:440px; margin:auto;
+  transform:none; display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px; padding:10px;
+}
+.touchLayout #spawnPanel h2 { grid-column:1/-1; margin:0 }
+.touchLayout #spawnList { display:none }
+.touchLayout #touchDestination,.touchLayout #visitEvening { min-height:44px; min-width:0; margin:0; font-size:14px; border-radius:6px; }
+.touchLayout #touchDestination { width:100%; background:#344d40; color:#f6f2df; border:1px solid #91a98e }
+.touchLayout #mapPins .portalPin { width:44px; height:44px }
+.touchLayout .mapLeader { position:absolute; height:2px; background:#ddfff2; transform-origin:left center; box-shadow:0 1px 2px #152e26; }
+.touchLayout #loading[open] { height:var(--visible-height,100dvh); top:var(--visible-top,0px); max-height:100dvh; padding:max(20px,var(--top)) max(22px,var(--right)) max(20px,var(--bottom)) max(22px,var(--left)); }
+.touchLayout #loading .arrivalCredits details { background:transparent; color:inherit; border:0; padding:0; margin-top:2px }
+.touchLayout #loading .arrivalCredits summary { min-height:32px }
+.touchLayout #arrivalForm .entryPrimary { min-width:0 }
+.touchLayout #arrivalTitle { font-size:clamp(36px,7.5vmin,62px) }
+
+.touchLayout .photoInfo { top:var(--top); left:var(--left); transform:none; }
+.touchLayout .photoTouch { pointer-events:none }
+.touchLayout .photoTouch .joystick { bottom:calc(var(--bottom) + 62px) }
+.touchLayout .photoTouch :is(.heightControls,.lensControls) { position:absolute; display:flex; gap:5px; right:var(--right); pointer-events:auto; }
+.touchLayout .heightControls { bottom:calc(var(--bottom) + 63px) }
+.touchLayout .lensControls { top:var(--top) }
+.touchLayout #photoStudio .photoTouch button { min-width:44px; height:44px; touch-action:none }
+.touchLayout .cameraBar { bottom:var(--bottom); gap:5px; padding:5px; max-width:calc(100% - var(--left) - var(--right)); width:max-content; }
+.touchLayout #photoStudio :is(.cameraBar,#photoProof) :is(button,select,a) { padding:6px 10px; min-height:44px; font-size:14px }
+.touchLayout #photoProof { z-index:2; padding:var(--top) var(--right) var(--bottom) var(--left); overflow:auto }
+.touchLayout #photoProof img { max-width:100%; max-height:65dvh }
+.touchLayout #photoProof > div { flex-wrap:wrap; justify-content:center; gap:5px; padding:5px }
+.touchLayout #photoStudio:has(#photoProof:not([hidden])) :is(.photoTouch,.cameraBar,.photoInfo) { visibility:hidden }
+
+@media (max-height:540px) and (orientation:landscape) {
+  .touchLayout { --stick:92px; --thumb-bottom:calc(var(--bottom) + 6px); }
+  .touchLayout #arrivalTitle em { display:inline; margin-left:.25em }
+  .touchLayout .worldMap #spawnPanel { left:var(--left); right:auto; width:min(44vw,380px); }
+  .touchLayout #touchLookHint { left:calc(var(--left) + var(--stick) + 6px); bottom:var(--thumb-bottom); }
+  .touchLayout #vehiclePrompt:not([hidden]),.touchLayout #carryPrompt:not([hidden]) { left:50%; right:auto; transform:translateX(-50%); bottom:var(--thumb-bottom); max-width:44vw }
+  .touchLayout #carryPrompt:not([hidden]) { bottom:calc(var(--thumb-bottom) + 47px) }
+  .touchLayout .walking #itemFeedback:not(:empty) { bottom:calc(var(--thumb-bottom) + 94px) }
+  .touchLayout :is(#worldNotice,#streetNotice:not([hidden])) { top:var(--top); width:min(44vw,420px) }
+}

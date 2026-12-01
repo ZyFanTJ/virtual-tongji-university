@@ -1,9 +1,15 @@
+import {randomBytes} from 'node:crypto'
 import {campusWorld} from './world-server.mjs'
 import {validMessage} from '../src/campus/channel-message.js'
 
 export function campusChannels(){
   function install(server){
-    const clients=new Set(),history=new Map(),connect=campusWorld(server.middlewares)
+    let key=process.env.CAMPUS_ADMIN_KEY
+    if(!key&&server.config?.command==='serve'&&!server.config.isPreview){
+      key=randomBytes(18).toString('base64url')
+      console.info('校园管理员临时密钥（仅本次启动有效） '+key)
+    }
+    const clients=new Set(),history=new Map(),connect=campusWorld(server.middlewares,{key})
     server.middlewares.use('/__campus/chat',async(req,res,next)=>{
       if(req.url.split('?')[0]!=='/')return next()
       if(req.method==='GET'&&req.headers.accept?.includes('text/event-stream')){

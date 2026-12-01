@@ -115,7 +115,7 @@ export function createWallIndex(){
     const loX=ix*2-2.2,hiX=ix*2+4.2,loZ=iz*2-2.2,hiZ=iz*2+4.2
     for(let i=Math.floor(loX/cellSize);i<=Math.floor(hiX/cellSize);i++)
       for(let j=Math.floor(loZ/cellSize);j<=Math.floor(hiZ/cellSize);j++)
-        if(cells.get(key(i,j))?.some(t=>t.maxY>baseHeight))return false
+        if(cells.get(key(i,j))?.some(t=>t.maxY>baseHeight && t.minX<=hiX && t.maxX>=loX && t.minZ<=hiZ && t.maxZ>=loZ))return false
     for(const cx of [loX,hiX])for(const cz of [loZ,hiZ]){
       if(waterCell(cx,cz)||rooms?.hasArea(cx,cz))return false
     }

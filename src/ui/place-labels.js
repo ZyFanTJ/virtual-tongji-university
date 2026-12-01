@@ -3,7 +3,8 @@ const landmarks={
   'way-1456432428':['体育中心 · 游泳馆',1,'游泳馆'],'campus-clinic':['校医院',1],
   yangwangxingkong:['仰望星空',1],'south-gate':['南门',1],
   tongde:['同德楼',2],tongxin:['同心楼',2],jiren:['济人楼',2],jishi:['济事楼',2],
-  'way-1560972528':['夏菽苑食堂',2,'夏菽苑'],'way-266233212':['满天星广场',2]
+  'way-1560972528':['夏菽苑食堂',2,'夏菽苑'],'way-266233212':['满天星广场',2],
+  'fitness-walk-kiosks':['健身区旁服务亭',3,'服务亭'],'you2-backstreet':['友园2号楼底商',3,'友2底商']
 }
 export function mapPlaces(catalog){
   const places=[]

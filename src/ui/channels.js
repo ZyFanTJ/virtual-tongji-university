@@ -1,14 +1,18 @@
+import {bindAdminConsole} from './admin-console.js'
+import {bindAnnouncements} from './announcements.js'
 import {profile} from '../campus/player-profile.js'
 import {bindWorld} from '../viewer/multiplayer.js'
 import {channels,validMessage} from '../campus/channel-message.js'
 import {command,keyName} from './keymap.js'
+import {touchLayout} from './touch-input.js'
 
-export function bindChannels(viewer,actors){
+export function bindChannels(viewer,actors,street,pets,characters,setConnection){
   const dialog=document.querySelector('#channels'),openButton=document.querySelector('#openChannels')
   const list=dialog.querySelector('ol'),form=dialog.querySelector('form'),input=form.querySelector('input'),nav=dialog.querySelector('nav')
   const dock=document.querySelector('#chatDock'),feed=dock.querySelector('ol')
   function paintDock(){
     const messages=history.filter(m=>m.channel===current).slice(-3)
+    dock.dataset.empty=String(!messages.length)
     dock.querySelector('[data-channel]').textContent=(current==='nearby'?'附近频道 · 45 m':channels[current]+'频道')+(hiddenCount?' · '+hiddenCount:'')
     const lines=messages.map(m=>{
       const row=document.createElement('li'),who=document.createElement('b')
@@ -31,9 +35,14 @@ export function bindChannels(viewer,actors){
   }
   const streamURL=new URL(endpoint);streamURL.searchParams.set('instance',id())
   const stream=new EventSource(streamURL)
-  bindWorld(viewer,stream,new URL('world',endpoint))
-  stream.onopen=()=>{serverOnline=true;for(const m of pending.values())deliver(m)}
-  stream.onerror=()=>{serverOnline=false}
+  const request=bindWorld(viewer,stream,new URL('world',endpoint),street,(state,rtt)=>{
+    const connected=state==='online',flush=connected&&!serverOnline
+    serverOnline=connected
+    setConnection(state,rtt)
+    if(flush)for(const m of pending.values())deliver(m)
+  })
+  const consoleUI=bindAdminConsole({input,dialog,request,actors,pets,characters,viewer})
+  bindAnnouncements(stream)
   stream.onmessage=e=>{try{receive(JSON.parse(e.data))}catch{}}
   if(tab)tab.onmessage=e=>receive(e.data)
   window.addEventListener('pagehide',e=>{if(!e.persisted){stream.close();tab?.close()}})
@@ -86,17 +95,19 @@ export function bindChannels(viewer,actors){
     if(document.querySelector('dialog[open]'))return
     viewer.explorer.pauseInput();dialog.showModal()
     if(document.pointerLockElement)document.exitPointerLock()
-    select(current);input.focus()
+    select(current);if(!touchLayout.matches)input.focus()
   }
   openButton.onclick=open;dialog.querySelector('header button').onclick=()=>dialog.close()
-  dialog.addEventListener('close',()=>{paintDock();viewer.renderer.domElement.focus()})
+  dialog.addEventListener('close',()=>{paintDock();viewer.explorer.resumeMouseLook()})
   document.addEventListener('keydown',e=>{
-    if(command(e.code)==='KeyT'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable=true]')&&!document.querySelector('dialog[open]')){e.preventDefault();open()}
+    const slash=e.key==='/'&&command(e.code)===e.code
+    if((slash||command(e.code)==='KeyT')&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable=true]')&&!document.querySelector('dialog[open]')){e.preventDefault();open();input.focus();if(slash){input.value='/';consoleUI.suggest()}}
   })
   function label(){dock.querySelector('kbd').textContent=keyName('KeyT');openButton.title=keyName('KeyT')+' · 聊天或切换频道'}
   label();paintDock();document.addEventListener('campuskeys',label)
-  form.onsubmit=e=>{
-    e.preventDefault();const text=input.value.trim();if(!text)return
+  form.onsubmit=async e=>{
+    e.preventDefault();if(await consoleUI.submit())return
+    const text=input.value.trim();if(!text)return
     if(current==='nearby'&&!viewer.explorer.active){input.setCustomValidity('请先选择出生点进入校园。');input.reportValidity();input.setCustomValidity('');return}
     const p=viewer.explorer.position,channel=current;input.value=''
     publish(channel,profile.name,'player',text,p.x,p.z)
@@ -105,7 +116,7 @@ export function bindChannels(viewer,actors){
     if(!candidates.length||Date.now()-lastReply<1800)return
     const a=candidates.find(a=>text.includes(a.person.name))??candidates[Math.floor(Math.random()*candidates.length)]
     lastReply=Date.now()
-    const line=/食堂|吃饭|饿/.test(text)?'友园四号楼对面就是秋谷苑小食堂。':
+    const line=/海报|骑行社集合/.test(text)&&street.active?street.witnessReply(a):/食堂|吃饭|饿/.test(text)?'友园四号楼对面就是秋谷苑小食堂。':
       /骑|车|路线/.test(text)?(a.kind==='bike'?'我常沿济海绕一圈。到商业街记得慢下来，人多。':a.person.habit):
       /过去|以前|故事/.test(text)?a.person.past:/你好|大家好|在吗/.test(text)?'你好，我是'+a.person.name+'。'+a.person.habit:
       a.person.habit

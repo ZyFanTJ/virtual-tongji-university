@@ -4,14 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node tools/build-arrival.mjs && node tools/build-shopfronts.mjs",
     "dev": "vite --host 0.0.0.0",
-    "asset:interiors": "node tools/build-room-entrances.mjs && node tools/build-room-models.mjs && node tools/build-overview.mjs && node tools/build-radar.mjs",
+    "asset:interiors": "node tools/build-room-entrances.mjs && node tools/build-room-models.mjs && npm run asset:build && node tools/build-radar.mjs",
     "asset:amenities": "node tools/build-campus-amenities.mjs && npm run asset:interiors",
-    "asset:build": "node tools/build-overview.mjs",
-    "build": "node tools/build-overview.mjs && vite build && node tools/precompress.mjs",
+    "asset:build": "node tools/build-arrival.mjs && node tools/build-shopfronts.mjs && node tools/build-overview.mjs",
+    "build": "npm run asset:build && vite build && node tools/precompress.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
+    "astronomy-engine": "2.1.19",
     "three": "0.180.0"
   },
   "devDependencies": {

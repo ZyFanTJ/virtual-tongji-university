@@ -1,0 +1,70 @@
+/* The opening image is a shot of the campus model. Crossfade to the live aerial camera once ready. */
+#loading:not([open]),#loading [hidden],#worldNotice[hidden],#commandHints[hidden],#consoleReply[hidden]{display:none}
+#loading[open]{position:fixed;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;padding:clamp(20px,5vh,64px) clamp(20px,8vw,145px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;background:transparent;color:#fffdf1;overflow:auto;isolation:isolate}
+#loading::backdrop{background:transparent}
+body.arriving> :not(#canvas):not(#loading):not(script){visibility:hidden}
+.arrivalScenery,#loading:before{position:fixed;inset:0;pointer-events:none}
+.arrivalScenery{z-index:-2;background:#2c433e url('/campus/arrival-aerial.jpg') center/cover;animation:arrivalDrift 16s ease-out both;transition:opacity 1.4s ease}
+.sceneReady .arrivalScenery{opacity:0}
+#loading:before{content:'';z-index:-1;background:linear-gradient(90deg,rgba(10,25,30,.85),rgba(10,25,30,.32) 56%,transparent),linear-gradient(0deg,#132d32b0,transparent 63%)}
+.arrivalInner{width:min(100%,32rem);flex:none;margin-block-start:auto}
+.arrivalMark{display:flex;align-items:center;gap:.8em;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.19em;color:#d5e5de;margin:0 0 24px}
+.arrivalMark i{width:36px;height:1px;background:#c4a56c}
+#arrivalTitle{font:500 clamp(36px,6.4vw,91px)/1.13 'Songti SC','SimSun',serif;letter-spacing:.07em;white-space:nowrap;margin:0 0 clamp(24px,5vh,54px)}
+#arrivalTitle em{display:block;font-style:normal;color:#eee0bf}
+#loading button,#loading select,#loading input{font:inherit;box-sizing:border-box}
+#loading button{cursor:pointer}
+#loading .entryPrimary{align-items:center;justify-content:space-between;min-width:210px;padding:14px 19px;background:#ebd6aa;color:#152f31;border:1px solid #f8e9cb;border-radius:3px;font-weight:650;text-align:left}
+#loading .entryPrimary:not([hidden]){display:flex}
+#loading .entryPrimary:hover{background:#fae8c3}
+#loading .entryPrimary span{margin:0;color:inherit}
+#arrivalHome{display:grid;gap:10px;justify-items:start}
+#arrivalRename,#rollName{border:1px solid #b1c8c77a;color:#eef5eb;background:#193435d9;border-radius:3px;padding:8px 12px}
+#arrivalForm{width:min(330px,100%);display:grid;gap:8px}
+#arrivalForm label{font-size:13px;color:#edebdc;margin-top:4px}
+#arrivalForm input,#arrivalForm select{background:#163033eb;color:#fff;border:1px solid #b1c8c7a1;border-radius:3px;padding:9px 11px;min-width:0}
+#arrivalForm input::placeholder{color:#c1cfc9}
+.nameRow{display:grid;grid-template-columns:1fr auto;gap:6px}
+#arrivalForm .entryPrimary{margin-top:8px}
+#loading #status{font-size:12px;color:#d5e3df;min-height:16px;margin:12px 0 0}
+#loading #status:empty{display:none}
+.arrivalCredits{margin-top:clamp(18px,3vh,32px);padding-top:10px;border-top:1px solid #c8d9d240;font:12px/1.65 system-ui,sans-serif;color:#d0ddd6}
+.arrivalCredits p{margin:0}
+.arrivalCredits b{font-weight:600;color:#f3eddf}
+.arrivalCredits summary{width:fit-content;padding:3px 0;cursor:pointer;color:#ead8b6}
+.arrivalCredits dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:4px 0 0}
+.arrivalCredits dt{color:#efe5cf}
+.arrivalCredits dd{margin:0;overflow-wrap:anywhere}
+.arrivalCredits a{color:inherit;text-underline-offset:.2em}
+#loading :focus-visible,.portalPin:focus-visible{outline:3px solid #fff1b6;outline-offset:4px}
+@keyframes arrivalDrift{from{transform:scale(1)}to{transform:scale(1.07)}}
+#travelHints{display:none}
+.walking #liveStatus #travelHints{display:block;grid-column:1/-1;color:#e1e7dd;font:12px/1.6 system-ui,sans-serif;border-top:1px solid #cbe5d133;padding-top:3px}
+#travelHints kbd{font:600 11px/1.4 system-ui,sans-serif;color:#f3dfb7}
+#mapPins .portalPin{width:36px;height:36px;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid #fff2b8;color:#fff4cf;background:radial-gradient(circle,#173e45 25%,#267874 62%,#143f43 65%);box-shadow:0 0 0 2px #28675e,0 0 8px 5px #b3fff2ac,inset 0 0 7px #b9fbef;isolation:isolate;text-shadow:0 1px 2px #122e30;font:700 15px/1 Consolas,monospace}
+.portalPin:before,.portalPin:after{content:'';position:absolute;pointer-events:none}
+.portalPin:before{inset:-5px;border:1.5px dashed #c5fff2;border-radius:50%;animation:portalTurn 18s linear infinite}
+.portalPin:after{inset:4px;border:1px solid #e7d498aa;transform:rotate(45deg);z-index:-1}
+#mapPins .portalPin:hover{background:#275754;box-shadow:0 0 12px 6px #baffea}
+@keyframes portalTurn{to{transform:rotate(360deg)}}
+#worldNotice{position:fixed;top:clamp(68px,9vh,96px);left:50%;transform:translateX(-50%);width:min(520px,82vw);pointer-events:none;z-index:6;display:flex;align-items:center;gap:12px;padding:6px 14px;box-sizing:border-box;color:#fff1cf;background:linear-gradient(90deg,#1d3632e8,#162e31db 84%,#162e3100);border-left:3px solid #e1bf80;font:14px/1.6 system-ui,sans-serif}
+#worldNotice b{font-size:12px;letter-spacing:.08em;color:#f3d392;white-space:nowrap}
+#worldNotice div{flex:1;overflow:hidden}
+#worldNotice span{display:block;width:max-content;white-space:nowrap}
+#worldNotice span.still{width:auto;white-space:normal;overflow-wrap:anywhere}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#commandHints{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px}
+#channels #commandHints button{padding:3px 6px;font-size:11px;background:#29423c}
+#consoleReply{margin:0 0 8px;max-height:min(24vh,165px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:7px 9px;background:#10201d;border-left:2px solid #ddc58b;color:#f2e7c7;font:12px/1.5 system-ui,sans-serif}
+@media(max-width:700px){#worldNotice{top:125px;width:94vw}#mapPins .portalPin{width:31px;height:31px}}
+@media(max-height:580px){#loading[open]{padding-block:16px}.arrivalMark{margin-bottom:8px}#arrivalTitle{font-size:34px;margin-bottom:12px}.arrivalCredits{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.arrivalScenery,.portalPin:before{animation:none}.arrivalScenery{transition:none}}
+.pauseMenu #skyForm{display:grid;gap:8px;margin:14px 0}
+.pauseMenu #skyDate{box-sizing:border-box;width:100%;min-width:0;color-scheme:dark;background:#203730;color:#f2efdf;border:1px solid #768b7b;border-radius:4px;padding:8px;font:inherit}
+.skyActions{display:flex;gap:7px;flex-wrap:wrap}
+.skyActions button:disabled{opacity:.55;cursor:default}
+.skyReport{border-top:1px solid #51645a;padding:11px 0}
+.skyReport h3,.skyReport p{margin:0 0 5px}
+.skyReport h3{font-size:15px;color:#f4e8bc}
+.skyReport ul{margin:8px 0 0;padding-left:1.3em;line-height:1.6}
+.skyReport button{margin-top:9px}

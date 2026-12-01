@@ -39,12 +39,13 @@ export function bindControls(viewer, catalog, nav, layers) {
   })
   const info=$('card'),inspection=$('buildingInspect'),home=info.parentNode
   info.querySelector('.dismiss').onclick=()=>{if(inspection.open)inspection.close();else info.classList.add('hidden')}
-  inspection.addEventListener('close',()=>{home.insertBefore(info,inspection);info.classList.add('hidden');canvas.focus({preventScroll:true})})
+  inspection.addEventListener('close',()=>{home.insertBefore(info,inspection);info.classList.add('hidden');viewer.explorer.resumeMouseLook()})
   inspection.addEventListener('keydown',e=>{if(command(e.code)==='KeyE'&&!e.repeat){e.preventDefault();e.stopPropagation();inspection.close()}})
   const uses={dorm:'学生公寓',newdorm:'学生公寓',canteen:'学生食堂',sports:'体育场馆',retail:'商业街',front:'教学楼',academic:'教学科研',library:'图书馆',gate:'校园入口',entrance:'宿舍入口',landmark:'校园地标'}
   const interior={dorm:'入口门厅、走廊、寝室和楼梯',dining:'就餐区、取餐窗口和楼梯',market:'全家便利店 · 货架、冷柜和收银台',pool:'一层泳池、更衣区和淋浴区，室外楼梯通二层'}
   function card(b) {
     info.classList.remove('hidden');info.querySelector('details').open=false
+    layers.listShops(b)
     if(viewer.explorer.active&&!inspection.open){
       inspection.append(info);viewer.explorer.pauseInput();inspection.showModal()
       if(document.pointerLockElement)document.exitPointerLock()
@@ -80,20 +81,25 @@ export function bindControls(viewer, catalog, nav, layers) {
   }
   $('query').oninput = list; list()
   let down
-  canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY] })
+  canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? {id:e.pointerId, x:e.clientX, y:e.clientY} : null })
+  canvas.addEventListener('pointercancel', () => { down = null })
   canvas.addEventListener('pointerup', e => {
-    if (viewer.explorer.active) return
-    if (!down || e.button !== 0 || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return
+    if (viewer.explorer.active || document.body.classList.contains('worldMap')) return
+    if (e.pointerId !== down?.id || e.button !== 0 || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 5) return
     const rect = canvas.getBoundingClientRect()
     const b = layers.pick((e.clientX - rect.left) / rect.width * 2 - 1, 1 - (e.clientY - rect.top) / rect.height * 2)
     if (b) card(b)
   })
+  function inspectAhead() {
+    const building = layers.pick(0,0)
+    if (building) card(building)
+    else viewer.explorer.tell('请将屏幕中心对准建筑')
+  }
   document.addEventListener('keydown', e => {
     if (!viewer.explorer.active || command(e.code) !== 'KeyE' || e.repeat || e.ctrlKey || e.metaKey ||
         e.target.closest?.('input,textarea,select,[contenteditable=true]') || document.querySelector('dialog[open]')) return
     if (layers.useDoor()) { e.preventDefault(); return }
-    const building = layers.pick(0,0)
-    if (building) card(building)
+    inspectAhead()
   })
   for (const [grade, color] of Object.entries(grades)) {
     const row = document.createElement('div'), swatch = document.createElement('i')
@@ -170,5 +176,5 @@ export function bindControls(viewer, catalog, nav, layers) {
     catch (e) { console.error(e); btn.textContent = '导出失败，点击重试' }
     finally { btn.disabled = false }
   }
-  return { select }
+  return { select, inspectAhead }
 }

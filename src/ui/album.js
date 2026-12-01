@@ -46,14 +46,14 @@ export function campusAlbum(viewer,street,catalog){
       const image=await new Promise((resolve,reject)=>photo.toBlob(b=>b?resolve(b):reject(Error('图片编码失败')),'image/jpeg',.94))
       return {image,time,place,names}
   }
-  photoStudio(viewer,take,shot=>store('readwrite',s=>s.add(shot)))
+  const openCamera=photoStudio(viewer,take,shot=>store('readwrite',s=>s.add(shot)))
   async function show(){
     dialog.showModal();entries.textContent='正在翻开相册…'
     try{
       const photos=await store('readonly',s=>s.getAll())
       if(!dialog.open)return
       entries.replaceChildren()
-      if(!photos.length){entries.textContent='漫游时按拍照键，照片会留在这里。';return}
+      if(!photos.length){entries.textContent='还没有照片。拍摄后选择「收入相册」，就能在这里查看。';return}
       for(const p of photos.reverse()){
         const fig=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption')
         const link=document.createElement('a'),url=URL.createObjectURL(p.image);urls.push(url)
@@ -66,4 +66,5 @@ export function campusAlbum(viewer,street,catalog){
   }
   document.getElementById('openAlbum').onclick=show
   dialog.addEventListener('close',()=>{entries.replaceChildren();for(const url of urls.splice(0))URL.revokeObjectURL(url)})
+  return openCamera
 }

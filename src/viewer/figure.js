@@ -44,8 +44,18 @@ export function figure(kind, index) {
       box(s*.117,riding?.58:.4,riding?.05:0,.16,riding?.43:.65,.19,'#475261',riding?-.28:0,riding?0:s)
       box(s*.117,riding?.35:.095,riding?.14:.033,.18,.14,.25,'#ddd7c5',0,riding?0:s)
       box(s*.272,1.03+h,riding?.135:0,.12,.40,.15,shirt,riding?-.83:0,riding?0:-s)
+      pieces.at(-1).arm=true
       box(s*.272,.84+h,riding?.27:0,.12,.14,.14,skin,0,riding?0:-s)
+      pieces.at(-1).arm=true
     }
+    box(0,1.21,.36,.37,.033,.25,'#e3d4ad',-.30)
+    pieces.at(-1).showFor=['read','sketch','bind']
+    box(0,1.06,.31,.26,.09,.2,'#cead87')
+    pieces.at(-1).showFor=['eat']
+    box(.05,1.45,.27,.24,.14,.12,'#37454b')
+    pieces.at(-1).showFor=['photo']
+    box(.05,1.45,.35,.086,.085,.08,'#1e2c36')
+    pieces.at(-1).showFor=['photo']
     if (riding) {
       vehicle=true
       for (const z of [-.53,.53]) {
@@ -61,4 +71,22 @@ export function figure(kind, index) {
     }
   }
   return pieces
+}
+
+// Draw props in the existing instanced figure batch, with poses in figure-local coordinates.
+export function armAngle(kind,side,time){
+  switch(kind){
+    case 'stretch':return side<0?-2.75:-1.65+.06*Math.sin(time*2)
+    case 'wave':return side>0?-2.2+.21*Math.sin(time*9):0
+    case 'point':return side>0?-1.45:0
+    case 'photo':return -1.95
+    case 'read':return -1.03
+    case 'sketch':case 'bind':case 'service':return side<0?-.98:-1.25+.13*Math.sin(time*5)
+    case 'checkTime':return side<0?-1.6:0
+    case 'eat':return side>0?-1.3+.45*Math.sin(time*2):-.72
+    case 'give':case 'take':case 'put':return side>0?-1.2:0
+    case 'inspect':return -1.04+.10*Math.sin(time*3)
+    case 'wait':return side<0?-.36:0
+    default:return 0
+  }
 }

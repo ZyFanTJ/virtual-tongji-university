@@ -1,4 +1,5 @@
-import { assetURL } from '../campus/assets.js'
+import {keyName} from './keymap.js'
+import {shanghaiInput} from '../campus/world-settings.js'
 
 export function showStatus(viewer) {
   const hud = document.getElementById('liveStatus')
@@ -6,6 +7,16 @@ export function showStatus(viewer) {
   const fps = hud.querySelector('[data-fps]')
   const connection = hud.querySelector('[data-connection]')
   const clock = hud.querySelector('[data-clock]')
+  const observation=document.createElement('span')
+  observation.hidden=true;clock.after(observation)
+  function showObservation(){
+    const selected=viewer.clock.preview
+    observation.hidden=selected===null
+    observation.textContent=selected===null?'':'星空预览 · '+shanghaiInput(selected).replace('T',' ')
+  }
+  showObservation();document.addEventListener('campustime',showObservation)
+  function hints(){hud.querySelector('[data-fly]').textContent=keyName('AltLeft');hud.querySelector('[data-map]').textContent=keyName('Tab')}
+  hints();document.addEventListener('campuskeys',hints)
   function showClock() { const seconds=Math.floor(viewer.clock.preciseMinutes*60);clock.textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':'); clock.dateTime = clock.textContent }
   showClock();setInterval(()=>{if(!document.hidden)showClock()},250)
   document.addEventListener('campustime', showClock)
@@ -26,30 +37,21 @@ export function showStatus(viewer) {
     fps.textContent = frames ? Math.round(frames*1000/(now-since)) + ' FPS' : 'FPS 待机'
     frames = 0; since = now
   }
-  let probing = false
-  async function probe() {
-    if (probing || document.hidden) return
-    probing = true
-    const abort = new AbortController()
-    const timeout = setTimeout(() => abort.abort(), 3500)
-    const start = performance.now()
-    try {
-      const response = await fetch(assetURL('campus.json'), {method:'HEAD', cache:'no-store', signal:abort.signal})
-      if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw Error()
-      connection.textContent = '服务已连接 · ' + Math.round(performance.now()-start) + ' ms'
-      connection.dataset.state = 'up'
-    } catch {
-      connection.textContent = '服务未连接'
-      connection.dataset.state = 'down'
-    } finally { clearTimeout(timeout); probing = false }
-  }
-  paint(); probe()
+  paint()
   setInterval(() => { if (!document.hidden) sample() }, 800)
-  setInterval(probe, 10000)
-  window.addEventListener('online', probe)
-  window.addEventListener('offline', probe)
   document.addEventListener('visibilitychange', () => {
     since = performance.now(); frames = 0
-    if (!document.hidden) probe()
   })
+  const count=document.getElementById('playerCount'),label=connection.querySelector('[role=status]')
+  const latency=connection.querySelector('[data-latency]')
+  const labels={connecting:'连接中',online:'已联机',reconnecting:'重连中',offline:'单机游览'}
+  return function setConnection(state,rtt){
+    if(connection.dataset.state!==state){
+      connection.dataset.state=state
+      label.textContent=labels[state]
+      count.hidden=state!=='online'
+      latency.textContent=''
+    }
+    if(Number.isFinite(rtt))latency.textContent=' · '+Math.round(rtt)+' ms'
+  }
 }
