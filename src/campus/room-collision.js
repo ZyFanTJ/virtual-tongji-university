@@ -55,5 +55,5 @@ export function indoorCollisions(buildings){
     }
     return block?false:height
   }
-  return {floorAt:(x,z,ceiling)=>query(x,z,0,ceiling,0,false),blocked:(x,z,lo,hi,r)=>query(x,z,lo,hi,r,true)}
+  return {hasArea:(x,z)=>areas.has(key(Math.floor(x/32),Math.floor(z/32))),floorAt:(x,z,ceiling)=>query(x,z,0,ceiling,0,false),blocked:(x,z,lo,hi,r)=>query(x,z,lo,hi,r,true)}
 }

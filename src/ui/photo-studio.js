@@ -87,6 +87,11 @@ export function photoStudio(viewer,capture,save){
   dialog.addEventListener('close',()=>{
     discard();keys.clear();drag=null;viewer.setCameraRig(null);camera.fov=original;camera.updateProjectionMatrix();canvas.style.filter=originalFilter;canvas.focus({preventScroll:true})
   })
-  $('shutter').title=keyName('KeyP')+' · 拍摄'
+  function labelControls(){
+    const keys=['KeyW','KeyA','KeyS','KeyD'].map(keyName).join(' / ')
+    dialog.querySelector('.photoInfo span').textContent=keys+' 移动 · Q 降 / E 升 · '+keyName('ShiftLeft')+' 加速 · 拖动转向 · 滚轮变焦'
+    $('shutter').textContent=keyName('KeyP')+' / 空格 拍摄'
+  }
+  labelControls();document.addEventListener('campuskeys',labelControls)
   return open
 }

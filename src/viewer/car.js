@@ -79,9 +79,13 @@ export function campusCar(scene,walls,loadSedan,invalidate=()=>{}){
   const ratios=[0,8.5,15,21,26,31]
   function chase(current,target,amount){return current+MathUtils.clamp(target-current,-amount,amount)}
   function fits(x,y,z,angle){
-    const sin=Math.sin(angle),cos=Math.cos(angle)
+    const sin=Math.sin(angle),cos=Math.cos(angle),flat=walls.openRoad(x,z,y)
     for(const along of [-1.21,-.61,0,.61,1.21]){
       const cx=x+along*sin,cz=z+along*cos
+      if(flat){
+        if(walls.dynamicBlocked(cx,cz,y+.17,y+1.58,hull.r,parkedHit))return false
+        continue
+      }
       if(walls.blocked(cx,cz,y+.17,y+1.58,hull.r,parkedHit))return false
       for(const side of [-.68,.68]){
         const floor=walls.floorAt(cx+side*cos,cz-side*sin,y+.26)

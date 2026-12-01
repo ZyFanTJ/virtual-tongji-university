@@ -3,7 +3,7 @@ import { Color } from 'three'
 // Every cuboid shares one GPU batch. The second batch holds bicycle tyres.
 export function figure(kind, index) {
   const pieces = []
-  const shirt = ['#546f83','#bb805a','#65846c','#827095','#b39455'][index%5]
+  const shirt = kind==='guard' ? '#28394d' : ['#546f83','#bb805a','#65846c','#827095','#b39455'][index%5]
   const skin = ['#d9ae8c','#c99c7c','#dfb99d'][index%3]
   let vehicle=false
   function box(x,y,z,w,h,d,hex,tilt=0,motion=0,roll=0) {
@@ -30,8 +30,16 @@ export function figure(kind, index) {
   } else {
     const riding = kind==='bike', h = riding ? .13 : 0
     box(0,1.01+h,0,.43,.55,.25,shirt)
-    box(0,1.05+h,-.18,.32,.40,.15,'#876b50')
+    if(kind!=='guard') box(0,1.05+h,-.18,.32,.40,.15,'#876b50')
     head(1.48+h,0)
+    if(kind==='guard'){
+      box(0,1.69,0,.37,.13,.34,'#263548')
+      box(0,1.635,.17,.35,.035,.19,'#192331')
+      box(0,1.63,.174,.065,.052,.012,'#c4b991')
+      box(0,.83,0,.45,.067,.27,'#20252b')
+      box(-.12,1.17,.134,.095,.055,.018,'#ded9b6')
+      for(const side of [-1,1])box(side*.18,1.29,0,.12,.028,.18,'#b7aa82')
+    }
     for (const s of [-1,1]) {
       box(s*.117,riding?.58:.4,riding?.05:0,.16,riding?.43:.65,.19,'#475261',riding?-.28:0,riding?0:s)
       box(s*.117,riding?.35:.095,riding?.14:.033,.18,.14,.25,'#ddd7c5',0,riding?0:s)

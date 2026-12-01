@@ -66,11 +66,14 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
   for(const clerk of shops.clerks){
     actors.push({...clerk,kind:'clerk',type:{speed:0},offset:0,pausedAt:null,pieces:figure('student',actors.length)})
   }
+  actors.push({kind:'guard',place:'front',type:{speed:0},offset:0,pausedAt:null,
+    x:-185.3,z:279.6,yaw:2.5,pieces:figure('guard',0),greeting:'你好，第一次来嘉定校区？',
+    reply:'这里是正门校名石。按 Tab 打开全图，可以找到满天星广场和图书馆。'})
   const counts={}
   for(const [id,actor] of actors.entries()){
     const i=counts[actor.kind]??0
     actor.person=resident(actor.kind,i,actor.shop?.name??actor.place)
-    actor.collider=body(actor.kind);actor.proposal=body(actor.kind)
+    actor.collider=body(actor.kind==='guard'?'student':actor.kind);actor.proposal=body(actor.kind==='guard'?'student':actor.kind)
     actor.appearance=id;counts[actor.kind]=i+1
     actor.speed=actor.type.speed*(.90+(id*7%16)*.016)
     actor.stroll=actor.kind==='student'?{period:32+(id*7%19),pause:3+id%5}:null
@@ -122,20 +125,21 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
   }
   const boxes=batch(cube,actors.reduce((n,a)=>n+a.pieces.length,0)), wheels=batch(tyre,actors.length*2)
   const root=new Object3D(), part=new Object3D()
-  const prompt=document.getElementById('talkPrompt'), dialog=document.getElementById('conversation')
+  const dialog=document.getElementById('conversation')
   const ask=document.getElementById('askNearby'), speech=document.getElementById('speech')
   street.attach(actors)
   const poster=document.getElementById('askPoster')
   const topics=[ask,document.getElementById('askLife'),document.getElementById('askPast'),poster]
   let nearest=null, speaking=null, turn=null
-  function showPrompt(actor) {
-    if (nearest===actor) return
-    nearest=actor; prompt.classList.toggle('hidden',!actor)
-    if(actor)prompt.textContent=keyName('KeyF')+' · 和'+actor.person.name+'交谈'
-  }
+  viewer.explorer.addInteraction(()=>{
+    if(!nearest)return null
+    const p=viewer.explorer.position,distance=Math.hypot(nearest.x-p.x,nearest.z-p.z)
+    return distance<=3.6?{distance,label:'与'+nearest.person.name+'交谈',use:talk}:null
+  })
   function talk() {
     if (!nearest || !viewer.explorer.active || viewer.explorer.flying || document.querySelector('dialog[open]')) return
     speaking=nearest; speaking.pausedAt=performance.now();street.speaking(speaking)
+    dialog.querySelector('form[method=dialog] button').textContent=keyName('KeyF')+' · 再见'
     const person=speaking.person
     document.getElementById('speaker').textContent=person.name
     document.getElementById('npcRole').textContent=person.role
@@ -144,7 +148,7 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
     ask.hidden=false
     poster.hidden=!street.active
     ask.textContent=speaking.shop ? speaking.shop.kind==='print'?'问问打印服务':'打包一份' : '问问附近'
-    showPrompt(null); viewer.explorer.pauseInput()
+    nearest=null; viewer.explorer.pauseInput()
     if (document.pointerLockElement) document.exitPointerLock()
     dialog.showModal(); reply('hello'); viewer.invalidate()
   }
@@ -170,7 +174,6 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
   poster.onclick=()=>reply('poster')
   document.getElementById('askLife').onclick=()=>reply('life')
   document.getElementById('askPast').onclick=()=>reply('past')
-  prompt.onclick=talk
   dialog.addEventListener('close',()=>{
     turn?.abort();turn=null
     if (!speaking) return
@@ -179,10 +182,9 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
     viewer.renderer.domElement.focus({preventScroll:true}); viewer.invalidate()
   })
   document.addEventListener('keydown',e=>{
-    if (e.defaultPrevented||viewer.explorer.vehicleInteraction||command(e.code)!=='KeyF'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
+    if (e.defaultPrevented||command(e.code)!=='KeyF'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
         e.target.closest?.('input,textarea,[contenteditable=true]')) return
     if (dialog.open) { e.preventDefault(); dialog.close() }
-    else if (nearest) { e.preventDefault(); talk() }
   })
   document.addEventListener('campusbell',()=>{
     const feet=viewer.explorer.position,yaw=viewer.explorer.yaw
@@ -198,7 +200,7 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
     const dt=Math.min(.25,Math.max(0,(now-lastFrame)/1000));lastFrame=now
     boxes.count=wheels.count=0
     const eye=viewer.camera.position, feet=viewer.explorer.position
-    const mayTalk=viewer.explorer.active && !viewer.explorer.vehicleInteraction && !viewer.explorer.flying && !document.querySelector('dialog[open]')
+    const mayTalk=viewer.explorer.active && viewer.explorer.drivingSpeed===null && !viewer.explorer.flying && !document.querySelector('dialog[open]')
     const inside=shops.localShop(feet)
     let closest=null, best=3.6**2, animate=false
     for (const actor of actors) {
@@ -232,7 +234,7 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
       }else if(d2>15**2)actor.greeted=false
       if(mayTalk && feet.y<2.2 && d2<best && (actor.shop??shops.localShop({x:actor.x,y:.12,z:actor.z}))===inside) { closest=actor; best=d2 }
       root.position.set(actor.x,actor.collider.y,actor.z)
-      root.rotation.y=(actor===speaking || actor.waveUntil>now) && (actor.kind==='student'||actor.shop) ? Math.atan2(feet.x-actor.x,feet.z-actor.z) : actor.yaw
+      root.rotation.y=(actor===speaking || actor.waveUntil>now) && (actor.kind==='student'||actor.kind==='guard'||actor.shop) ? Math.atan2(feet.x-actor.x,feet.z-actor.z) : actor.yaw
       root.updateMatrix()
       const swing=actor===speaking||actor.held||resting||(scheduled&&!actor.walking)?0:Math.sin(distance*4.3)
       for (const p of actor.pieces) {
@@ -252,7 +254,7 @@ export function addCampusTraffic(viewer,shops,street,dialogueController) {
       mesh.visible=mesh.count>0
       if (mesh.visible) { mesh.instanceMatrix.needsUpdate=true; mesh.instanceColor.needsUpdate=true }
     }
-    showPrompt(closest)
+    nearest=closest
     return animate
   })
   return actors

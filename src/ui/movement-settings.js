@@ -54,16 +54,16 @@ export function bindMovementSettings(viewer){
     if(p==='wardrobe')openWardrobe()
     $('keyFeedback').textContent='';paintKeys();time()
   }
-  function open(){
+  function open(initialPage='root'){
     if(dialog.open||document.querySelector('dialog[open]'))return
-    viewer.explorer.pauseForMenu();show('root');openedAt=performance.now()
+    viewer.explorer.pauseForMenu();show(initialPage);openedAt=performance.now()
     dialog.showModal()
     if(document.pointerLockElement)document.exitPointerLock()
   }
   function back(){if(capture){capture=null;paintKeys();$('keyFeedback').textContent=''}else if(page!=='root')show('root');else dialog.close()}
   $('menuBack').onclick=back;$('resumeGame').onclick=()=>dialog.close()
   for(const b of dialog.querySelectorAll('[data-menu]'))b.onclick=()=>show(b.dataset.menu)
-  $('settings').onclick=open
+  $('settings').onclick=()=>open();$('showKeys').onclick=()=>open('keys')
   dialog.addEventListener('cancel',e=>{e.preventDefault();if(performance.now()-openedAt>180)back()})
   dialog.addEventListener('close',()=>{capture=null;viewer.renderer.domElement.focus({preventScroll:true});viewer.invalidate()})
   document.addEventListener('keydown',e=>{

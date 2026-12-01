@@ -2956,12 +2956,12 @@
   },
   {
    "oid": "way/266233209",
-   "name": "教学配套建筑",
-   "style": "academic",
-   "height": 17.5,
-   "levels": 4,
-   "grade": "遥感估高",
-   "note": "",
+   "name": "春禾苑餐厅（西翼）",
+   "style": "canteen",
+   "height": 9.12,
+   "levels": 2,
+   "grade": "照片比例估算",
+   "note": "全家后方为春禾苑两层餐厅。西翼按原有平面轮廓建模，檐口与相邻餐厅主体对齐。",
    "refs": [
     "osm"
    ],
@@ -2974,23 +2974,37 @@
     52.84,
     48.76
    ],
-   "rs": {
-    "median": 17.5,
-    "n": 15,
-    "pixels": 15,
-    "q25": 17.4,
-    "q75": 18.2
-   },
    "osmName": "教学配套建筑",
    "geometrySource": "https://www.openstreetmap.org/way/266233209",
-   "surface": "按建筑类型重建的材质和细部",
+   "surface": "浅色石材横带及两层餐厅外窗",
    "id": "way-266233209",
    "position": [
     285.55,
     0,
     -341.17
    ],
-   "model": "buildings/way-266233209.glb"
+   "model": "buildings/way-266233209.glb",
+   "aliases": [
+    "大食堂西翼",
+    "全家后楼"
+   ],
+   "rooms": {
+    "kind": "dining",
+    "anchor": [
+     -8.255,
+     26.61
+    ],
+    "axis": [
+     -0.9942,
+     0.1073
+    ],
+    "width": 20,
+    "depth": 17,
+    "base": 0.14,
+    "rise": 4.31,
+    "levels": 2,
+    "entry": 0
+   }
   },
   {
    "oid": "way/266233212",

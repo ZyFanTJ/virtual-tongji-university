@@ -82,10 +82,24 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
       if(!quiet)tell('汽车已停在附近，按 '+keyName('KeyF')+' 上车')
     }finally{changingSeat=false;invalidate()}
   }
+  const interactionSources=[]
+  let nextPromptAt=0
   function interaction(){
-    if(mode==='orbit'||flying||landing)return ''
-    if(activity==='car')return keyName('KeyF')+' · 下车'
-    return nearbyCar()?keyName('KeyF')+' · 驾驶汽车':''
+    if(mode==='orbit'||flying||landing||changingSeat||photoMode||document.querySelector('dialog[open]'))return null
+    if(activity==='car')return {label:'下车',use:useCar}
+    const spot=nearbyCar()
+    let best=spot?{distance:Math.hypot(spot.x-feet.x,spot.z-feet.z),label:'驾驶汽车',use:useCar}:null
+    for(const source of interactionSources){
+      const candidate=source()
+      if(candidate&&(!best||candidate.distance<best.distance))best=candidate
+    }
+    return best
+  }
+  function activateInteraction(){
+    const candidate=interaction()
+    if(candidate)candidate.use()
+    nextPromptAt=0
+    return Boolean(candidate)
   }
   async function useCar(){
     if(changingSeat)return
@@ -116,7 +130,7 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
       vehicleId=spot.id??null;activity='car';yaw=car.heading;pitch=-.048
     }finally{changingSeat=false;paintItems();refreshUI();invalidate()}
   }
-  vehiclePrompt.onclick=useCar
+  vehiclePrompt.onclick=activateInteraction
   function jump(){
     if(!ready||changingSeat||jumping||flying||landing||swimming||activity==='car'||activity==='bike')return
     const floor=walls.floorAt(feet.x,feet.z,feet.y+.035)
@@ -184,7 +198,7 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
     modeButton.textContent = mode === 'orbit' ? '返回步行' : mode === 'first' ? '切到第三人称' : '切到第一人称'
     hint.textContent=flying ? '飞行中 · 方向键移动 · '+keyName('Space')+' 上升 · '+keyName('ShiftLeft')+' 下降 · 松开 '+keyName('AltLeft')+' 落地' :
       landing ? '正在降落' : walking ?
-      (swimming?'游泳':activity==='car'?keyName('KeyW')+'/'+keyName('KeyS')+' 加速／制动倒车 · '+keyName('Space')+' 急刹 · '+keyName('KeyR')+' 停车加油':activity==='bike'?keyName('Space')+' 刹车 · '+keyName('KeyB')+' 车铃':activity==='meal'?keyName('Digit3')+' 用餐':keyName('Space')+' 跳跃')+' · '+keyName('Tab')+' 全图 · '+keyName('KeyE')+' 互动 · '+keyName('KeyF')+' 上下车／对话 · '+keyName('KeyP')+' 拍照' : orbitHint
+      (swimming?'游泳':activity==='car'?keyName('KeyW')+'/'+keyName('KeyS')+' 加速／制动倒车 · '+keyName('Space')+' 急刹 · '+keyName('KeyR')+' 停车加油':activity==='bike'?keyName('Space')+' 刹车 · '+keyName('KeyB')+' 车铃':activity==='meal'?keyName('Digit3')+' 用餐':keyName('Space')+' 跳跃')+' · '+keyName('Tab')+' 全图 · '+keyName('KeyE')+' 建筑 · '+keyName('KeyF')+' 互动 · '+keyName('KeyH')+' 动作 · '+keyName('KeyP')+' 拍照' : orbitHint
     student.body.visible = mode === 'third'
     if(!walking){gear.hide();vehiclePrompt.hidden=true;lastPrompt=null}
   }
@@ -272,7 +286,7 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
     }
     if((e.ctrlKey||e.altKey)&&!flying&&!heldModifier(e,'ShiftLeft'))return
     const slot=/^Digit[1-4]$/.test(code)?activities[Number(code.slice(-1))-1]:null
-    if(code==='KeyF'&&(changingSeat||activity==='car'||nearbyCar())){e.preventDefault();if(!e.repeat)useCar();return}
+    if(code==='KeyF'){if(!e.repeat&&activateInteraction())e.preventDefault();return}
     if(slot && !e.repeat){e.preventDefault();equip(slot.id);return}
     if((activity==='bike'||activity==='car')&&!flying&&!landing){
       if(activity==='car'&&code==='KeyR'&&!e.repeat){e.preventDefault();tell(car.refuel()?'油箱已加满':'请停车后再加油');invalidate();return}
@@ -399,7 +413,12 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
       walkDistance+=distance;if(walkDistance>.83){walkDistance%=.83;document.dispatchEvent(new Event('campusfootstep'))}
     }
     gait=distance/dt
-    const label=interaction();if(label!==lastPrompt){lastPrompt=label;vehiclePrompt.hidden=!label;vehiclePrompt.textContent=label}
+    if(now>=nextPromptAt){
+      const target=interaction(),label=target?(target.door?keyName('KeyF')+' / '+keyName('KeyE'):keyName('KeyF'))+' · '+target.label:''
+      vehiclePrompt.toggleAttribute('data-door',Boolean(target?.door))
+      if(label!==lastPrompt){lastPrompt=label;vehiclePrompt.hidden=!label;vehiclePrompt.textContent=label}
+      nextPromptAt=now+100
+    }
     stride += distance*4
     student.body.position.copy(feet); student.body.rotation.y = riding?bikeHeading:yaw
     if(gesture&&(now>=gesture.end||driving||riding||flying||jumping||eating||distance>.012))gesture=null
@@ -459,7 +478,7 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
     setPhotoMode(on){photoMode=on;pauseInput();pendingLook=true;invalidate()},
     playGesture(g){gesture=g;invalidate()},
     get animateOutfit(){return mode!=='orbit'&&student.radiant&&student.body.visible},
-    get vehicleInteraction(){return !!lastPrompt||activity==='car'},
+    addInteraction(source){interactionSources.push(source)},
     setFleet(service){
       // An SSE reconnect creates a new seat lease. Keep the player at the
       // parked vehicle and explicitly reacquire the seat with F.
@@ -477,7 +496,7 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
       if(!spawned)return null
       const action=activity==='car'?'car':mode==='orbit'?(activity==='walk'?'idle':activity):flying||landing?'fly':swimming?'swim':jumping?'jump':eating?'eat':activity==='walk'?(gait>.08?'walk':'idle'):activity
       return {x:feet.x,y:feet.y,z:feet.z,yaw:activity==='car'?car.heading:activity==='bike'?bikeHeading:yaw,action,gait:mode==='orbit'?0:Math.min(32,gait)}
-    },setWater(fn){waterAt=fn;walls.setBaseFloor((x,z)=>fn(x,z)?riverbed:groundY)},
+    },setWater(fn){waterAt=fn;walls.setBaseFloor((x,z)=>fn(x,z)?riverbed:groundY,fn.hasCell)},
     get instruments(){if(mode==='orbit'||flying||landing)return null
       if(activity==='car')return car.instruments
       if(activity==='bike')return {kind:'bike',kmh:Math.abs(bikeSpeed)*3.6}

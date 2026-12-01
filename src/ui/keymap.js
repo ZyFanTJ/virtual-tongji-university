@@ -2,7 +2,7 @@ export const commands={
   KeyW:'向前',KeyS:'向后',KeyA:'向左',KeyD:'向右',ShiftLeft:'快跑 / 飞行下降',
   AltLeft:'按住飞行',Space:'跳跃 / 飞行上升 / 刹车',Tab:'全览地图',KeyV:'切换人称',KeyM:'局部俯瞰',
   KeyH:'玩家互动',KeyT:'聊天频道',KeyR:'停车加油',KeyB:'自行车铃',KeyG:'拾取、交付或放下物品',KeyP:'拍照',
-  KeyE:'建筑互动',KeyF:'上下车 / 与角色交谈',Digit1:'步行',Digit2:'自行车',Digit3:'餐盒',Digit4:'呼叫汽车',
+  KeyE:'建筑互动',KeyF:'与玩家、NPC、车辆、门和开关互动',Digit1:'步行',Digit2:'自行车',Digit3:'餐盒',Digit4:'呼叫汽车',
 }
 const storage='jiading.keys.v1', defaults=Object.fromEntries(Object.keys(commands).map(k=>[k,k]))
 export const bindings={...defaults}

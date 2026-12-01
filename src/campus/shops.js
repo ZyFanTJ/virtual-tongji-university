@@ -55,7 +55,7 @@ export function addShops(viewer,buildings,halls) {
     return shop
   })
   const {explorer}=viewer,prompt=document.getElementById('doorPrompt'),insideLabel=document.getElementById('insideShop')
-  let nearby=null, nearSwitch=false, previousInside, last=0
+  let nearby=null, nearSwitch=false, interactionDistance=Infinity, previousInside, last=0
   function localShop(p){return shops.find(s=>s.contains(p.x,p.y,p.z))}
   function inDoor(shop,x,z,r){return Math.abs(shop.localX(x,z)-shop.leaf.position.x)<.85+r && Math.abs(shop.localZ(x,z))<.065+r}
   explorer.walls.addObstacle((x,z,low,high,r)=>high>.12&&low<2.46&&shops.some(s=>inDoor(s,x,z,r)))
@@ -66,10 +66,12 @@ export function addShops(viewer,buildings,halls) {
         Math.abs(nearby.localZ(explorer.position.x,explorer.position.z))<.42)return true
     nearby.open=!nearby.open;document.dispatchEvent(new Event(nearby.open?'campusdooropen':'campusdoorclose'));viewer.invalidate();return true
   }
+  function actionName(){return nearSwitch?((nearby.manualLight??viewer.clock.night)?'关灯':'开灯'):(nearby.open?'关门':'开门')}
+  explorer.addInteraction(()=>nearby?{distance:interactionDistance,door:true,label:actionName()+' · '+nearby.name,use:useDoor}:null)
   prompt.onclick=useDoor
   viewer.onAnimationFrame(now=>{
     const dt=Math.min(.05,(now-last)/1000);last=now
-    nearby=null;nearSwitch=false
+    nearby=null;nearSwitch=false;interactionDistance=Infinity
     const p=explorer.position
     const active=explorer.active&&!explorer.flying&&!document.querySelector('dialog[open]')
     let animating=false
@@ -80,9 +82,11 @@ export function addShops(viewer,buildings,halls) {
       shop.glow.color.setHex(on?0xffe4ae:0x8b8f86)
       const lampDistance=viewer.camera.position.distanceToSquared(shop.lampPosition)
       if(on&&lampDistance<minDistance){nearestLamp=shop;minDistance=lampDistance}
-      if(active && p.y<1.7 && Math.hypot(shop.localX(p.x,p.z),shop.localZ(p.x,p.z))<2.15)nearby=shop
-      if(active && shop.kind!=='hall' && shop.contains(p.x,p.y,p.z) && Math.hypot(shop.localX(p.x,p.z)-1.04,shop.localZ(p.x,p.z)-.32)<.76){
-        nearby=shop;nearSwitch=true
+      if(active&&p.y<1.7){
+        const x=shop.localX(p.x,p.z),z=shop.localZ(p.x,p.z)
+        const atSwitch=shop.kind!=='hall'&&shop.contains(p.x,p.y,p.z)&&Math.hypot(x-1.04,z-.32)<.76
+        const distance=atSwitch?Math.hypot(x-1.04,z-.32):Math.hypot(x,z)
+        if(distance<2.15&&distance<interactionDistance){nearby=shop;nearSwitch=atSwitch;interactionDistance=distance}
       }
       const target=shop.open?1:0
       if(shop.slide!==target){
@@ -107,8 +111,7 @@ export function addShops(viewer,buildings,halls) {
     if(inside&&insideLabel.textContent!==inside.name)insideLabel.textContent=inside.name
     prompt.hidden=!nearby
     if(nearby){
-      const action=nearSwitch?((nearby.manualLight??viewer.clock.night)?'关灯':'开灯'):(nearby.open?'关门':'开门')
-      const label=keyName('KeyE')+' · '+action+' · '+nearby.name
+      const label=keyName('KeyE')+' · '+actionName()+' · '+nearby.name
       if(prompt.textContent!==label)prompt.textContent=label
     }
     return animating

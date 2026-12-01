@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "asset:interiors": "node tools/build-room-entrances.mjs && node tools/build-room-models.mjs && node tools/build-overview.mjs && node tools/build-radar.mjs",
+    "asset:amenities": "node tools/build-campus-amenities.mjs && npm run asset:interiors",
     "asset:build": "node tools/build-overview.mjs",
-    "build": "node tools/build-overview.mjs && vite build",
+    "build": "node tools/build-overview.mjs && vite build && node tools/precompress.mjs",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {

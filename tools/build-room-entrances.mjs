@@ -69,6 +69,9 @@ function choose(b,a){
     const [c,s]=norm(.854,.52)
     return plan('dorm',[4*c-8.81*s,4*s+8.81*c],[-c,-s],19,6.45,.14,3.28,b.levels)
   }
+  // The east and northeast edges touch the other dining wing. Put this entrance
+  // on the open south frontage facing the shops.
+  if(b.id==='way-266233209')return plan('dining',[-8.255,26.61],[-28.53,3.08],20,17,.14,4.31,2)
   if(b.id==='chunheyuan')return plan('dining',[9.66,17.0],[-1,.09],24,23,.44,4.53,2)
   if(b.id==='qiuguyuan')return {...plan('dining',[-.7,20.54],[-1,.10],30.6,20,.14,3.91,3,13.5),upperEntry:-10}
   if(b.id==='way-266233207'){

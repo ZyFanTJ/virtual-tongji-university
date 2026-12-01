@@ -7,10 +7,10 @@ const root=new URL('../public/campus/',import.meta.url)
 const ground=edit('ground.glb'),overview=edit('overview.glb')
 const catalog=JSON.parse(fs.readFileSync(new URL('campus.json',root)))
 const records=new Map(catalog.buildings.map(b=>[b.id,b.position]))
-const palette=['#40594d','#305965','#5c7061','#85877a','#b9b6a7','#928674','#65806c','#8b9288']
+const palette=['#40594d','#305965','#5c7061','#85877a','#b9b6a7','#928674','#65806c','#8b9288','#c8ad7b']
 const layers=new Map([
   ['济海与校园水系',1],['建筑四周铺装',2],['停车场',3],['步行道与广场',3],['车行道',4],
-  ['桥面与栏杆',4],['中央大道',4],['南门拱形通道',4],['田径跑道',5],['足球场',6],['网球场',6],['篮球场',6],['室外运动场',6]
+  ['桥面与栏杆',4],['中央大道',4],['南门拱形通道',4],['田径跑道',5],['足球场',6],['网球场',6],['篮球场',6],['室外运动场',6],['沙地健身区',8]
 ])
 // Two source pixels per metre. The in-game radar reads a small crop of this image.
 const groups=palette.map(()=>[])

@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="/src/ui/campus.css"><link rel="stylesheet" href="/src/ui/exploration.css"></head><body>
 <canvas tabindex="0" id="canvas" aria-label="嘉定校区交互三维场景"></canvas><div class="mast"><div class="wordmark">TONGJI &nbsp; / &nbsp; JIADING</div><h1>同济大学嘉定校区</h1><p>三维建筑图志</p></div>
 <aside id="liveStatus" aria-label="运行状态"><span data-position></span><time data-clock title="校园时间"></time><span data-fps>FPS …</span><span id="playerCount">联机连接中</span><span data-connection>正在连接</span></aside>
-<div class="top"><button class="iconBtn" id="perspective" title="切换玩家视角（V）">返回步行</button><button class="iconBtn" id="overhead" title="切换当前位置俯瞰或落地（M）">在此落地</button><button class="iconBtn" id="worldMap">全图</button><button class="iconBtn" id="openChannels">频道</button><button class="iconBtn" id="settings">菜单</button><button class="iconBtn" id="find">查找建筑</button><button class="iconBtn" id="layers">图层与资料</button></div>
+<div class="top"><button class="iconBtn" id="perspective" title="切换玩家视角（V）">返回步行</button><button class="iconBtn" id="overhead" title="切换当前位置俯瞰或落地（M）">在此落地</button><button class="iconBtn" id="worldMap">全图</button><button class="iconBtn" id="showKeys">操作键位</button><button class="iconBtn" id="settings">Esc 菜单</button><button class="iconBtn" id="find">查找建筑</button><button class="iconBtn" id="layers">图层与资料</button></div>
 <section id="searchPanel" class="panel hidden"><button class="dismiss" aria-label="关闭查找">×</button><h2>查找建筑</h2><input id="query" placeholder="输入楼名，如「济事楼」" aria-label="筛选建筑"><div class="list" id="list"></div></section>
 <section id="infoPanel" class="panel hidden"><button class="dismiss" aria-label="关闭资料">×</button><h2>图层与资料</h2><div class="actions"><button id="toggleTrees" aria-pressed="true">树木</button><button id="toggleGrades" aria-pressed="false">高度依据</button><button id="toggleLabels" aria-pressed="false">地标名称</button></div><div id="legend" class="hidden"></div>
 <details open><summary>数据与比例</summary><p id="stats"></p><p>平面采用 WGS84 局部米制坐标。纵向与横向等比例，地面取统一高程。校园范围采用开放地图边界。</p><p>建筑位置与轮廓来自开放地图。图书馆等重点建筑采用校方尺寸和外观资料。通用立面、树位及道路宽度含估算。</p></details>
@@ -26,7 +26,7 @@
 <div class="reticle" aria-hidden="true"></div><div class="walkPad" aria-label="步行方向"><button data-walk="KeyW" aria-label="向前走">↑</button><button data-walk="KeyA" aria-label="向左走">←</button><button data-walk="KeyS" aria-label="向后走">↓</button><button data-walk="KeyD" aria-label="向右走">→</button></div>
 <div id="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Copernicus Sentinel 2025</div>
 <div id="loading" class="curtain"><strong>同济大学嘉定校区</strong><span id="status">正在读取三维场景…</span></div>
-<button id="talkPrompt" class="hidden"></button>
+<aside id="chatDock" aria-label="聊天频道"><button type="button" id="openChannels"><b data-channel></b><span><kbd></kbd> 聊天</span></button><ol aria-live="polite" aria-relevant="additions text"></ol></aside>
 <dialog id="conversation" aria-labelledby="speaker">
 <div class="chatHead"><div id="npcPortrait" aria-hidden="true"><canvas></canvas></div><div><small id="npcRole"></small><h2 id="speaker"></h2></div><span id="npcMood"></span></div>
 <p id="speech" aria-live="polite"></p><div class="chatChoices"><button id="askLife">聊聊近况</button><button id="askNearby">问问附近</button><button id="askPast">说说你的故事</button><button id="askPoster" hidden>打听海报</button><form method="dialog"><button>再见</button></form></div></dialog>
@@ -41,7 +41,7 @@
 <label for="music">背景音乐 <output for="music"></output></label><input id="music" type="range" min="0" max="1" step="0.05">
 <label for="volume">交互音量 <output for="volume"></output></label><input id="volume" type="range" min="0" max="1" step="0.05">
 <button id="resetMovement">恢复默认参数</button></div>
-<div data-page="keys" hidden><div id="keyList"></div><p id="keyFeedback" role="status"></p><button id="resetKeys">恢复默认键位</button></div>
+<div data-page="keys" hidden><p>Esc 返回菜单。鼠标环顾，拖动也可转向。俯瞰时滚轮缩放，右键平移，Home 返回全校。</p><div id="keyList"></div><p id="keyFeedback" role="status"></p><button id="resetKeys">恢复默认键位</button></div>
 <div data-page="time" hidden><label for="timeSlider">校园时间 <output id="worldHour"></output></label>
 <input type="range" id="timeSlider" min="0" max="1439" step="1"><div class="timePresets"><button data-hour="6">清晨</button><button data-hour="12">正午</button><button data-hour="18">黄昏</button><button data-hour="22">夜晚</button><button data-hour="2">深夜</button></div>
 <label for="clockRate">时间流速</label><select id="clockRate"><option value="0">固定时间</option><option value="1">实时</option><option value="30">30 倍速</option><option value="120">120 倍速</option></select></div></dialog>
@@ -51,5 +51,6 @@
 <dialog id="album" class="gameDialog pauseMenu" aria-labelledby="albumHeading"><header><h2 id="albumHeading">校园相册</h2><form method="dialog"><button>返回</button></form></header><div id="albumEntries"></div></dialog>
 <dialog id="renderProof"><form method="dialog"><button>关闭</button></form><img alt="嘉定校区地标渲染参考"></dialog>
 <dialog id="channels" class="gameDialog" aria-label="校园聊天"><header><h2>校园频道</h2><button type="button" aria-label="关闭">×</button></header><nav aria-label="频道"></nav><ol aria-live="polite"></ol><form><input placeholder="输入消息…" aria-label="消息" maxlength="280" autocomplete="off"><button type="submit">发送</button></form></dialog>
-<script type="module" src="/src/main.js"></script>
+<dialog id="petVisit" aria-labelledby="petTitle"><form method="dialog"><button aria-label="结束互动">关闭</button></form><h2 id="petTitle"></h2><output aria-live="polite"></output><div class="actions"><button data-pet-action="pet">抚摸</button><button data-pet-action="play">玩球</button><button data-pet-action="feed">喂食</button></div></dialog>
+<script type="module" src="/src/entry.js"></script>
 </body></html>

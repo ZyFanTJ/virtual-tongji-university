@@ -15,7 +15,7 @@ function triangles(p){
 }
 const reserved=[...garden.map(([t,c,r])=>avenuePoint(t,c-r-5)),...garden.toReversed().map(([t,c,r])=>avenuePoint(t,c+r+5))]
 const keep=[reserved]
-for(const n of g.nodes.filter(n=>/水系|停车场|篮球场|足球场|网球场|田径跑道|建筑四周铺装/.test(n.name)))
+for(const n of g.nodes.filter(n=>/水系|停车场|篮球场|足球场|网球场|田径跑道|沙地健身区|建筑四周铺装/.test(n.name)))
   for(const p of g.meshes[n.mesh].primitives)keep.push(...triangles(p))
 const treesPath=new URL('trees.bin',root),trees=fs.readFileSync(treesPath),origins=[]
 for(let i=0;i<trees.length;i+=32)origins.push([trees.readFloatLE(i),trees.readFloatLE(i+8)])

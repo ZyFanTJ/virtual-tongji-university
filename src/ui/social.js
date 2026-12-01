@@ -21,16 +21,21 @@ export function playerInteractions(viewer,nearby,perform){
     handshake.title='靠近到 1.65 米以内即可邀请握手'
     if(!busy)feedback.textContent=other?other.distance.toFixed(1)+' 米'+(other.distance>1.65?' · 再靠近一些可以握手。':''):'可向周围挥手或独自跳舞。'
   }
-  function open(){
+  viewer.explorer.addInteraction(()=>{
+    if(!['walk','idle'].includes(viewer.explorer.networkState()?.action))return null
+    const player=nearby()[0]
+    return player&&player.distance<=3.6?{distance:player.distance,label:'与'+player.name+'互动',use:()=>open(player.id)}:null
+  })
+  function open(id=''){
     const menu=document.querySelector('#movementSettings')
     if(menu.open)menu.close()
     if(!viewer.explorer.active){viewer.explorer.tell('请先进入步行视图');return}
     if(document.querySelector('dialog[open]'))return
-    viewer.explorer.pauseInput();refresh();dialog.showModal()
+    viewer.explorer.pauseInput();refresh();target.value=id;refresh();dialog.showModal()
     if(document.pointerLockElement)document.exitPointerLock()
   }
-  document.getElementById('openSocial').onclick=open
-  toast.onclick=open;target.onchange=refresh
+  document.getElementById('openSocial').onclick=()=>open()
+  toast.onclick=()=>open();target.onchange=refresh
   const ticker=setInterval(()=>{if(dialog.open&&!busy)refresh()},700)
   window.addEventListener('pagehide',e=>{if(!e.persisted)clearInterval(ticker)})
   document.addEventListener('keydown',e=>{

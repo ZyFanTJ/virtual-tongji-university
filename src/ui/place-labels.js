@@ -19,6 +19,8 @@ export function mapPlaces(catalog){
     }
   }
   places.push({name:'篮球场',short:'篮球场',rank:2,x:84.85,z:-329.12})
+  places.push({name:'网球场（校医院旁）',short:'网球场',rank:3,x:138,z:-454},
+    {name:'沙地健身区',short:'沙地健身区',rank:3,x:149,z:-295})
   return places.sort((a,b)=>a.rank-b.rank)
 }
 export function overlaps(rect,occupied){

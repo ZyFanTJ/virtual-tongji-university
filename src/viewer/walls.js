@@ -23,14 +23,16 @@ export function createWallIndex(){
   const obstacles=[]
   let rooms
   let baseFloor=()=>baseHeight
+  let waterCell, flatKey, flatResult=false
   function addGeometry(geometry,offset){
+    flatKey=undefined
     const pos=geometry.attributes.position,index=geometry.index
     const count=index?.count??pos.count
     for(let i=0;i<count;i+=3){
       const v=new Float64Array(9)
       for(let j=0;j<3;j++){
         const k=index?index.getX(i+j):i+j
-        v.set([pos.getX(k)+offset.x,pos.getY(k)+offset.y,pos.getZ(k)+offset.z],j*3)
+        v[j*3]=pos.getX(k)+offset.x;v[j*3+1]=pos.getY(k)+offset.y;v[j*3+2]=pos.getZ(k)+offset.z
       }
       const [x,y,z,bx,by,bz,cx,cy,cz]=v
       const ux=bx-x,uy=by-y,uz=bz-z,vx=cx-x,vy=cy-y,vz=cz-z
@@ -103,11 +105,28 @@ export function createWallIndex(){
     feet.x=x;feet.z=z
     if(Math.abs(feet.y-floor)<=stepHeight)feet.y=floor
   }
+  // Certify a whole 2 m tile plus the full sedan footprint, once per tile.
+  // Test each grid on its own boundaries, including room and shore seams.
+  function openRoad(x,z,y){
+    if(!waterCell||Math.abs(y-baseHeight)>1e-6)return false
+    const ix=Math.floor(x/2),iz=Math.floor(z/2),id=key(ix,iz)
+    if(id===flatKey)return flatResult
+    flatKey=id;flatResult=false
+    const loX=ix*2-2.2,hiX=ix*2+4.2,loZ=iz*2-2.2,hiZ=iz*2+4.2
+    for(let i=Math.floor(loX/cellSize);i<=Math.floor(hiX/cellSize);i++)
+      for(let j=Math.floor(loZ/cellSize);j<=Math.floor(hiZ/cellSize);j++)
+        if(cells.get(key(i,j))?.some(t=>t.maxY>baseHeight))return false
+    for(const cx of [loX,hiX])for(const cz of [loZ,hiZ]){
+      if(waterCell(cx,cz)||rooms?.hasArea(cx,cz))return false
+    }
+    flatResult=true
+    return true
+  }
   function canLand(x,z){
     const floor=Math.max(baseHeight,floorAt(x,z,baseHeight+1.65))
     if(blocked(x,z,floor+stepHeight,floor+bodyHeight))return false
     const near=at(x,z)
     return !near?.some(t=>t.maxY>floor+bodyHeight && heightAt(t,x,z)>floor+bodyHeight)
   }
-  return {addGeometry,cameraBlocked,setRooms(layer){rooms=layer},setBaseFloor:fn=>{baseFloor=fn},addObstacle:fn=>obstacles.push(fn),blocked,canLand,moveAxis,floorAt}
+  return {addGeometry,cameraBlocked,openRoad,dynamicBlocked:(x,z,lo,hi,r,ignore)=>obstacles.some(hit=>hit!==ignore&&hit(x,z,lo,hi,r)),setRooms(layer){rooms=layer;flatKey=undefined},setBaseFloor(fn,wet){baseFloor=fn;waterCell=wet;flatKey=undefined},addObstacle:fn=>obstacles.push(fn),blocked,canLand,moveAxis,floorAt}
 }

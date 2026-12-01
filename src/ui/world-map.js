@@ -2,10 +2,7 @@ import {overlaps} from './place-labels.js'
 import {Vector3} from 'three'
 import {command,keyName,editing} from './keymap.js'
 
-const points=[
-  ['正门校名石',-187,281,-.67],['仰望星空',98,-143,-.64],['田径场',195,-414,2.5],
-  ['满天星广场',286,-294,2.22],['友园四号楼商铺',379,-286,-2.7],
-]
+import {spawnPoints as points} from '../campus/spawns.js'
 export function bindWorldMap(viewer,nav,places){
   const panel=document.getElementById('spawnPanel'),list=document.getElementById('spawnList')
   const pins=document.getElementById('mapPins'),you=document.createElement('span')
@@ -92,5 +89,5 @@ export function bindWorldMap(viewer,nav,places){
   })
   function hint(){button.title='全览地图（'+keyName('Tab')+'）'}
   hint();document.addEventListener('campuskeys',hint)
-  return {open,close}
+  return {open,close,spawn}
 }

@@ -17,7 +17,7 @@ export function waterMask(geo){
         const id=key(cx,cz);if(!cells.has(id))cells.set(id,[]);cells.get(id).push(tri)
       }
   }
-  return (x,z)=>{
+  function contains(x,z){
     const tris=cells.get(key(Math.floor(x/size),Math.floor(z/size)))
     if(!tris)return false
     for(const t of tris){
@@ -26,6 +26,8 @@ export function waterMask(geo){
     }
     return false
   }
+  contains.hasCell=(x,z)=>cells.has(key(Math.floor(x/size),Math.floor(z/size)))
+  return contains
 }
 export function animateWater(viewer,mesh,contains){
   const clock={value:0},wake={value:new Vector2(100000,100000)},sky={value:new Color()}

@@ -16,17 +16,18 @@ import { showStatus } from './ui/status.js'
 import { bindWorldMap } from './ui/world-map.js'
 import { addShops } from './campus/shops.js'
 import { eveningWalk } from './campus/evening-walk.js'
+import {addMarketPets} from './campus/market-pets.js'
 import { campusAlbum } from './ui/album.js'
 
-async function start() {
+export async function start() {
   const catalogRequest = getCatalog()
   const viewer = createViewer(document.querySelector('#canvas'))
   campusAudio(viewer)
   showStatus(viewer)
   bindMovementSettings(viewer)
-  const groundRequest = Promise.all([loadModel('ground.glb'),loadModel('site-fittings.glb'),loadModel('basketball-fittings.glb')]).then(([model,fittings,courts]) => {
-    model.add(fittings,courts)
-    for(const name of ['桥面与栏杆','中央大道','南门拱形通道','操场铁护栏','篮球场围栏','篮球架']){
+  const groundRequest = Promise.all([loadModel('ground.glb'),loadModel('site-fittings.glb'),loadModel('basketball-fittings.glb'),loadModel('campus-amenities.glb')]).then(([model,fittings,courts,amenities]) => {
+    model.add(fittings,courts,amenities)
+    for(const name of ['桥面与栏杆','中央大道','南门拱形通道','操场铁护栏','篮球场围栏','篮球架','网球场围栏','健身器材','路牌立柱']){
       model.getObjectByName(name)?.traverse(part=>{
         if(part.isMesh)viewer.explorer.walls.addGeometry(part.geometry,part.position)
       })
@@ -99,7 +100,7 @@ async function start() {
   const building = catalog.buildings.find(b => b.id === query.get('building'))
   if (building) ui.select(building, false)
   else if(query.get('view'))nav.go(query.get('view'),false)
-  else worldMap.open(true)
+  else nav.go('plan',false)
   const buildingsRequest = createBuildings(viewer, catalog).then(layer => {
     buildings = layer; layer.pin(pinned); layer.setGrades(gradeMode)
   })
@@ -107,9 +108,9 @@ async function start() {
   viewer.explorer.setReady()
   const street=eveningWalk(viewer,shops,worldMap)
   const actors=addCampusTraffic(viewer,shops,street)
+  addMarketPets(viewer)
   bindRadar(viewer,actors,places);bindChannels(viewer,actors)
   campusAlbum(viewer,street,catalog)
-  document.querySelector('#loading').classList.add('hidden')
   forestRequest = createForest(viewer).then(layer => {
     forest = layer; layer.setVisible(treesVisible); return layer
   })
@@ -120,8 +121,5 @@ async function start() {
     window.campusStats = () => ({ ...viewer.renderer.info.render, ...viewer.renderer.info.memory,
       position: viewer.camera.position.toArray(), view: nav.active })
   }
+  return worldMap
 }
-start().catch(error => {
-  console.error(error)
-  document.querySelector('#status').textContent = '校园未能加载，请检查 WebGL 2 和本地服务。' + error.message
-})

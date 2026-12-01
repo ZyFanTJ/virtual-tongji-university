@@ -6,6 +6,17 @@ import {command,keyName} from './keymap.js'
 export function bindChannels(viewer,actors){
   const dialog=document.querySelector('#channels'),openButton=document.querySelector('#openChannels')
   const list=dialog.querySelector('ol'),form=dialog.querySelector('form'),input=form.querySelector('input'),nav=dialog.querySelector('nav')
+  const dock=document.querySelector('#chatDock'),feed=dock.querySelector('ol')
+  function paintDock(){
+    const messages=history.filter(m=>m.channel===current).slice(-3)
+    dock.querySelector('[data-channel]').textContent=(current==='nearby'?'附近频道 · 45 m':channels[current]+'频道')+(hiddenCount?' · '+hiddenCount:'')
+    const lines=messages.map(m=>{
+      const row=document.createElement('li'),who=document.createElement('b')
+      who.textContent=m.sender;row.dataset.role=m.role;row.append(who,document.createTextNode(m.text));return row
+    })
+    if(!lines.length){const empty=document.createElement('li');empty.textContent='暂无消息';lines.push(empty)}
+    feed.replaceChildren(...lines)
+  }
   const endpoint=new URL(import.meta.env.BASE_URL+'__campus/chat',document.baseURI)
   const tab=typeof BroadcastChannel==='function'?new BroadcastChannel('jiading.channel.v1'):null
   const history=[],seen=new Set(),unread={campus:0,nearby:0,cycling:0}
@@ -32,8 +43,8 @@ export function bindChannels(viewer,actors){
     seen.add(m.id);if(seen.size>480)seen.delete(seen.values().next().value)
     if(m.channel==='nearby'&&!nearby(m))return
     history.push(m);if(history.length>180)history.shift()
-    if(!dialog.open||current!==m.channel){unread[m.channel]++;hiddenCount++}
-    if(dialog.open)paint();else openButton.textContent=hiddenCount?'频道 · '+hiddenCount:'频道'
+    if(current!==m.channel){unread[m.channel]++;hiddenCount++}
+    paintDock();if(dialog.open)paint()
   }
   function publish(channel,sender,role,line,x,z,messageId=id()){ 
     const m={id:messageId,channel,sender,role,text:line,x,z,at:Date.now()}
@@ -66,7 +77,7 @@ export function bindChannels(viewer,actors){
         publish(channel,a.person.name,'npc',a.person.habit,a.x,a.z,'hello-'+channel+'-'+slot+'-'+a.person.id)
       }
     }
-    hiddenCount=Math.max(0,hiddenCount-unread[channel]);unread[channel]=0;paint()
+    hiddenCount=Math.max(0,hiddenCount-unread[channel]);unread[channel]=0;paint();paintDock()
   }
   for(const [key,label] of Object.entries(channels)){
     const b=document.createElement('button');b.type='button';b.value=key;b.textContent=label;b.onclick=()=>select(key);nav.append(b)
@@ -78,12 +89,12 @@ export function bindChannels(viewer,actors){
     select(current);input.focus()
   }
   openButton.onclick=open;dialog.querySelector('header button').onclick=()=>dialog.close()
-  dialog.addEventListener('close',()=>{openButton.textContent=hiddenCount?'频道 · '+hiddenCount:'频道';viewer.renderer.domElement.focus()})
+  dialog.addEventListener('close',()=>{paintDock();viewer.renderer.domElement.focus()})
   document.addEventListener('keydown',e=>{
     if(command(e.code)==='KeyT'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable=true]')&&!document.querySelector('dialog[open]')){e.preventDefault();open()}
   })
-  function label(){openButton.title=keyName('KeyT')+' · 校园聊天'}
-  label();document.addEventListener('campuskeys',label)
+  function label(){dock.querySelector('kbd').textContent=keyName('KeyT');openButton.title=keyName('KeyT')+' · 聊天或切换频道'}
+  label();paintDock();document.addEventListener('campuskeys',label)
   form.onsubmit=e=>{
     e.preventDefault();const text=input.value.trim();if(!text)return
     if(current==='nearby'&&!viewer.explorer.active){input.setCustomValidity('请先选择出生点进入校园。');input.reportValidity();input.setCustomValidity('');return}
