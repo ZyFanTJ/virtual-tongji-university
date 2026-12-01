@@ -1,44 +1,22 @@
+import {loadSedan} from './sedan.js'
+import {profile} from '../campus/player-profile.js'
+import {createStudent} from './student.js'
+import {campusCar} from './car.js'
+import {body,place,overlap} from './contacts.js'
+import {waterLevel,riverbed} from '../campus/water.js'
 import {command,keyName,heldModifier} from '../ui/keymap.js'
-import { BoxGeometry, Group, Mesh, MeshLambertMaterial, Vector3, MathUtils } from 'three'
+import { Vector3, MathUtils } from 'three'
 import { createWallIndex } from './walls.js'
 import { movement } from '../ui/movement-settings.js'
-import { activities, playerGear } from './player-gear.js'
-
-function createStudent() {
-  const body = new Group(), cube = new BoxGeometry()
-  const palette = new Map()
-  function part(parent, color, x, y, z, w, h, d) {
-    if (!palette.has(color)) palette.set(color, new MeshLambertMaterial({ color }))
-    const mesh = new Mesh(cube, palette.get(color))
-    mesh.position.set(x,y,z); mesh.scale.set(w,h,d); parent.add(mesh)
-  }
-  part(body, 0x486766, 0,1.04,0, .46,.59,.26)
-  part(body, 0xd8af91, 0,1.50,0, .32,.34,.31)
-  part(body, 0x392f2c, 0,1.67,.012, .34,.12,.32)
-  part(body, 0x302c29, 0,1.56,.14, .33,.18,.065)
-  part(body, 0xbc8455, 0,1.06,.18, .32,.42,.18)
-  part(body, 0x916442, 0,.99,.28, .23,.17,.045)
-  const legs = [], arms = []
-  for (const side of [-1,1]) {
-    const leg = new Group(), arm = new Group()
-    leg.position.set(side*.115,.75,0); arm.position.set(side*.29,1.29,0)
-    part(leg, 0x35404b, 0,-.34,0, .194,.68,.21)
-    part(leg, 0xede9dc, 0,-.70,-.028, .205,.10,.27)
-    part(arm, 0x486766, 0,-.19,0, .135,.38,.17)
-    part(arm, 0xd8af91, 0,-.43,0, .12,.15,.14)
-    body.add(leg,arm); legs.push(leg); arms.push(arm)
-  }
-  body.visible = false
-  return { body, pose(swing) {
-    legs[0].rotation.x = arms[1].rotation.x = swing
-    legs[1].rotation.x = arms[0].rotation.x = -swing
-  } }
-}
+import { activities, playerGear, mealSeconds, biteNumber, eatingPose } from './player-gear.js'
 
 export function createExplorer({ canvas, scene, camera, controls, invalidate, cameraChanged, cancelFlight }) {
-  const walls = createWallIndex(), keys = new Set(), student = createStudent()
+  const walls = createWallIndex(), keys = new Set(), student = createStudent(profile.look)
   scene.add(student.body)
-  const gear=playerGear(scene,camera)
+  let photoMode=false,gesture=null
+  document.addEventListener('campusprofile',()=>{student.dress(profile.look);invalidate()})
+  const gear=playerGear(scene,camera),car=campusCar(scene,walls,loadSedan,invalidate),walker=body('student'),cyclist=body('bike')
+  let waterAt=()=>false,swimming=false
   const spawn = new Vector3(286, .11, -294)
   const feet = spawn.clone(), eye = new Vector3(), gaze = new Vector3(), desired = new Vector3()
   const boom = new Vector3(), lookAt = new Vector3(), wish = new Vector3(), velocity = new Vector3()
@@ -49,9 +27,13 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
   const hint = document.querySelector('.hint'), orbitHint = hint.textContent
   const modeButton = document.getElementById('perspective')
   let mode = 'orbit', yaw = 2.22, pitch = .025, last = 0, stride = 0, drag
-  let pendingLook = false, ready = false, lastMode = 'first'
-  let fallingSpeed = 0, cameraFootY = spawn.y
-  let landing=null, activity='walk', meals=3, eating=0
+  let pendingLook = false, ready = false, lastMode = 'third'
+  let cameraReach=0,cameraSettling=false,firstLockedMove=false
+  let fallingSpeed = 0, cameraFootY = spawn.y, jumping=false, spawned=false, gait=0
+  let fleet=null,vehicleId=null,changingSeat=false,needsCar=false,lastPrompt=null
+  const vehiclePrompt=document.getElementById('vehiclePrompt')
+  let landing=null, activity='walk', meals=3, eating=0,bikeSpeed=0,lastRing=-Infinity
+  let bikeHeading=0,bikeSteer=0,lastLook=-Infinity,walkDistance=0
   const toolbar=document.getElementById('hotbar'),feedback=document.getElementById('itemFeedback')
   let feedbackTimer
   function tell(message){
@@ -68,13 +50,78 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
   function eat(){
     if(eating || flying || landing)return
     if(!meals){tell('餐盒已空，可向面馆或便利店店员领取');return}
-    eating=1.65;meals--;paintItems();tell('用餐中');invalidate()
+    eating=mealSeconds;meals--;paintItems();tell('用餐中');invalidate()
   }
   function equip(id){
     if(mode==='orbit'||flying||landing)return
+    if(swimming&&id!=='walk'){tell('上岸后可以切换物品');return}
     if(eating){tell('正在用餐');return}
     if(activity===id && id==='meal'){eat();return}
+    if(changingSeat||jumping)return
+    if(activity==='car'){tell('停车后按 '+keyName('KeyF')+' 下车');return}
+    if(id==='car'){summon();return}
+    if(activity==='bike'&&id!=='bike'){bikeSpeed=0;velocity.set(0,0,0)}
+    if(id==='bike'&&activity!==id){bikeHeading=yaw;bikeSteer=0}
     activity=id;paintItems();refreshUI();pendingLook=true;invalidate()
+  }
+  function nearbyCar(){
+    if(mode==='orbit'||!ready||flying||landing||swimming||jumping||eating)return null
+    if(fleet)return fleet.nearest(feet,car.visibleFrom)
+    const spot=car.spot
+    return spot&&Math.hypot(feet.x-spot.x,feet.z-spot.z)<=3.8&&car.visibleFrom(feet,spot)?spot:null
+  }
+  async function summon(quiet=false){
+    if(changingSeat||activity==='car'||!ready)return
+    if(nearbyCar()){if(!quiet)tell('走到车旁按 '+keyName('KeyF')+' 上车');return}
+    const spot=car.parkingSpot(feet,yaw)
+    if(!spot){if(!quiet)tell('附近空间不足，请到开阔路面叫车');return}
+    changingSeat=true
+    try{
+      if(fleet){if(!await fleet.request('park',null,spot)){if(!quiet)tell('车辆暂不可用');return}}
+      else car.showParked(spot)
+      if(!quiet)tell('汽车已停在附近，按 '+keyName('KeyF')+' 上车')
+    }finally{changingSeat=false;invalidate()}
+  }
+  function interaction(){
+    if(mode==='orbit'||flying||landing)return ''
+    if(activity==='car')return keyName('KeyF')+' · 下车'
+    return nearbyCar()?keyName('KeyF')+' · 驾驶汽车':''
+  }
+  async function useCar(){
+    if(changingSeat)return
+    const service=fleet
+    if(activity==='car'){
+      if(car.kmh>5){tell('请先减速到 5 km/h 以下');return}
+      const exit=car.exitPoint(feet)
+      if(!exit){tell('车门被挡住了，请挪车后再下车');return}
+      changingSeat=true;car.stop()
+      try{
+        if(service&&!await service.request('exit',vehicleId,car.spot)){tell('下车未完成，请重试');return}
+        car.park();if(service)car.hide()
+        vehicleId=null;feet.set(exit.x,exit.y,exit.z);activity='walk';velocity.set(0,0,0)
+      }finally{changingSeat=false;paintItems();refreshUI();invalidate()}
+      return
+    }
+    let spot=nearbyCar()
+    if(!spot)return
+    changingSeat=true;velocity.set(0,0,0);bikeSpeed=0
+    try{
+      if(service){
+        const assigned=await service.request('enter',spot.id)
+        if(!assigned){tell('车辆已被占用或离开');return}
+        spot={...assigned,id:spot.id}
+      }
+      if(service!==fleet)return
+      car.mount(feet,spot)
+      vehicleId=spot.id??null;activity='car';yaw=car.heading;pitch=-.048
+    }finally{changingSeat=false;paintItems();refreshUI();invalidate()}
+  }
+  vehiclePrompt.onclick=useCar
+  function jump(){
+    if(!ready||changingSeat||jumping||flying||landing||swimming||activity==='car'||activity==='bike')return
+    const floor=walls.floorAt(feet.x,feet.z,feet.y+.035)
+    if(Math.abs(feet.y-floor)>.05||walls.blocked(feet.x,feet.z,feet.y+1.71,feet.y+1.79))return
+    jumping=true;fallingSpeed=-6.1;invalidate()
   }
   for(const [i,item] of activities.entries()){
     const button=document.createElement('button')
@@ -86,13 +133,13 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
   paintItems()
   function landingPoint(x,z,fallback) {
     if (Math.hypot(x-fallback.x,z-fallback.z)<.25) return fallback.clone()
-    if (walls.canLand(x,z)) return new Vector3(x,walls.floorAt(x,z,groundY+.29),z)
+    if (walls.canLand(x,z)) return new Vector3(x,Math.max(waterLevel+.12,walls.floorAt(x,z,groundY+1.65)),z)
     for (let radius=1; radius<=100; radius+=1) {
       const count=Math.ceil(2*Math.PI*radius/2)
       for (let i=0;i<count;i++) {
         const angle=i*2*Math.PI/count
         const nx=x+radius*Math.cos(angle), nz=z+radius*Math.sin(angle)
-        if (walls.canLand(nx,nz)) return new Vector3(nx,walls.floorAt(nx,nz,groundY+.29),nz)
+        if (walls.canLand(nx,nz)) return new Vector3(nx,Math.max(waterLevel+.12,walls.floorAt(nx,nz,groundY+1.65)),nz)
       }
     }
     return fallback.clone()
@@ -115,7 +162,7 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
     fallingSpeed=0
     velocity.set(0,0,0); pendingLook=true; refreshUI(); invalidate()
   }
-  function pauseInput() { keys.clear(); velocity.set(0,0,0); last = 0; drag = null; invalidate() }
+  function pauseInput() { keys.clear();car.stop();bikeSpeed=0; velocity.set(0,0,0); last = 0; drag = null; invalidate() }
   function stop() { endFlight(); pauseInput() }
   // Pointer capture and window focus can change independently of the physical
   // flight key. Keep altitude until a release or a current modifier report.
@@ -137,15 +184,17 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
     modeButton.textContent = mode === 'orbit' ? '返回步行' : mode === 'first' ? '切到第三人称' : '切到第一人称'
     hint.textContent=flying ? '飞行中 · 方向键移动 · '+keyName('Space')+' 上升 · '+keyName('ShiftLeft')+' 下降 · 松开 '+keyName('AltLeft')+' 落地' :
       landing ? '正在降落' : walking ?
-      (activity==='bike'?'骑行':activity==='meal'?keyName('Space')+' 用餐':'步行')+' · '+keyName('AltLeft')+' 飞行 · '+keyName('Tab')+' 全图 · '+keyName('KeyV')+' 换人称 · '+keyName('KeyE')+' 互动 · '+keyName('KeyF')+' 对话' : orbitHint
+      (swimming?'游泳':activity==='car'?keyName('KeyW')+'/'+keyName('KeyS')+' 加速／制动倒车 · '+keyName('Space')+' 急刹 · '+keyName('KeyR')+' 停车加油':activity==='bike'?keyName('Space')+' 刹车 · '+keyName('KeyB')+' 车铃':activity==='meal'?keyName('Digit3')+' 用餐':keyName('Space')+' 跳跃')+' · '+keyName('Tab')+' 全图 · '+keyName('KeyE')+' 互动 · '+keyName('KeyF')+' 上下车／对话 · '+keyName('KeyP')+' 拍照' : orbitHint
     student.body.visible = mode === 'third'
-    if(!walking)gear.hide()
+    if(!walking){gear.hide();vehiclePrompt.hidden=true;lastPrompt=null}
   }
   function enter(next = lastMode, market = false) {
     cancelFlight()
     stop()
+    if(market&&activity==='car'){market=false;tell('停车下车后可以切换地点')}
+    if(!spawned){spawned=true;needsCar=true}
     if (market) {
-      landing=null
+      jumping=false;car.park();activity='walk';swimming=false;eating=0;paintItems();landing=null
       feet.copy(spawn); yaw = 2.22; pitch = .025
       if (market === 'north') { feet.set(271,.11,-291); yaw = .92 }
       if (market === 'you4') { feet.set(362.8,.11,-296.5); yaw = -2.42; pitch = .05 }
@@ -154,8 +203,9 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
       // Consume residual orbit damping before handing the camera to the player.
       controls.enableDamping = false; controls.update(); controls.enableDamping = true
     }
+    if(mode==='orbit')cameraReach=0
     mode = lastMode = next
-    fallingSpeed=0; cameraFootY=feet.y
+    if(!jumping)fallingSpeed=0; cameraFootY=feet.y
     controls.enabled = false
     camera.fov = 68; camera.near = .06; camera.updateProjectionMatrix()
     pendingLook = true; refreshUI(); invalidate()
@@ -163,7 +213,7 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
   function leave() {
     if (mode === 'orbit') return
     if (document.pointerLockElement === canvas) document.exitPointerLock()
-    mode = 'orbit'; stop(); refreshUI(); controls.enabled = true
+    mode = 'orbit';car.view(true);stop(); refreshUI(); controls.enabled = true
     camera.near = .48; camera.updateProjectionMatrix()
   }
   function toggle() {
@@ -173,8 +223,9 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
   }
   modeButton.onclick = toggle
   function turn(dx,dy) {
+    if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.abs(dx)>Math.max(220,canvas.clientWidth*.42)||Math.abs(dy)>Math.max(180,canvas.clientHeight*.42))return
     const gain = .0022 * movement.sensitivity
-    yaw -= dx*gain
+    lastLook=performance.now();yaw -= dx*gain
     pitch = MathUtils.clamp(pitch-dy*gain,-1.42,1.42)
     pendingLook = true; invalidate()
   }
@@ -190,14 +241,16 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
   document.addEventListener('mousemove', e => {
     syncAfterFocus(e)
     if (document.querySelector('dialog[open]')) return
-    if (mode !== 'orbit' && document.pointerLockElement === canvas) turn(e.movementX,e.movementY)
+    if(mode==='orbit'||document.pointerLockElement!==canvas)return
+    if(firstLockedMove){firstLockedMove=false;return}
+    turn(e.movementX,e.movementY)
   })
   canvas.addEventListener('pointermove', e => {
     if (mode === 'orbit' || drag?.id !== e.pointerId || document.pointerLockElement === canvas) return
     turn(e.clientX-drag.x,e.clientY-drag.y); drag.x=e.clientX; drag.y=e.clientY
   })
   for (const name of ['pointerup','pointercancel']) canvas.addEventListener(name, () => { drag = null })
-  document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement !== canvas) pauseInput() })
+  document.addEventListener('pointerlockchange',()=>{drag=null;firstLockedMove=document.pointerLockElement===canvas;if(!firstLockedMove)pauseInput()})
   document.addEventListener('campuskeys',()=>{pauseInput();refreshUI();paintItems()})
   document.addEventListener('keydown', e => {
     syncAfterFocus(e)
@@ -208,6 +261,9 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
       if(!ready||eating)return
       e.preventDefault()
       if(!flying){
+        if(activity==='car'||changingSeat){tell('停车下车后可以飞行');return}
+        jumping=false
+        swimming=false;bikeSpeed=0
         if(!landing)takeoff.copy(feet)
         landing=null;flying=true;fallingSpeed=0;climbTo=feet.y+12
         refreshUI();invalidate()
@@ -215,9 +271,15 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
       return
     }
     if((e.ctrlKey||e.altKey)&&!flying&&!heldModifier(e,'ShiftLeft'))return
-    const slot=/^Digit[1-3]$/.test(code)?activities[Number(code.slice(-1))-1]:null
+    const slot=/^Digit[1-4]$/.test(code)?activities[Number(code.slice(-1))-1]:null
+    if(code==='KeyF'&&(changingSeat||activity==='car'||nearbyCar())){e.preventDefault();if(!e.repeat)useCar();return}
     if(slot && !e.repeat){e.preventDefault();equip(slot.id);return}
-    if(code==='Space' && activity==='meal' && !flying){e.preventDefault();if(!e.repeat)eat();return}
+    if((activity==='bike'||activity==='car')&&!flying&&!landing){
+      if(activity==='car'&&code==='KeyR'&&!e.repeat){e.preventDefault();tell(car.refuel()?'油箱已加满':'请停车后再加油');invalidate();return}
+      if(code==='Space'){e.preventDefault();keys.add(code);invalidate();return}
+      if(activity==='bike'&&code==='KeyB'&&!e.repeat&&performance.now()-lastRing>700){e.preventDefault();lastRing=performance.now();document.dispatchEvent(new Event('campusbell'));tell('叮铃');invalidate();return}
+    }
+    if(code==='Space'&&!flying){e.preventDefault();if(!e.repeat)jump();return}
     if(code==='KeyV'&&!e.repeat){e.preventDefault();toggle();return}
     if(!walkKeys.has(code)||(!flying&&(code==='Space'||code.startsWith('Arrow'))))return
     e.preventDefault();keys.add(code);invalidate()
@@ -236,30 +298,55 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
     }
     button.onlostpointercapture = () => keys.delete(button.dataset.walk)
   }
-  let lastWheel=-Infinity
+  let wheelAt=-Infinity,wheelAmount=0,wheelUsed=false
   canvas.addEventListener('wheel',e=>{
     if(mode==='orbit'||e.ctrlKey||!e.deltaY)return
     e.preventDefault()
-    if(performance.now()-lastWheel<160)return
-    lastWheel=performance.now()
+    const now=performance.now(),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?canvas.clientHeight:1)
+    if(now-wheelAt>170||Math.sign(delta)!==Math.sign(wheelAmount)){wheelAmount=0;wheelUsed=false}
+    wheelAt=now;wheelAmount+=delta
+    if(wheelUsed||Math.abs(wheelAmount)<48)return
+    wheelUsed=true
     const i=activities.findIndex(item=>item.id===activity)
-    const next=activities[(i+Math.sign(e.deltaY)+activities.length)%activities.length]
+    const next=activities[(i+Math.sign(wheelAmount)+activities.length)%activities.length]
     equip(next.id)
   },{passive:false})
   function update(now) {
-    const dt = last ? Math.min(.05,(now-last)/1000) : 1/60
+    if(needsCar&&ready&&!changingSeat){needsCar=false;summon(true)}
+    const dt = last ? Math.min(activity==='car'?.12:.065,(now-last)/1000) : 1/60
     last = now
     const forward = Number(keys.has('KeyW') || (flying && keys.has('ArrowUp')))-Number(keys.has('KeyS') || (flying && keys.has('ArrowDown')))
     const side = Number(keys.has('KeyD') || (flying && keys.has('ArrowRight')))-Number(keys.has('KeyA') || (flying && keys.has('ArrowLeft')))
     const riding=activity==='bike'&&!flying&&!landing
-    if(riding && side){yaw-=side*1.8*dt;pendingLook=true}
+    const driving=activity==='car'&&!flying&&!landing
+    if(riding){
+      bikeSteer=MathUtils.damp(bikeSteer,side,7,dt)
+      const turn=-bikeSpeed*Math.tan(bikeSteer*.58/(1+.16*Math.abs(bikeSpeed)))*dt/1.08
+      bikeHeading+=turn;yaw+=turn
+    }
+    if((riding||driving)&&now-lastLook>1000&&(riding?Math.abs(bikeSpeed)>.3:car.moving)){
+      const heading=riding?bikeHeading:car.heading
+      yaw+=Math.atan2(Math.sin(heading-yaw),Math.cos(heading-yaw))*(1-Math.exp(-3.8*dt))
+    }
     const sin = Math.sin(yaw), cos = Math.cos(yaw)
     const shift = keys.has('ShiftLeft') || keys.has('ShiftRight')
-    const speed = (flying ? 40 : riding ? (forward<0?2:shift?10:7.2) : shift ? 5.6 : 2.9) * movement.speed
+    const speed = (flying ? 40 : swimming ? 1.5 : riding ? (forward<0?2:shift?10:7.2) : shift ? 5.6 : 2.9) * movement.speed
     const strafe=riding?0:side
-    wish.set(strafe*cos-forward*sin,0,-strafe*sin-forward*cos).normalize().multiplyScalar(ready&&!eating&&!landing ? speed : 0)
-    velocity.lerp(wish,1-Math.exp(-(riding?4:16)*dt))
-    if(eating){eating=Math.max(0,eating-dt);if(!eating)tell('吃好了')}
+    wish.set(strafe*cos-forward*sin,0,-strafe*sin-forward*cos).normalize().multiplyScalar(ready&&!eating&&!landing&&!changingSeat ? speed : 0)
+    if(driving)velocity.set(0,0,0)
+    else if(riding){
+      const brake=keys.has('Space')||changingSeat,target=ready&&!brake?forward*speed:0
+      const rate=brake?8:forward?(bikeSpeed*forward<0?6:2.7/(1+.12*Math.abs(bikeSpeed))):.22+.018*bikeSpeed*bikeSpeed
+      bikeSpeed+=MathUtils.clamp(target-bikeSpeed,-rate*dt,rate*dt)
+      velocity.set(-Math.sin(bikeHeading)*bikeSpeed,0,-Math.cos(bikeHeading)*bikeSpeed)
+    }else velocity.lerp(wish,1-Math.exp(-16*dt))
+    if(eating){
+      const oldBite=biteNumber(mealSeconds-eating)
+      eating=Math.max(0,eating-dt)
+      if(biteNumber(mealSeconds-eating)>oldBite)document.dispatchEvent(new Event('campusbite'))
+      if(!eating){document.dispatchEvent(new Event('campusswallow'));tell('吃好了')}
+    }
+    const mealTime=eating?mealSeconds-eating:0,holdingMeal=activity==='meal'&&!flying&&!landing
     if (velocity.lengthSq() < .0004) velocity.set(0,0,0)
     const oldX = feet.x, oldZ = feet.z
     const oldY = feet.y
@@ -278,61 +365,139 @@ export function createExplorer({ canvas, scene, camera, controls, invalidate, ca
     } else if (flying) {
       feet.addScaledVector(velocity,dt)
       cameraFootY=feet.y
+    } else if(driving){
+      yaw+=car.step(feet,dt,ready&&!changingSeat?forward:0,side,keys.has('Space')||changingSeat,movement.speed)
+      cameraFootY=MathUtils.damp(cameraFootY,feet.y,14,dt)
     } else {
       const dx=velocity.x*dt, dz=velocity.z*dt
       const substeps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.16))
       for(let i=0;i<substeps;i++){
-        if(dx)walls.moveAxis(feet,feet.x+dx/substeps,feet.z)
-        if(dz)walls.moveAxis(feet,feet.x,feet.z+dz/substeps)
+        if(dx)move(feet.x+dx/substeps,feet.z)
+        if(dz)move(feet.x,feet.z+dz/substeps)
       }
       const floor=walls.floorAt(feet.x,feet.z,feet.y+.035)
-      if(feet.y>floor+.001) {
+      const wet=floor<=riverbed+.01&&waterAt(feet.x,feet.z)
+      if(wet&&feet.y<=waterLevel+.05){
+        if(!swimming){jumping=false;swimming=true;fallingSpeed=Math.min(3.3,Math.max(0,fallingSpeed));eating=0;activity='walk';bikeSpeed=0;paintItems();refreshUI();tell('进入水中 · 向岸边游可上岸')}
+        const surface=waterLevel-1.03+.095*Math.sin(now*.0028+feet.x*.06)+.032*Math.cos(now*.005)
+        fallingSpeed+=((feet.y-surface)*15-fallingSpeed*3.5)*dt
+        feet.y-=fallingSpeed*dt
+      } else if(jumping||feet.y>floor+.001) {
         fallingSpeed+=16*dt
-        feet.y=Math.max(floor,feet.y-fallingSpeed*dt)
+        const next=feet.y-fallingSpeed*dt
+        if(next>feet.y&&walls.blocked(feet.x,feet.z,feet.y+1.72,next+1.72))fallingSpeed=0
+        else feet.y=Math.max(floor,next)
+        if(feet.y<=floor+.001&&fallingSpeed>=0){jumping=false;fallingSpeed=0}
       } else fallingSpeed=0
-      cameraFootY=MathUtils.damp(cameraFootY,feet.y,16,dt)
+      if(swimming&&!wet){swimming=false;refreshUI()}
+      cameraFootY=MathUtils.damp(cameraFootY,feet.y,swimming?8:16,dt)
     }
     const distance = Math.hypot(feet.x-oldX,feet.z-oldZ)
+    if(riding&&distance<.001&&Math.abs(bikeSpeed)*dt>.01){bikeSpeed=0;velocity.set(0,0,0)}
+    else if(riding&&distance>.001){const slope=MathUtils.clamp((feet.y-oldY)/distance,-.32,.32);bikeSpeed=Math.sign(bikeSpeed)*Math.max(0,Math.abs(bikeSpeed)-9.8*slope*dt)}
+    if(!riding&&!driving&&!flying&&!landing&&!swimming&&distance&&fallingSpeed===0){
+      walkDistance+=distance;if(walkDistance>.83){walkDistance%=.83;document.dispatchEvent(new Event('campusfootstep'))}
+    }
+    gait=distance/dt
+    const label=interaction();if(label!==lastPrompt){lastPrompt=label;vehiclePrompt.hidden=!label;vehiclePrompt.textContent=label}
     stride += distance*4
-    student.body.position.copy(feet); student.body.rotation.y = yaw
-    student.pose(distance && !flying ? Math.sin(stride)*Math.min(.55,distance/dt*.15) : 0)
-    eye.copy(feet); eye.y = cameraFootY+1.65
-    gaze.set(-sin*Math.cos(pitch),Math.sin(pitch),-cos*Math.cos(pitch))
+    student.body.position.copy(feet); student.body.rotation.y = riding?bikeHeading:yaw
+    if(gesture&&(now>=gesture.end||driving||riding||flying||jumping||eating||distance>.012))gesture=null
+    if(gesture?.yaw!==undefined)student.body.rotation.y=gesture.yaw
+    student.pose(distance && !flying ? Math.sin(stride)*Math.min(.55,distance/dt*.15) : 0,holdingMeal,eatingPose(mealTime),jumping?1:0,gesture,now,riding)
+    eye.copy(feet); eye.y = cameraFootY+(driving?1.28:1.65)
+    gaze.set(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))
     camera.position.copy(eye)
-    student.body.visible=mode==='third'&&!riding
+    student.body.visible=mode==='third'&&!driving
     let showThird=mode==='third'
-    if (showThird) {
-      desired.copy(eye).addScaledVector(gaze,-3.35)
-      desired.y = MathUtils.clamp(desired.y+.51,feet.y+.35,feet.y+3.44)
+    cameraSettling=false
+    if (showThird||cameraReach>.015) {
+      desired.copy(eye).addScaledVector(gaze,driving?-5.8-car.kmh*.014:riding?-3.85:-3.35)
+      desired.y = MathUtils.clamp(desired.y+(driving?1.35:.51),feet.y+.35,feet.y+(driving?4.3:3.44))
       boom.subVectors(desired,eye)
       const length = boom.length()
       boom.normalize()
       let reach = 0
       for (let d = .13; d <= length; d += .13) {
         const y=eye.y+boom.y*d
-        if (!flying && !landing && walls.blocked(eye.x+boom.x*d,eye.z+boom.z*d,y-.12,y+.12,.14)) break
+        if (!flying && !landing && walls.cameraBlocked(eye.x+boom.x*d,eye.z+boom.z*d,y-.16,y+.16,.19)) break
         reach = d
       }
-      camera.position.addScaledVector(boom,reach)
-      showThird=reach>.45;student.body.visible = showThird&&!riding
+      const target=showThird?Math.max(0,reach-.10):0
+      // Keep the lens clear of masonry, then ease back out after pillars and doorways.
+      cameraReach=Math.min(reach,MathUtils.damp(cameraReach,target,target<cameraReach?17:5.8,dt))
+      cameraSettling=Math.abs(cameraReach-target)>.014
+      if(!cameraSettling)cameraReach=target
+      camera.position.addScaledVector(boom,cameraReach)
+      showThird=cameraReach>.45;student.body.visible = showThird&&!driving
     }
-    gear.pose(feet,yaw,showThird,riding,activity==='meal'&&!flying&&!landing,eating?1-eating/1.65:0)
+    if(photoMode)student.body.visible=!driving
+    car.view(showThird||photoMode)
+    gear.pose(feet,riding?bikeHeading:yaw,showThird||photoMode,riding,holdingMeal,mealTime,bikeSteer*Math.min(.24,Math.abs(bikeSpeed)*.03))
     lookAt.copy(eye).addScaledVector(gaze,5)
     controls.target.copy(lookAt); camera.lookAt(lookAt)
     if (distance || Math.abs(feet.y-oldY)>.0001 || pendingLook) cameraChanged()
     pendingLook = false
-    if (landing || eating || velocity.lengthSq() || fallingSpeed || Math.abs(cameraFootY-feet.y)>.001 || (ready && (side || forward)) ||
+    if (gesture || cameraSettling || jumping || swimming || car.moving || landing || eating || velocity.lengthSq() || fallingSpeed || Math.abs(cameraFootY-feet.y)>.001 || (ready && (side || forward)) ||
         (flying && (Math.abs(feet.y-climbTo)>.002 || shift || keys.has('Space')))) invalidate()
     else last = 0
   }
-  return { walls, enter, leave, update, pauseInput, pauseForMenu:stop, get active() { return mode !== 'orbit' },
+  function move(x,z){
+    if(swimming&&!waterAt(x,z)){
+      const y=walls.floorAt(x,z,groundY+.29)
+      if(!walls.blocked(x,z,y+.29,y+1.72)){feet.set(x,y,z);fallingSpeed=0}
+      return
+    }
+    if(activity==='bike')for(const along of [-.5,.5]){
+      if(walls.blocked(x+along*Math.sin(bikeHeading),z+along*Math.cos(bikeHeading),feet.y+.29,feet.y+1.7,.32))return
+    }
+    if(jumping){
+      if(!walls.blocked(x,z,feet.y+.025,feet.y+1.72)){feet.x=x;feet.z=z}
+    }else walls.moveAxis(feet,x,z)
+  }
+  return { walls,
+    setPhotoMode(on){photoMode=on;pauseInput();pendingLook=true;invalidate()},
+    playGesture(g){gesture=g;invalidate()},
+    get animateOutfit(){return mode!=='orbit'&&student.radiant&&student.body.visible},
+    get vehicleInteraction(){return !!lastPrompt||activity==='car'},
+    setFleet(service){
+      // An SSE reconnect creates a new seat lease. Keep the player at the
+      // parked vehicle and explicitly reacquire the seat with F.
+      if(!service&&activity==='car'){
+        vehicleId=null;fleet=null;invalidate();return
+      }
+      if(service&&activity==='car'){
+        const out=car.exitPoint(feet)
+        if(out)feet.set(out.x,out.y,out.z)
+        activity='walk';paintItems();refreshUI();tell('已重新连接，按 '+keyName('KeyF')+' 可再次上车')
+      }
+      vehicleId=null;car.hide();fleet=service;needsCar=spawned;invalidate()
+    },
+    networkState(){
+      if(!spawned)return null
+      const action=activity==='car'?'car':mode==='orbit'?(activity==='walk'?'idle':activity):flying||landing?'fly':swimming?'swim':jumping?'jump':eating?'eat':activity==='walk'?(gait>.08?'walk':'idle'):activity
+      return {x:feet.x,y:feet.y,z:feet.z,yaw:activity==='car'?car.heading:activity==='bike'?bikeHeading:yaw,action,gait:mode==='orbit'?0:Math.min(32,gait)}
+    },setWater(fn){waterAt=fn;walls.setBaseFloor((x,z)=>fn(x,z)?riverbed:groundY)},
+    get instruments(){if(mode==='orbit'||flying||landing)return null
+      if(activity==='car')return car.instruments
+      if(activity==='bike')return {kind:'bike',kmh:Math.abs(bikeSpeed)*3.6}
+      return null},
+    get travelYaw(){return activity==='car'?car.heading:activity==='bike'?bikeHeading:yaw},
+    get swimming(){return swimming},get drivingSpeed(){return mode!=='orbit'&&activity==='car'?car.kmh:null},
+    blocksActor(actor){
+      if(overlap(car.hull,actor))return true
+      if(mode==='orbit'||flying||activity==='car')return false
+      return overlap(place(activity==='bike'?cyclist:walker,feet.x,feet.y,feet.z,activity==='bike'?bikeHeading:yaw),actor)
+    },enter, leave, update, pauseInput, pauseForMenu:stop, get active() { return mode !== 'orbit' },
     get position() { return feet },
     get flying() { return flying||!!landing },
-    addMeal(){meals++;paintItems()},
+    get avatarVisible(){return mode==='third'&&cameraReach>.85},get thirdPerson(){return mode==='third'},tell,addMeal(){meals++;paintItems()},
     groundPosition() { return new Vector3(feet.x,groundY,feet.z) },
     enterAt(target,heading) {
+      if(changingSeat||activity==='car'){enter();tell('停车后按 '+keyName('KeyF')+' 下车，再切换地点');return}
+      jumping=false;fallingSpeed=0;needsCar=true
       const fallback=feet.clone()
-      enter();landing=null
+      enter();car.park();if(activity==='car')activity='walk';swimming=false;paintItems();landing=null
       feet.copy(landingPoint(target.x,target.z,fallback));cameraFootY=feet.y
       if(heading!==undefined){yaw=heading;pitch=.015;activity='walk';eating=0;paintItems()}
       refreshUI();invalidate()

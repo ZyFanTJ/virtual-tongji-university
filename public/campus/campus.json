@@ -430,7 +430,7 @@
    "height": 17.5,
    "levels": 1,
    "grade": "照片比例估算",
-   "note": "上部环体、露天天井沿用原轮廓。底部由四个独立角部支脚承托，四侧地面贯通，支脚断面按比例估算。",
+   "note": "四角支脚承托天井环体。架空层四条玻璃连廊分别接入诚楼、博楼和复楼两翼；底层保留道路。",
    "refs": [
     "osm",
     "star25"
@@ -583,7 +583,24 @@
     0,
     -392.12
    ],
-   "model": "buildings/way-263913980.glb"
+   "model": "buildings/way-263913980.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     2.68,
+     -11.34
+    ],
+    "axis": [
+     0.8651,
+     0.5015
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263913988",
@@ -665,7 +682,24 @@
     0,
     -108.78
    ],
-   "model": "buildings/way-263914726.glb"
+   "model": "buildings/way-263914726.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     28.455,
+     4.12
+    ],
+    "axis": [
+     0.8197,
+     0.5729
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263914727",
@@ -707,7 +741,24 @@
     0,
     -435.94
    ],
-   "model": "buildings/way-263914727.glb"
+   "model": "buildings/way-263914727.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -27.86,
+     -19.315
+    ],
+    "axis": [
+     0.903,
+     0.4297
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263914728",
@@ -749,7 +800,24 @@
     0,
     -482.96
    ],
-   "model": "buildings/way-263914728.glb"
+   "model": "buildings/way-263914728.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -2.725,
+     6.945
+    ],
+    "axis": [
+     -0.9319,
+     -0.3627
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263914729",
@@ -791,7 +859,24 @@
     0,
     -523.05
    ],
-   "model": "buildings/way-263914729.glb"
+   "model": "buildings/way-263914729.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     1.275,
+     8.815
+    ],
+    "axis": [
+     -0.9548,
+     -0.2973
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263914730",
@@ -833,7 +918,24 @@
     0,
     -564.4
    ],
-   "model": "buildings/way-263914730.glb"
+   "model": "buildings/way-263914730.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     1.85,
+     -8.01
+    ],
+    "axis": [
+     0.9748,
+     0.223
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263922887",
@@ -875,7 +977,24 @@
     0,
     -139.5
    ],
-   "model": "buildings/way-263922887.glb"
+   "model": "buildings/way-263922887.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     4.17,
+     -10.83
+    ],
+    "axis": [
+     0.8485,
+     0.5292
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.17,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263922888",
@@ -917,7 +1036,24 @@
     0,
     -188.62
    ],
-   "model": "buildings/way-263922888.glb"
+   "model": "buildings/way-263922888.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     5.255,
+     -10.225
+    ],
+    "axis": [
+     0.9573,
+     0.2892
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1611,
+    "levels": 9,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263922889",
@@ -959,7 +1095,24 @@
     0,
     -240.18
    ],
-   "model": "buildings/way-263922889.glb"
+   "model": "buildings/way-263922889.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -2.095,
+     -11.69
+    ],
+    "axis": [
+     0.9992,
+     0.0397
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/263922890",
@@ -1480,7 +1633,28 @@
     0,
     -335.28
    ],
-   "model": "buildings/qiuguyuan.glb"
+   "model": "buildings/qiuguyuan.glb",
+   "rooms": {
+    "kind": "dining",
+    "anchor": [
+     -0.7,
+     20.54
+    ],
+    "axis": [
+     -0.995,
+     0.0995
+    ],
+    "width": 30.6,
+    "depth": 20,
+    "base": 0.14,
+    "rise": 3.91,
+    "levels": 3,
+    "entry": 13.5,
+    "upperEntry": -10
+   },
+   "aliases": [
+    "小食堂"
+   ]
   },
   {
    "oid": "way/263927458",
@@ -1689,12 +1863,12 @@
   },
   {
    "oid": "way/263930549",
-   "name": "宿舍区附属建筑",
-   "style": "dorm",
+   "name": "友园13–14号楼宿舍入口",
+   "style": "entrance",
    "height": 6.99,
    "levels": 2,
    "grade": "地图层数换算",
-   "note": "",
+   "note": "按宿舍间现有轮廓重建入口大厅，室内布置按用途估算。",
    "refs": [
     "osm"
    ],
@@ -1710,14 +1884,29 @@
    "rs": null,
    "osmName": "宿舍区附属建筑",
    "geometrySource": "https://www.openstreetmap.org/way/263930549",
-   "surface": "按建筑类型重建的材质和细部",
+   "surface": "临路玻璃门、值班台、等候座椅和常亮顶灯",
    "id": "way-263930549",
    "position": [
     363.4,
     0,
     -515.96
    ],
-   "model": "buildings/way-263930549.glb"
+   "model": "buildings/way-263930549.glb",
+   "aliases": [
+    "宿舍大厅",
+    "友园入口",
+    "友园13、14号楼宿舍入口"
+   ],
+   "entryHall": {
+    "door": [
+     -10.229145398168052,
+     0,
+     -3.526610897609399
+    ],
+    "angle": -1.2387963267948965,
+    "width": 13.17,
+    "depth": 21.64
+   }
   },
   {
    "oid": "way/263930550",
@@ -1785,12 +1974,12 @@
   },
   {
    "oid": "way/263930553",
-   "name": "宿舍区附属建筑",
-   "style": "dorm",
+   "name": "友园14–15号楼宿舍入口",
+   "style": "entrance",
    "height": 6.99,
    "levels": 2,
    "grade": "地图层数换算",
-   "note": "",
+   "note": "按宿舍间现有轮廓重建入口大厅，室内布置按用途估算。",
    "refs": [
     "osm"
    ],
@@ -1806,14 +1995,29 @@
    "rs": null,
    "osmName": "宿舍区附属建筑",
    "geometrySource": "https://www.openstreetmap.org/way/263930553",
-   "surface": "按建筑类型重建的材质和细部",
+   "surface": "临路玻璃门、值班台、等候座椅和常亮顶灯",
    "id": "way-263930553",
    "position": [
     375.98,
     0,
     -554.04
    ],
-   "model": "buildings/way-263930553.glb"
+   "model": "buildings/way-263930553.glb",
+   "aliases": [
+    "宿舍大厅",
+    "友园入口",
+    "友园14、15号楼宿舍入口"
+   ],
+   "entryHall": {
+    "door": [
+     -10.386016689572145,
+     0,
+     -2.9977920748325535
+    ],
+    "angle": -1.2897963267948964,
+    "width": 13.06,
+    "depth": 21.62
+   }
   },
   {
    "oid": "way/263930554",
@@ -1961,7 +2165,24 @@
     0,
     -246.16
    ],
-   "model": "buildings/way-266163791.glb"
+   "model": "buildings/way-266163791.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -10.975,
+     -16.47
+    ],
+    "axis": [
+     0.8568,
+     0.5156
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.2917,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/266163793",
@@ -1997,7 +2218,24 @@
     0,
     -261.21
    ],
-   "model": "buildings/way-266163793.glb"
+   "model": "buildings/way-266163793.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -3.015,
+     5.9
+    ],
+    "axis": [
+     -0.8624,
+     -0.5062
+    ],
+    "width": 14,
+    "depth": 13,
+    "base": 0.14,
+    "rise": 3.42,
+    "levels": 1,
+    "entry": 0
+   }
   },
   {
    "oid": "way/266163795",
@@ -2039,7 +2277,24 @@
     0,
     -199.8
    ],
-   "model": "buildings/way-266163795.glb"
+   "model": "buildings/way-266163795.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     20.905,
+     12.395
+    ],
+    "axis": [
+     -0.5297,
+     0.8482
+    ],
+    "width": 14,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 2.9563,
+    "levels": 8,
+    "entry": 0
+   }
   },
   {
    "oid": "way/266165629",
@@ -2081,7 +2336,24 @@
     0,
     -233.47
    ],
-   "model": "buildings/way-266165629.glb"
+   "model": "buildings/way-266165629.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     20.865,
+     12.37
+    ],
+    "axis": [
+     -0.5304,
+     0.8477
+    ],
+    "width": 14,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.3214,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/266165630",
@@ -2173,7 +2445,24 @@
       -16.800825886685892
      ]
     }
-   ]
+   ],
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -1.1654,
+     9.6051
+    ],
+    "axis": [
+     -0.8541,
+     -0.5201
+    ],
+    "width": 19,
+    "depth": 6.45,
+    "base": 0.14,
+    "rise": 3.28,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/266166370",
@@ -2215,7 +2504,24 @@
     0,
     -228.11
    ],
-   "model": "buildings/way-266166370.glb"
+   "model": "buildings/way-266166370.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     0.595,
+     11.01
+    ],
+    "axis": [
+     -0.8589,
+     -0.5121
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.3083,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/266166373",
@@ -2533,7 +2839,7 @@
    ],
    "osmName": "",
    "geometrySource": "https://www.openstreetmap.org/way/266233207",
-   "surface": "两层商业街、内退玻璃店面、灰砖骑楼柱、二层露台及深色廊架",
+   "surface": "全家旁为宽直跑楼梯，东端为折返梯，通往二楼沿街外廊；钢格棚与主体屋檐相连",
    "id": "way-266233207",
    "position": [
     294.28,
@@ -2546,16 +2852,52 @@
     "FA",
     "面霸"
    ],
-   "facadeDescription": "贴砖柱、门头灯箱、百叶和挑梁；按现场照片重建。"
+   "facadeDescription": "贴砖柱、门头灯箱、百叶和挑梁；按现场照片重建。",
+   "rooms": {
+    "kind": "market",
+    "anchor": [
+     -33.058,
+     4.9823
+    ],
+    "axis": [
+     -0.994,
+     0.1093
+    ],
+    "width": 5.55,
+    "depth": 5.05,
+    "base": 0.14,
+    "rise": 3.35,
+    "levels": 1,
+    "entry": 0
+   },
+   "interiors": [
+    {
+     "kind": "grocery",
+     "name": "全家便利店",
+     "angle": 3.032072887338202,
+     "door": [
+      -33.058,
+      0,
+      4.9823
+     ],
+     "width": 5.55,
+     "depth": 5.05,
+     "clerkDepth": 3.85,
+     "clerkSide": -1.65
+    }
+   ],
+   "aliases": [
+    "全家便利店"
+   ]
   },
   {
    "oid": "way/266233208",
    "name": "春禾苑餐厅",
    "style": "canteen",
-   "height": 12.8,
-   "levels": 3,
+   "height": 9.12,
+   "levels": 2,
    "grade": "校方高度",
-   "note": "校方公告载明总高 12.8 米。首层及二层为食堂、浴室，三层为设备层。入口朝向和设备层退距待核。",
+   "note": "按现场补充建模为两层。模型保留两层窗带和入口雨棚；9.12 米取既有模型主体檐口。原工程公告的 12.8 米为总高度。",
    "refs": [
     "osm",
     "walk25",
@@ -2590,7 +2932,27 @@
     0,
     -336.45
    ],
-   "model": "buildings/chunheyuan.glb"
+   "model": "buildings/chunheyuan.glb",
+   "rooms": {
+    "kind": "dining",
+    "anchor": [
+     9.66,
+     17
+    ],
+    "axis": [
+     -0.996,
+     0.0896
+    ],
+    "width": 24,
+    "depth": 23,
+    "base": 0.44,
+    "rise": 4.53,
+    "levels": 2,
+    "entry": 0
+   },
+   "aliases": [
+    "大食堂"
+   ]
   },
   {
    "oid": "way/266233209",
@@ -2653,7 +3015,7 @@
    ],
    "osmName": "",
    "geometrySource": "https://www.openstreetmap.org/way/266233212",
-   "surface": "两层商业街、内退玻璃店面、灰砖骑楼柱、二层露台及深色廊架",
+   "surface": "两端设折返楼梯，通往二楼沿街外廊；钢格棚与主体屋檐相连",
    "id": "way-266233212",
    "position": [
     294.85,
@@ -2944,7 +3306,24 @@
     0,
     -581.99
    ],
-   "model": "buildings/way-384611959.glb"
+   "model": "buildings/way-384611959.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     2.28,
+     -10.265
+    ],
+    "axis": [
+     0.9767,
+     0.2148
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.17,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/384611960",
@@ -2987,7 +3366,24 @@
     0,
     -623.8
    ],
-   "model": "buildings/way-384611960.glb"
+   "model": "buildings/way-384611960.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -2.1,
+     9.535
+    ],
+    "axis": [
+     -0.9771,
+     -0.2126
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1629,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/384611961",
@@ -3029,7 +3425,24 @@
     0,
     -691.97
    ],
-   "model": "buildings/way-384611961.glb"
+   "model": "buildings/way-384611961.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     6.84,
+     11
+    ],
+    "axis": [
+     -0.9739,
+     -0.227
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.075,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/384611962",
@@ -3071,7 +3484,24 @@
     0,
     -651.85
    ],
-   "model": "buildings/way-384611962.glb"
+   "model": "buildings/way-384611962.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     5.79,
+     9.02
+    ],
+    "axis": [
+     -0.9779,
+     -0.209
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.3083,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/384611963",
@@ -3113,7 +3543,24 @@
     0,
     -613.02
    ],
-   "model": "buildings/way-384611963.glb"
+   "model": "buildings/way-384611963.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -2.005,
+     8.915
+    ],
+    "axis": [
+     -0.9762,
+     -0.217
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1357,
+    "levels": 7,
+    "entry": 0
+   }
   },
   {
    "oid": "way/384612822",
@@ -3240,12 +3687,12 @@
   },
   {
    "oid": "way/384792927",
-   "name": "校园附属建筑",
-   "style": "service",
-   "height": 4.8,
+   "name": "仰望星空至诚楼连廊",
+   "style": "connector",
+   "height": 15.73,
    "levels": 1,
-   "grade": "类型估算",
-   "note": "",
+   "grade": "照片比例估算",
+   "note": "架空连廊连接天井环体与教学楼，沿原连接位置布置。廊宽、标高和窗格按模型推定。",
    "refs": [
     "osm"
    ],
@@ -3261,23 +3708,27 @@
    "rs": null,
    "osmName": "校园附属建筑",
    "geometrySource": "https://www.openstreetmap.org/way/384792927",
-   "surface": "按建筑类型重建的材质和细部",
+   "surface": "浅色楼板与金属窗框的架空玻璃连廊",
    "id": "way-384792927",
    "position": [
     100.12,
     0,
     -206.15
    ],
-   "model": "buildings/way-384792927.glb"
+   "model": "buildings/way-384792927.glb",
+   "aliases": [
+    "仰望星空连廊",
+    "诚楼连廊"
+   ]
   },
   {
    "oid": "way/384792928",
-   "name": "校园附属建筑",
-   "style": "service",
-   "height": 4.8,
+   "name": "仰望星空至博楼连廊",
+   "style": "connector",
+   "height": 15.73,
    "levels": 1,
-   "grade": "类型估算",
-   "note": "",
+   "grade": "照片比例估算",
+   "note": "架空连廊连接天井环体与教学楼，沿原连接位置布置。廊宽、标高和窗格按模型推定。",
    "refs": [
     "osm"
    ],
@@ -3293,23 +3744,27 @@
    "rs": null,
    "osmName": "校园附属建筑",
    "geometrySource": "https://www.openstreetmap.org/way/384792928",
-   "surface": "按建筑类型重建的材质和细部",
+   "surface": "浅色楼板与金属窗框的架空玻璃连廊",
    "id": "way-384792928",
    "position": [
     75.17,
     0,
     -170.91
    ],
-   "model": "buildings/way-384792928.glb"
+   "model": "buildings/way-384792928.glb",
+   "aliases": [
+    "仰望星空连廊",
+    "博楼连廊"
+   ]
   },
   {
    "oid": "way/384792929",
-   "name": "校园附属建筑",
-   "style": "service",
-   "height": 4.8,
+   "name": "仰望星空至复楼北翼连廊",
+   "style": "connector",
+   "height": 15.73,
    "levels": 1,
-   "grade": "类型估算",
-   "note": "",
+   "grade": "照片比例估算",
+   "note": "架空连廊连接天井环体与教学楼，沿原连接位置布置。廊宽、标高和窗格按模型推定。",
    "refs": [
     "osm"
    ],
@@ -3325,23 +3780,27 @@
    "rs": null,
    "osmName": "校园附属建筑",
    "geometrySource": "https://www.openstreetmap.org/way/384792929",
-   "surface": "按建筑类型重建的材质和细部",
+   "surface": "浅色楼板与金属窗框的架空玻璃连廊",
    "id": "way-384792929",
    "position": [
     152.96,
     0,
     -172.75
    ],
-   "model": "buildings/way-384792929.glb"
+   "model": "buildings/way-384792929.glb",
+   "aliases": [
+    "仰望星空连廊",
+    "复楼北翼连廊"
+   ]
   },
   {
    "oid": "way/384792930",
-   "name": "校园附属建筑",
-   "style": "service",
-   "height": 4.8,
+   "name": "仰望星空至复楼南翼连廊",
+   "style": "connector",
+   "height": 15.73,
    "levels": 1,
-   "grade": "类型估算",
-   "note": "",
+   "grade": "照片比例估算",
+   "note": "架空连廊连接天井环体与教学楼，沿原连接位置布置。廊宽、标高和窗格按模型推定。",
    "refs": [
     "osm"
    ],
@@ -3357,14 +3816,18 @@
    "rs": null,
    "osmName": "校园附属建筑",
    "geometrySource": "https://www.openstreetmap.org/way/384792930",
-   "surface": "按建筑类型重建的材质和细部",
+   "surface": "浅色楼板与金属窗框的架空玻璃连廊",
    "id": "way-384792930",
    "position": [
     125.46,
     0,
     -133.56
    ],
-   "model": "buildings/way-384792930.glb"
+   "model": "buildings/way-384792930.glb",
+   "aliases": [
+    "仰望星空连廊",
+    "复楼南翼连廊"
+   ]
   },
   {
    "oid": "way/479430618",
@@ -3513,7 +3976,24 @@
     0,
     4.01
    ],
-   "model": "buildings/way-697909729.glb"
+   "model": "buildings/way-697909729.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -2.585,
+     3.975
+    ],
+    "axis": [
+     -0.8356,
+     -0.5493
+    ],
+    "width": 25,
+    "depth": 9,
+    "base": 0.14,
+    "rise": 3.15,
+    "levels": 10,
+    "entry": 0
+   }
   },
   {
    "oid": "way/697909730",
@@ -3555,7 +4035,24 @@
     0,
     60.12
    ],
-   "model": "buildings/way-697909730.glb"
+   "model": "buildings/way-697909730.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     20.201,
+     5.434
+    ],
+    "axis": [
+     0.8382,
+     0.5454
+    ],
+    "width": 25,
+    "depth": 13,
+    "base": 0.14,
+    "rise": 3.17,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/697909731",
@@ -3597,7 +4094,24 @@
     0,
     49.8
    ],
-   "model": "buildings/way-697909731.glb"
+   "model": "buildings/way-697909731.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     4.325,
+     -6.13
+    ],
+    "axis": [
+     0.8128,
+     0.5825
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.17,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/697909732",
@@ -3639,7 +4153,24 @@
     0,
     101.34
    ],
-   "model": "buildings/way-697909732.glb"
+   "model": "buildings/way-697909732.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     2.575,
+     -6.645
+    ],
+    "axis": [
+     0.8364,
+     0.5482
+    ],
+    "width": 25,
+    "depth": 13.5,
+    "base": 0.14,
+    "rise": 3.17,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/697909733",
@@ -3681,7 +4212,24 @@
     0,
     97.73
    ],
-   "model": "buildings/way-697909733.glb"
+   "model": "buildings/way-697909733.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     32.535,
+     22.665
+    ],
+    "axis": [
+     0.4917,
+     0.8708
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.17,
+    "levels": 6,
+    "entry": 0
+   }
   },
   {
    "oid": "way/703847709",
@@ -3793,7 +4341,7 @@
    "height": 19.35,
    "levels": 2,
    "grade": "校方高度",
-   "note": "按修缮公告的结构最高点 19.35 m。交付报道另载建筑高度 19.7 m。主馆采用单曲面屋盖。",
+   "note": "依据现场标注调整南侧大台阶和二层入口；8.2 米平台标高为估算。",
    "refs": [
     "osm",
     "sport",
@@ -3822,14 +4370,34 @@
    "facadeDescription": "入口上方的白色金属网格与分格面板经透视校正。仅对围护立面复用，阶梯图案未作为立面纹理。",
    "osmName": "嘉定同济体育中心",
    "geometrySource": "https://www.openstreetmap.org/way/1456432428",
-   "surface": "入口上方的白色金属网格与分格面板经透视校正。仅对围护立面复用，阶梯图案未作为立面纹理。",
+   "surface": "一层为高层高游泳馆，室外宽阶梯接二层入口。",
    "id": "way-1456432428",
    "position": [
     168.94,
     0,
     -621.71
    ],
-   "model": "buildings/way-1456432428.glb"
+   "model": "buildings/way-1456432428.glb",
+   "rooms": {
+    "kind": "pool",
+    "anchor": [
+     -36.7,
+     45.66
+    ],
+    "axis": [
+     -1,
+     0
+    ],
+    "width": 32.4,
+    "depth": 65,
+    "base": 0.55,
+    "rise": 7.65,
+    "levels": 1,
+    "entry": 11.3
+   },
+   "aliases": [
+    "游泳馆"
+   ]
   },
   {
    "oid": "way/1456440740",
@@ -4094,7 +4662,24 @@
     0,
     121.84
    ],
-   "model": "buildings/way-1540669968.glb"
+   "model": "buildings/way-1540669968.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -9.98,
+     7.235
+    ],
+    "axis": [
+     -0.858,
+     -0.5136
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.1376,
+    "levels": 17,
+    "entry": 0
+   }
   },
   {
    "oid": "way/1540669969",
@@ -4127,7 +4712,24 @@
     0,
     183.97
    ],
-   "model": "buildings/way-1540669969.glb"
+   "model": "buildings/way-1540669969.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -7.235,
+     11.82
+    ],
+    "axis": [
+     -0.8338,
+     -0.5521
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.2219,
+    "levels": 16,
+    "entry": 0
+   }
   },
   {
    "oid": "way/1540669970",
@@ -4166,7 +4768,24 @@
     0,
     259.35
    ],
-   "model": "buildings/way-1540669970.glb"
+   "model": "buildings/way-1540669970.glb",
+   "rooms": {
+    "kind": "dorm",
+    "anchor": [
+     -7.25,
+     10.205
+    ],
+    "axis": [
+     -0.8101,
+     -0.5862
+    ],
+    "width": 25,
+    "depth": 14,
+    "base": 0.14,
+    "rise": 3.2219,
+    "levels": 16,
+    "entry": 0
+   }
   },
   {
    "oid": "way/1560972528",
@@ -4198,7 +4817,24 @@
     0,
     171.79
    ],
-   "model": "buildings/way-1560972528.glb"
+   "model": "buildings/way-1560972528.glb",
+   "rooms": {
+    "kind": "dining",
+    "anchor": [
+     24.35,
+     -17.8
+    ],
+    "axis": [
+     0.825,
+     0.5651
+    ],
+    "width": 31,
+    "depth": 19,
+    "base": 0.14,
+    "rise": 4.2,
+    "levels": 2,
+    "entry": 0
+   }
   },
   {
    "id": "campus-clinic",

@@ -1,7 +1,9 @@
+import {wardrobe} from './wardrobe.js'
+import {profile,rename} from '../campus/player-profile.js'
 import {commands,keyName,rebind,resetKeys} from './keymap.js'
 const storageKey='jiading.movement.v1'
-const defaults={sensitivity:1,speed:1,volume:.5}
-const limits={sensitivity:[.25,3],speed:[.5,2.5],volume:[0,1]}
+const defaults={sensitivity:1,speed:1,volume:.5,music:.24}
+const limits={sensitivity:[.25,3],speed:[.5,2.5],volume:[0,1],music:[0,1]}
 export const movement={...defaults}
 try{
   const saved=JSON.parse(localStorage.getItem(storageKey))
@@ -11,16 +13,23 @@ try{
 }catch{}
 export function bindMovementSettings(viewer){
   const $=id=>document.getElementById(id), dialog=$('movementSettings')
+  const openWardrobe=wardrobe(dialog)
   let page='root',capture=null,openedAt=-1000
-  const names={root:'游戏菜单',input:'操作参数',keys:'键位设置',time:'世界时间'}
+  const names={root:'游戏菜单',wardrobe:'更衣橱',player:'玩家名称',input:'操作参数',keys:'键位设置',time:'世界时间'}
+  $('nameForm').onsubmit=e=>{
+    e.preventDefault()
+    const ok=rename($('playerName').value)
+    if(ok)$('playerName').value=profile.name
+    $('nameFeedback').textContent=ok?'名称已保存':'请输入玩家名称'
+  }
   function paint(){
     viewer.controls.rotateSpeed=movement.sensitivity
     for(const key of Object.keys(limits)){
       $(key).value=movement[key]
-      dialog.querySelector('output[for="'+key+'"]').textContent=key==='volume'?Math.round(movement[key]*100)+'%':movement[key].toFixed(2)+'×'
+      dialog.querySelector('output[for="'+key+'"]').textContent=(key==='volume'||key==='music')?Math.round(movement[key]*100)+'%':movement[key].toFixed(2)+'×'
     }
   }
-  function save(){paint();try{localStorage.setItem(storageKey,JSON.stringify(movement))}catch{}}
+  function save(){paint();document.dispatchEvent(new Event('campusvolume'));try{localStorage.setItem(storageKey,JSON.stringify(movement))}catch{}}
   for(const key of Object.keys(limits))$(key).oninput=e=>{movement[key]=e.target.valueAsNumber;save()}
   $('resetMovement').onclick=()=>{Object.assign(movement,defaults);save()}
   function paintKeys(){for(const b of $('keyList').querySelectorAll('button'))b.textContent=b.dataset.bind===capture?'按下新键…':keyName(b.dataset.bind)}
@@ -39,8 +48,10 @@ export function bindMovementSettings(viewer){
   $('clockRate').onchange=e=>viewer.clock.setRate(e.target.value)
   for(const b of dialog.querySelectorAll('[data-hour]'))b.onclick=()=>viewer.clock.setTime(Number(b.dataset.hour)*60)
   function show(p){
+    if(p==='player'){$('playerName').value=profile.name;$('nameFeedback').textContent=''}
     page=p;capture=null;$('settingsTitle').textContent=names[p];$('menuBack').hidden=p==='root'
     for(const el of dialog.querySelectorAll('[data-page]'))el.hidden=el.dataset.page!==p
+    if(p==='wardrobe')openWardrobe()
     $('keyFeedback').textContent='';paintKeys();time()
   }
   function open(){
@@ -56,6 +67,7 @@ export function bindMovementSettings(viewer){
   dialog.addEventListener('cancel',e=>{e.preventDefault();if(performance.now()-openedAt>180)back()})
   dialog.addEventListener('close',()=>{capture=null;viewer.renderer.domElement.focus({preventScroll:true});viewer.invalidate()})
   document.addEventListener('keydown',e=>{
+    if($('album').open||$('photoStudio').open||$('social').open)return
     if(dialog.open&&capture && e.key!=='Escape'){
       e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return
       const problem=rebind(capture,e.code)

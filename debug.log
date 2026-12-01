@@ -1,0 +1,42 @@
+[1201/093802.669:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/093803.249:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094016.882:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094017.117:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094021.895:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094031.913:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094151.792:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094152.022:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094156.803:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094300.502:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094300.738:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094305.512:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094309.102:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094309.322:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094314.117:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094324.132:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094332.225:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094332.520:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094337.243:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094344.148:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094347.246:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094407.256:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094441.960:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094442.225:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094446.974:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094520.170:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094520.403:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094525.176:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094816.119:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094816.278:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/094816.366:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/094816.385:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094821.134:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094840.196:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094840.229:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/094840.274:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/094840.288:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)
+[1201/094845.202:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094930.455:WARNING:dns_config_service_win.cc(605)] Failed to read DnsConfig.
+[1201/094930.485:ERROR:angle_platform_impl.cc(49)] vulkan_icd.cpp:154 (angle::vk::ScopedVkLoaderEnvironment::ScopedVkLoaderEnvironment): Error setting CWD for Vulkan layers init.
+[1201/094930.532:WARNING:angle_platform_impl.cc(54)] vulkan_icd.cpp:384 (angle::vk::ChoosePhysicalDevice): Preferred device ICD not found. Using default physicalDevice instead.
+[1201/094930.542:WARNING:viz_main_impl.cc(85)] VizNullHypothesis is disabled (not a warning)

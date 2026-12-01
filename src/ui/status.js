@@ -6,8 +6,8 @@ export function showStatus(viewer) {
   const fps = hud.querySelector('[data-fps]')
   const connection = hud.querySelector('[data-connection]')
   const clock = hud.querySelector('[data-clock]')
-  function showClock() { clock.textContent = viewer.clock.label(); clock.dateTime = clock.textContent }
-  showClock()
+  function showClock() { const seconds=Math.floor(viewer.clock.preciseMinutes*60);clock.textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,'0')).join(':'); clock.dateTime = clock.textContent }
+  showClock();setInterval(()=>{if(!document.hidden)showClock()},250)
   document.addEventListener('campustime', showClock)
   let frames = 0, since = performance.now()
   viewer.onFrame(() => { frames++ })

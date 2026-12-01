@@ -1,3 +1,4 @@
+import {body,place,overlap,touchesCircle} from '../viewer/contacts.js'
 import {resident,respond,portrait} from './residents.js'
 import {command,keyName} from '../ui/keymap.js'
 import { figure } from '../viewer/figure.js'
@@ -50,7 +51,7 @@ function loop(spec) {
   }
 }
 
-export function addCampusTraffic(viewer,shops,dialogueController) {
+export function addCampusTraffic(viewer,shops,street,dialogueController) {
   const actors = []
   const start = performance.now()
   for (const spec of routes) {
@@ -69,15 +70,52 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
   for(const [id,actor] of actors.entries()){
     const i=counts[actor.kind]??0
     actor.person=resident(actor.kind,i,actor.shop?.name??actor.place)
+    actor.collider=body(actor.kind);actor.proposal=body(actor.kind)
     actor.appearance=id;counts[actor.kind]=i+1
     actor.speed=actor.type.speed*(.90+(id*7%16)*.016)
     actor.stroll=actor.kind==='student'?{period:32+(id*7%19),pause:3+id%5}:null
+  }
+  const {walls}=viewer.explorer
+  const trafficHit=(x,z,low,high,r)=>actors.some(a=>touchesCircle(a.collider,x,z,low,high,r))
+  walls.addObstacle(trafficHit)
+  let lastFrame=performance.now()
+  function obstructed(proposal,actor){
+    if(viewer.explorer.blocksActor(proposal)||actors.some(b=>b!==actor&&overlap(proposal,b.collider)))return true
+    const {x,y,z,r,dx,dz}=proposal
+    for(const s of (proposal.half?[-1,0,1]:[0])){
+      if(walls.blocked(x+dx*s,z+dz*s,y+.32,y+proposal.height,r,trafficHit))return true
+    }
+    return false
+  }
+  function advance(actor,dt,scheduled){
+    const b=actor.collider,p=actor.proposal,oldYaw=actor.bodyYaw
+    const dx=actor.x-b.x,dz=actor.z-b.z,d=Math.hypot(dx,dz)
+    // The timetable may change abruptly. Move a visible resident continuously.
+    const maxDistance=scheduled?Math.min(d,Math.max(.035,dt*2.6)):d
+    const fresh=!b.active, travel=fresh?0:maxDistance
+    const steps=Math.min(96,Math.max(1,Math.ceil(travel/.18)))
+    const fromX=b.x,fromZ=b.z
+    let held=false
+    for(let i=1;i<=steps;i++){
+      const k=d?travel/d*i/steps:0,x=fresh?actor.x:fromX+dx*k,z=fresh?actor.z:fromZ+dz*k
+      const y=walls.floorAt(x,z,Math.max(.65,(b.active?b.y:0)+.34))
+      place(p,x,y,z,actor.yaw)
+      if(y<-.4||obstructed(p,actor)){held=true;break}
+      place(b,x,y,z,actor.yaw);actor.bodyYaw=actor.yaw
+    }
+    if(!b.active)return false
+    if(held){
+      if(!scheduled&&actor.pausedAt===null)actor.rested=(actor.rested??0)+dt
+      actor.yaw=actor.bodyYaw??oldYaw??actor.yaw
+    }
+    actor.x=b.x;actor.z=b.z;actor.held=held
+    return true
   }
   const cube=new BoxGeometry(), tyre=new TorusGeometry(1,.095,4,10).rotateY(Math.PI/2)
   const material=new MeshLambertMaterial()
   function batch(geometry,capacity) {
     const mesh=new InstancedMesh(geometry,material,capacity)
-    mesh.count=0; mesh.frustumCulled=false
+    mesh.count=0; mesh.frustumCulled=false;mesh.castShadow=mesh.receiveShadow=true
     mesh.instanceMatrix.setUsage(DynamicDrawUsage)
     viewer.scene.add(mesh)
     return mesh
@@ -86,7 +124,9 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
   const root=new Object3D(), part=new Object3D()
   const prompt=document.getElementById('talkPrompt'), dialog=document.getElementById('conversation')
   const ask=document.getElementById('askNearby'), speech=document.getElementById('speech')
-  const topics=[ask,document.getElementById('askLife'),document.getElementById('askPast')]
+  street.attach(actors)
+  const poster=document.getElementById('askPoster')
+  const topics=[ask,document.getElementById('askLife'),document.getElementById('askPast'),poster]
   let nearest=null, speaking=null, turn=null
   function showPrompt(actor) {
     if (nearest===actor) return
@@ -95,13 +135,14 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
   }
   function talk() {
     if (!nearest || !viewer.explorer.active || viewer.explorer.flying || document.querySelector('dialog[open]')) return
-    speaking=nearest; speaking.pausedAt=performance.now()
+    speaking=nearest; speaking.pausedAt=performance.now();street.speaking(speaking)
     const person=speaking.person
     document.getElementById('speaker').textContent=person.name
     document.getElementById('npcRole').textContent=person.role
     document.getElementById('npcMood').textContent=person.trait
     portrait(document.querySelector('#npcPortrait canvas'),speaking.appearance)
     ask.hidden=false
+    poster.hidden=!street.active
     ask.textContent=speaking.shop ? speaking.shop.kind==='print'?'问问打印服务':'打包一份' : '问问附近'
     showPrompt(null); viewer.explorer.pauseInput()
     if (document.pointerLockElement) document.exitPointerLock()
@@ -114,6 +155,7 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
     for(const button of topics)button.disabled=true
     speech.textContent='…'
     const observation={minutes:viewer.clock.minutes,position:{x:speaking.x,z:speaking.z},
+      witnessed:street.witnessReply(speaking),favor:street.favor(speaking.person.name),
       greeting:speaking.greeting,shop:speaking.shop?.name,nearby:speaking.reply??nearbyLines[speaking.place]}
     const reply=await respond(speaking.person,topic,observation,dialogueController,request.signal)
     if(request.signal.aborted||!dialog.open)return
@@ -125,6 +167,7 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
     for(const button of topics)button.disabled=false
   }
   ask.onclick=()=>reply('nearby')
+  poster.onclick=()=>reply('poster')
   document.getElementById('askLife').onclick=()=>reply('life')
   document.getElementById('askPast').onclick=()=>reply('past')
   prompt.onclick=talk
@@ -132,25 +175,37 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
     turn?.abort();turn=null
     if (!speaking) return
     speaking.rested=(speaking.rested??0)+(performance.now()-speaking.pausedAt)*.001
-    speaking.pausedAt=null; speaking=null
+    speaking.pausedAt=null; speaking=null;street.speaking(null)
     viewer.renderer.domElement.focus({preventScroll:true}); viewer.invalidate()
   })
   document.addEventListener('keydown',e=>{
-    if (command(e.code)!=='KeyF'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
+    if (e.defaultPrevented||viewer.explorer.vehicleInteraction||command(e.code)!=='KeyF'||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
         e.target.closest?.('input,textarea,[contenteditable=true]')) return
     if (dialog.open) { e.preventDefault(); dialog.close() }
     else if (nearest) { e.preventDefault(); talk() }
   })
+  document.addEventListener('campusbell',()=>{
+    const feet=viewer.explorer.position,yaw=viewer.explorer.yaw
+    for(const a of actors){
+      if(a.kind!=='student'||a===speaking||a.asleep)continue
+      const dx=a.x-feet.x,dz=a.z-feet.z,d=Math.hypot(dx,dz)
+      if(d>10 || -dx*Math.sin(yaw)-dz*Math.cos(yaw)<d*.45 || !street.sight(a,feet,10))continue
+      const side=dx*Math.cos(yaw)-dz*Math.sin(yaw)<0?-1:1
+      a.yielding={start:performance.now(),x:Math.cos(yaw)*side,z:-Math.sin(yaw)*side,yaw:Math.atan2(-dx,-dz)}
+    }
+  })
   viewer.onAnimationFrame(now=>{
+    const dt=Math.min(.25,Math.max(0,(now-lastFrame)/1000));lastFrame=now
     boxes.count=wheels.count=0
     const eye=viewer.camera.position, feet=viewer.explorer.position
-    const mayTalk=viewer.explorer.active && !viewer.explorer.flying && !document.querySelector('dialog[open]')
+    const mayTalk=viewer.explorer.active && !viewer.explorer.vehicleInteraction && !viewer.explorer.flying && !document.querySelector('dialog[open]')
     const inside=shops.localShop(feet)
     let closest=null, best=3.6**2, animate=false
     for (const actor of actors) {
       const path=actor.path
-      if (eye.y>85 || (path && Math.hypot(eye.x-path.cx,eye.z-path.cz)>path.reach+95)) continue
-      if(path)animate=true
+      const scheduled=street.pose(actor)
+      if(actor.asleep || eye.y>85 || (!scheduled && path && Math.hypot(eye.x-path.cx,eye.z-path.cz)>path.reach+95)){actor.collider.active=false;continue}
+      if(path && !scheduled)animate=true
       let elapsed=((actor.pausedAt??now)-start)*.001-(actor.rested??0), resting=false
       if(actor.stroll){
         const {period,pause}=actor.stroll,phase=(elapsed+actor.appearance)%period
@@ -158,17 +213,32 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
         elapsed-=Math.floor((elapsed+actor.appearance)/period)*pause+Math.max(0,phase-(period-pause))
       }
       const distance=actor.offset+elapsed*actor.speed
-      path?.sample(distance,actor)
-      if ((actor.x-eye.x)**2+(actor.z-eye.z)**2>95**2) continue
+      if(!scheduled)path?.sample(distance,actor)
+      if ((actor.x-eye.x)**2+(actor.z-eye.z)**2>95**2){actor.collider.active=false;continue}
+      if(scheduled&&path)animate=true
+      if(actor.yielding){
+        const y=actor.yielding,t=(now-y.start)/1000
+        if(t>=2.7)actor.yielding=null
+        else{
+          const offset=Math.min(1,t*3,(2.7-t)*2)*.82,nx=actor.x+y.x*offset,nz=actor.z+y.z*offset
+          if(!viewer.explorer.walls.blocked(nx,nz)){actor.x=nx;actor.z=nz}
+          actor.yaw=y.yaw;animate=true
+        }
+      }
+      if(!advance(actor,dt,scheduled))continue
       const d2=(actor.x-feet.x)**2+(actor.z-feet.z)**2
-      if (mayTalk && feet.y<2.2 && actor.shop===inside && d2<best) { closest=actor; best=d2 }
-      root.position.set(actor.x,.11,actor.z)
-      root.rotation.y=actor===speaking && (actor.kind==='student'||actor.shop) ? Math.atan2(feet.x-actor.x,feet.z-actor.z) : actor.yaw
+      if(mayTalk&&d2<6**2&&actor.kind==='student'&&street.favor(actor.person.name)&&!actor.greeted){
+        actor.waveUntil=now+1900;actor.greeted=true
+      }else if(d2>15**2)actor.greeted=false
+      if(mayTalk && feet.y<2.2 && d2<best && (actor.shop??shops.localShop({x:actor.x,y:.12,z:actor.z}))===inside) { closest=actor; best=d2 }
+      root.position.set(actor.x,actor.collider.y,actor.z)
+      root.rotation.y=(actor===speaking || actor.waveUntil>now) && (actor.kind==='student'||actor.shop) ? Math.atan2(feet.x-actor.x,feet.z-actor.z) : actor.yaw
       root.updateMatrix()
-      const swing=actor===speaking||resting?0:Math.sin(distance*4.3)
+      const swing=actor===speaking||actor.held||resting||(scheduled&&!actor.walking)?0:Math.sin(distance*4.3)
       for (const p of actor.pieces) {
         const mesh=p.wheel?wheels:boxes, i=mesh.count++
-        const stride=swing*p.motion
+        const waving=actor.waveUntil>now&&p.x>.25&&p.motion
+        const stride=waving?-3.5+.25*Math.sin(now*.009):swing*p.motion
         const pivot=p.motion ? (p.y < .7 ? .72 : 1.26)-p.y : 0
         const angle=stride*.48
         part.position.set(p.x,p.y+pivot*(1-Math.cos(angle)),p.z-pivot*Math.sin(angle))
@@ -185,4 +255,5 @@ export function addCampusTraffic(viewer,shops,dialogueController) {
     showPrompt(closest)
     return animate
   })
+  return actors
 }

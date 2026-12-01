@@ -1,0 +1,20 @@
+Sports sedan model — Kenney, Car Kit, CC0 1.0.
+https://kenney.nl/assets/car-kit
+Binary GLB conversion from Papyszoo/CC0-Public-Domain-Models, commit 6eff5b79357bff6bf9b578f7a50b29d8cb42ed74.
+https://github.com/Papyszoo/CC0-Public-Domain-Models/tree/6eff5b79357bff6bf9b578f7a50b29d8cb42ed74/packs/kenney-car-kit/models/sedan_sports
+
+Door open and close, light switch, concrete footstep and soft impact — Kenney, CC0 1.0.
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/interface-sounds
+https://kenney.nl/assets/impact-sounds
+OGG samples from https://github.com/Mcamento8/open-game-sfx-index
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Background music — Plain simple relax song, Tistou Blomberg, from OpenMSX.
+Copyright (C) 2010–2021 OpenMSX Authors. GPL version 2.
+https://github.com/OpenTTD/OpenMSX/blob/master/src/themes.list
+https://github.com/OpenTTD/OpenMSX/blob/master/src/relax_song.mid
+The original MIDI is included as audio/relax-song.mid, with audio/OpenMSX-LICENSE.txt.
+The campus instrumental rendering is audio/campus-music.ogg, under the same license.
+The rendering script in the source distribution is tools/render-campus-music.py.
+

@@ -39,7 +39,9 @@ async function simplifyBuilding(source) {
     .parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length), '')
   scene.updateMatrixWorld(true)
   const meshes = []
-  scene.traverse(object => { if (object.isMesh) meshes.push(object) })
+  scene.traverse(object => { if (!object.isMesh)return
+    for(let p=object;p;p=p.parent)if(p.userData.roomStorey!==undefined)return
+    meshes.push(object) })
   const positions = [], colors = [], indices = [], layers=[], uvs=[]
   for (const mesh of meshes) {
     const original = mesh.geometry

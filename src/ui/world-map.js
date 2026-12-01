@@ -1,3 +1,4 @@
+import {overlaps} from './place-labels.js'
 import {Vector3} from 'three'
 import {command,keyName,editing} from './keymap.js'
 
@@ -5,12 +6,16 @@ const points=[
   ['正门校名石',-187,281,-.67],['仰望星空',98,-143,-.64],['田径场',195,-414,2.5],
   ['满天星广场',286,-294,2.22],['友园四号楼商铺',379,-286,-2.7],
 ]
-export function bindWorldMap(viewer,nav){
+export function bindWorldMap(viewer,nav,places){
   const panel=document.getElementById('spawnPanel'),list=document.getElementById('spawnList')
   const pins=document.getElementById('mapPins'),you=document.createElement('span')
   const button=document.getElementById('worldMap'),title=panel.querySelector('h2')
   you.className='mapYou';you.textContent='你';pins.append(you)
-  let session=null
+  const labels=places.map(p=>{
+    const el=document.createElement('span');el.className='placeLabel';el.textContent=p.name;el.hidden=true;pins.append(el)
+    return {el,point:new Vector3(p.x,1,p.z),width:0}
+  })
+  let session=null,labelTime=-Infinity
   function close(){
     session=null;document.body.classList.remove('worldMap')
     button.textContent='全图';viewer.renderer.domElement.focus({preventScroll:true})
@@ -29,7 +34,7 @@ export function bindWorldMap(viewer,nav){
     return {pin,point:new Vector3(x,1,z)}
   })
   function open(initial=false){
-    session={view:nav.active,walking:viewer.explorer.active, initial,target:viewer.controls.target.clone(),
+    labelTime=-Infinity;session={view:nav.active,walking:viewer.explorer.active, initial,target:viewer.controls.target.clone(),
       offset:viewer.camera.position.clone().sub(viewer.controls.target),fov:viewer.camera.fov,polar:viewer.controls.maxPolarAngle}
     document.body.classList.add('worldMap')
     for(const id of ['searchPanel','infoPanel','card'])document.getElementById(id).classList.add('hidden')
@@ -61,13 +66,31 @@ export function bindWorldMap(viewer,nav){
     projected.copy(p).project(viewer.camera)
     el.style.left=((projected.x+1)*50)+'%';el.style.top=((1-projected.y)*50)+'%'
   }
-  viewer.onFrame(()=>{
+  viewer.onFrame(now=>{
     if(!session)return
     if(viewer.explorer.active||nav.active!=='plan'){close();return}
     for(const m of marks)locate(m.pin,m.point)
     if(session.walking)locate(you,viewer.explorer.position)
+    if(now-labelTime<85)return
+    labelTime=now
+    const {width,height}=viewer.viewport
+    const occupied=[panel,...marks.map(m=>m.pin),...(session.walking?[you]:[]),document.querySelector('.top'),document.querySelector('#liveStatus')].map(el=>{
+      const r=el.getBoundingClientRect();return {x:r.left-3,y:r.top-2,w:r.width+6,h:r.height+4}
+    })
+    for(const label of labels){
+      const pos=projected.copy(label.point).project(viewer.camera)
+      const x=(1+pos.x)*width/2,y=(1-pos.y)*height/2
+      const el=label.el,w=label.width||(label.width=Array.from(el.textContent).reduce((n,c)=>n+(c.charCodeAt(0)>128?14:7),14))
+      let visible=false
+      if(Math.abs(pos.z)<1&&x>0&&x<width&&y>0&&y<height)for(const [ox,oy] of [[0,0],[0,17],[0,-17],[w*.48,16],[-w*.48,-16]]){
+        const r={x:x+ox-w/2,y:y+oy-9,w,h:20}
+        if(r.x<1||r.y<1||r.x+w>width-1||r.y+20>height-1||overlaps(r,occupied))continue
+        el.style.left=r.x+'px';el.style.top=r.y+'px';occupied.push(r);visible=true;break
+      }
+      el.hidden=!visible
+    }
   })
   function hint(){button.title='全览地图（'+keyName('Tab')+'）'}
   hint();document.addEventListener('campuskeys',hint)
-  return {open}
+  return {open,close}
 }

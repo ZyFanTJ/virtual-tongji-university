@@ -21,6 +21,8 @@ function clipY(src,n,dst,height,above){
 export function createWallIndex(){
   const cells=new Map(),lower=new Float64Array(18),upper=new Float64Array(18)
   const obstacles=[]
+  let rooms
+  let baseFloor=()=>baseHeight
   function addGeometry(geometry,offset){
     const pos=geometry.attributes.position,index=geometry.index
     const count=index?.count??pos.count
@@ -53,7 +55,7 @@ export function createWallIndex(){
     return u>=-.00001&&v>=-.00001&&u+v<=1.00001?t.v[1]+u*t.uy+v*t.vy:-Infinity
   }
   function floorAt(x,z,ceiling){
-    let floor=baseHeight
+    let floor=Math.max(baseFloor(x,z),rooms?.floorAt(x,z,ceiling)??-Infinity)
     const near=at(x,z)
     if(near)for(const t of near){
       if(!t.walkable||t.minY>ceiling||t.maxY<=floor)continue
@@ -62,9 +64,8 @@ export function createWallIndex(){
     }
     return floor
   }
-  function blocked(x,z,bottom=baseHeight+stepHeight,top=baseHeight+bodyHeight,r=radius){
-    if(obstacles.some(hit=>hit(x,z,bottom,top,r)))return true
-    const near=at(x,z);if(!near)return false
+  function cellBlocked(near,x,z,bottom,top,r){
+    if(!near)return false
     for(const t of near){
       if(t.maxY<=bottom || t.minY>=top || x+r<t.minX || x-r>t.maxX || z+r<t.minZ || z-r>t.maxZ)continue
       let p=t.v,n=3
@@ -83,17 +84,30 @@ export function createWallIndex(){
     }
     return false
   }
-  function moveAxis(feet,x,z){
+  function blocked(x,z,bottom=baseHeight+stepHeight,top=baseHeight+bodyHeight,r=radius,ignore){
+    if(obstacles.some(hit=>hit!==ignore&&hit(x,z,bottom,top,r)))return true
+    return cameraBlocked(x,z,bottom,top,r)
+  }
+  function cameraBlocked(x,z,bottom,top,r){
+    if(rooms?.blocked(x,z,bottom,top,r))return true
+    if(r<=radius)return cellBlocked(at(x,z),x,z,bottom,top,r)
+    for(let i=Math.floor((x-r)/cellSize);i<=Math.floor((x+r)/cellSize);i++)
+      for(let j=Math.floor((z-r)/cellSize);j<=Math.floor((z+r)/cellSize);j++)
+        if(cellBlocked(cells.get(key(i,j)),x,z,bottom,top,r))return true
+    return false
+  }
+  function moveAxis(feet,x,z,r=radius){
     const floor=floorAt(x,z,feet.y+stepHeight)
     const nextY=Math.max(feet.y,floor)
-    if(blocked(x,z,nextY+stepHeight,nextY+bodyHeight))return
+    if(blocked(x,z,nextY+stepHeight,nextY+bodyHeight,r))return
     feet.x=x;feet.z=z
     if(Math.abs(feet.y-floor)<=stepHeight)feet.y=floor
   }
   function canLand(x,z){
-    if(blocked(x,z))return false
+    const floor=Math.max(baseHeight,floorAt(x,z,baseHeight+1.65))
+    if(blocked(x,z,floor+stepHeight,floor+bodyHeight))return false
     const near=at(x,z)
-    return !near?.some(t=>t.maxY>baseHeight+bodyHeight && heightAt(t,x,z)>baseHeight+bodyHeight)
+    return !near?.some(t=>t.maxY>floor+bodyHeight && heightAt(t,x,z)>floor+bodyHeight)
   }
-  return {addGeometry,addObstacle:fn=>obstacles.push(fn),blocked,canLand,moveAxis,floorAt}
+  return {addGeometry,cameraBlocked,setRooms(layer){rooms=layer},setBaseFloor:fn=>{baseFloor=fn},addObstacle:fn=>obstacles.push(fn),blocked,canLand,moveAxis,floorAt}
 }

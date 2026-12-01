@@ -12,7 +12,39 @@ export function shopChime(){
   }
   document.addEventListener('pointerdown',unlock,{passive:true})
   document.addEventListener('keydown',unlock)
-  const themes={print:[64,71,76,73],grocery:[67,71,74,79,76],noodles:[62,66,69,73,69]}
+  // A short filtered noise burst follows each bite; the last swallow falls in pitch.
+  let crunch
+  function foodSound(swallow){
+    if(ctx?.state!=='running'||!movement.volume)return
+    const now=ctx.currentTime,gain=ctx.createGain()
+    const source=swallow?ctx.createOscillator():ctx.createBufferSource()
+    let filter
+    if(swallow){
+      source.type='sine';source.frequency.setValueAtTime(250,now)
+      source.frequency.exponentialRampToValueAtTime(86,now+.15)
+      source.connect(gain)
+    }else{
+      if(!crunch){
+        crunch=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.14),ctx.sampleRate)
+        const samples=crunch.getChannelData(0)
+        for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*(.32+.68*Math.abs(Math.sin(i*.0017)))
+      }
+      source.buffer=crunch;source.playbackRate.value=.9+Math.random()*.16
+      filter=ctx.createBiquadFilter();filter.type='bandpass'
+      filter.frequency.setValueAtTime(1650+Math.random()*550,now)
+      filter.frequency.exponentialRampToValueAtTime(630,now+.11)
+      source.connect(filter);filter.connect(gain)
+    }
+    const duration=swallow?.17:.13
+    gain.gain.setValueAtTime(.0001,now)
+    gain.gain.exponentialRampToValueAtTime((swallow?.12:.48)*movement.volume+.0001,now+.009)
+    gain.gain.exponentialRampToValueAtTime(.0001,now+duration)
+    gain.connect(ctx.destination);source.start(now);source.stop(now+duration+.01)
+    source.onended=()=>{source.disconnect();filter?.disconnect();gain.disconnect()}
+  }
+  document.addEventListener('campusbite',()=>foodSound(false))
+  document.addEventListener('campusswallow',()=>foodSound(true))
+  const themes={print:[64,71,76,73],grocery:[67,71,74,79,76],noodles:[62,66,69,73,69],bell:[89,96]}
   return kind=>{
     if(!ctx||ctx.state!=='running'||!movement.volume)return
     const now=ctx.currentTime

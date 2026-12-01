@@ -275,6 +275,6 @@ record('south-gate','嘉定校区正门',-194,291.5,5.4,[52.3,7.5],1,'gate',['�
 const star=catalog.buildings.find(b=>b.id==='yangwangxingkong')
 star.position=[116.19,0,-169.55]
 star.center=[116.19,169.55]
-star.note='上部环体、露天天井沿用原轮廓。底部由四个独立角部支脚承托，四侧地面贯通，支脚断面按比例估算。'
+if(!star.note?.includes('连廊'))star.note='上部环体、露天天井沿用原轮廓。底部由四个独立角部支脚承托，四侧地面贯通，支脚断面按比例估算。'
 star.surface=star.facadeDescription='四角支承的跨路架空环体、圆形天井、内圈玻璃分格。'
 fs.writeFileSync(file('campus.json'),JSON.stringify(catalog,null,1)+'\n')

@@ -2,6 +2,7 @@ import * as T from 'three'
 import { loadModel, releaseModel } from './assets.js'
 import { grades } from './presets.js'
 import { facadeMaterial } from './far-facades.js'
+import { addNightLights } from './night-lights.js'
 
 function makeTile(records, material) {
   const vertices = records.reduce((sum, r) => sum + r.proxy.attributes.position.count, 0)
@@ -87,6 +88,7 @@ export async function createBuildings(viewer, catalog) {
     cells.get(cell).push(record)
     return record
   })
+  addNightLights(viewer,records)
   const farMaterial = viewer.displayMaterial(new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.94, side: T.DoubleSide }))
   const showGrades=await facadeMaterial(farMaterial,far.userData.facadeAtlas,viewer.renderer)
   const tiles = [...cells.values()].map(cell => makeTile(cell, farMaterial))
@@ -111,6 +113,7 @@ export async function createBuildings(viewer, catalog) {
         if (!m.isMesh) return
         normal.set(m, m.material); m.userData.buildingId = r.data.id; m.castShadow = true
       })
+      r.rooms=[];obj.traverse(node=>{if(node.userData.roomStorey!==undefined)r.rooms.push(node)})
       r.model = obj
       r.used = performance.now()
       if (gradeMode || viewer.software) paint(r, gradeMode)
@@ -131,7 +134,8 @@ export async function createBuildings(viewer, catalog) {
       // Keep details when the building still covers a substantial part of the screen.
       const limit = Math.max(120,Math.min(550,r.sphere.radius*(focalPixels/92-1)))
       if (frustum.intersectsSphere(r.sphere) && d < limit * (r.visible ? 1.25 : 1)) {
-        candidates.push({ r, score: (r.data.id === pinned ? -10000 : 0) + d / Math.max(18, r.sphere.radius) * (r.visible ? 0.85 : 1) })
+        const activeRoom=viewer.explorer.active&&r.data.rooms&&(r.sphere.containsPoint(viewer.explorer.position)||r.sphere.containsPoint(cam.position))
+        candidates.push({ r, score: (r.data.id === pinned ? -10000 : 0) + (activeRoom?-500:0) + d / Math.max(18, r.sphere.radius) * (r.visible ? 0.85 : 1) })
       }
     }
     candidates.sort((a, b) => a.score - b.score)
@@ -139,7 +143,15 @@ export async function createBuildings(viewer, catalog) {
     const dirty = new Set()
     for (const r of records) {
       const show = !!r.model && wanted.has(r)
-      if (show) r.used = now
+      if(show){
+        r.used=now
+        const plan=r.data.rooms
+        if(plan)for(const floor of r.rooms){
+          const level=floor.userData.roomStorey,bottom=plan.base+level*plan.rise
+          floor.visible=Math.abs(cam.position.y-bottom-plan.rise/2)<plan.rise+9&&
+            Math.hypot(cam.position.x-r.pos.x,cam.position.z-r.pos.z)<Math.max(...r.data.size)+48
+        }
+      }
       if (show === r.visible) continue
       if (show) group.add(r.model)
       else group.remove(r.model)

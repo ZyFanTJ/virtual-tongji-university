@@ -37,15 +37,29 @@ export function bindControls(viewer, catalog, nav, layers) {
     if (e.key === 'Escape') close()
     if (e.key === 'Home' && e.target.tagName !== 'INPUT') { close(); nav.go('all') }
   })
+  const info=$('card'),inspection=$('buildingInspect'),home=info.parentNode
+  info.querySelector('.dismiss').onclick=()=>{if(inspection.open)inspection.close();else info.classList.add('hidden')}
+  inspection.addEventListener('close',()=>{home.insertBefore(info,inspection);info.classList.add('hidden');canvas.focus({preventScroll:true})})
+  inspection.addEventListener('keydown',e=>{if(command(e.code)==='KeyE'&&!e.repeat){e.preventDefault();e.stopPropagation();inspection.close()}})
+  const uses={dorm:'学生公寓',newdorm:'学生公寓',canteen:'学生食堂',sports:'体育场馆',retail:'商业街',front:'教学楼',academic:'教学科研',library:'图书馆',gate:'校园入口',entrance:'宿舍入口',landmark:'校园地标'}
+  const interior={dorm:'入口门厅、走廊、寝室和楼梯',dining:'就餐区、取餐窗口和楼梯',market:'全家便利店 · 货架、冷柜和收银台',pool:'一层泳池、更衣区和淋浴区，室外楼梯通二层'}
   function card(b) {
-    $('card').classList.remove('hidden')
+    info.classList.remove('hidden');info.querySelector('details').open=false
+    if(viewer.explorer.active&&!inspection.open){
+      inspection.append(info);viewer.explorer.pauseInput();inspection.showModal()
+      if(document.pointerLockElement)document.exitPointerLock()
+    }
+    $('bKind').textContent=uses[b.style]??'校园建筑'
+    $('bFloors').textContent=b.levels>0?b.levels+' 层':'—'
+    const areas=interior[b.rooms?.kind];$('bInterior').hidden=!areas
+    if(areas)$('bInterior').textContent=areas
     $('bName').textContent = b.name; $('bGrade').textContent = b.grade
     const unit = document.createElement('small'); unit.textContent = 'm'
     $('bHeight').replaceChildren(String(b.height) + ' ', unit)
-    $('bSize').textContent = '平面外包约 ' + b.size.map(Math.round).join(' × ') + ' m'
-    $('bNote').textContent = b.note || b.surface
+    $('bSize').textContent = b.size.map(Math.round).join(' × ') + ' m'
+    $('bNote').textContent = b.note || b.surface || ''; $('bNote').hidden=!$('bNote').textContent
     const source = $('bSource')
-    source.replaceChildren(b.surface + '。', document.createElement('br'))
+    source.replaceChildren();if(b.surface&&b.surface!==$('bNote').textContent)source.append(b.surface,document.createElement('br'))
     if (b.rs) source.append('CNBH 栅格中位数 ' + b.rs.median + ' m，有效像元 ' + b.rs.n + ' 个。', document.createElement('br'))
     const refs = new Set(b.refs)
     if (b.grade === '遥感估高') refs.add('cnbh')

@@ -12,7 +12,7 @@ const finishes = [
   ['Grey tile','#ffffff',0], ['Limestone','#ffffff',1], ['Stacked stone','#ffffff',2],
   ['Lettering','#ffffff',3], ['Steel','#343b3c'], ['Glazing','#718c90'], ['Concrete','#c4bdb0'],
   ['Soffit','#827468'], ['Louvers','#655046'], ['Window trim','#aab4af'], ['Shop interior','#504944'],
-  ['Red enamel','#ba422c'], ['Green enamel','#39614d'], ['Paint','#ffffff']
+  ['Red enamel','#ba422c'], ['Green enamel','#39614d'], ['Paint','#ffffff'], ['granite','#b4ada1']
 ]
 const names = ['罗森','吉祥馄饨','动感地带','粤兴发茶餐厅','肥锅港式米线','L’ORÉAL HAIRCUT','梦飨','学子书店','学子书店门楼','同济大学主题邮局','潮汕粿条','全家','面霸','FA','AI云电脑','晨光文具']
 function model(id, outline, side, frontZ, bays) {
@@ -91,6 +91,64 @@ function model(id, outline, side, frontZ, bays) {
   prism(local,3.63,.32,6)
   prism(inset(-3.25),3.94,3.1,1)
   prism(inset(-3.12),7.04,.18,7)
+  const left=bays[0][0]-2.85,right=bays.at(-1)[0]+2.85
+  const upperY=3.95, run=.38, count=11, rise=(upperY-.11)/(count*2)
+  // Two parallel flights share a full-width half landing. U runs along the facade.
+  function stair(u,dir,highV,straight=false){
+    const far=u+dir*run*count,lowV=highV+1.75,w=straight?3.28:1.64
+    if(straight){
+      const foot=u+dir*run*count*2
+      for(let i=0;i<count*2;i++)box(14,foot-dir*(i+.5)*run,.04,highV,run+.002,.07+(i+1)*rise,w)
+      box(14,u-dir*.8,upperY-.18,highV,1.60,.18,w)
+      for(const side of [-1,1])balustrade(foot,u,highV+side*w/2,.11+rise,upperY)
+      return
+    }
+    for(let i=0;i<count;i++){
+      box(14,u+dir*(i+.5)*run,.04,lowV,run+.002,.07+(i+1)*rise,w)
+      const top=.11+(count+i+1)*rise
+      box(14,far-dir*(i+.5)*run,top-.22,highV,run+.002,.22,w)
+    }
+    const midY=.11+count*rise
+    box(14,far+dir*.86,midY-.20,(lowV+highV)/2,1.72,.20,lowV-highV+w)
+    box(14,u-dir*.80,upperY-.18,highV,1.60,.18,w)
+    function balustrade(x0,x1,v,y0,y1){
+      const lo=v-.045,hi=v+.045
+      for(const offset of [.56,1.0]){
+        const a=y0+offset,b=y1+offset
+        quad(4,[[x0,a,hi],[x1,b,hi],[x1,b+.075,hi],[x0,a+.075,hi]],[0,0,1],1,1)
+        quad(4,[[x0,a,lo],[x1,b,lo],[x1,b+.075,lo],[x0,a+.075,lo]],[0,0,-1],1,1)
+        quad(4,[[x0,a+.075,lo],[x1,b+.075,lo],[x1,b+.075,hi],[x0,a+.075,hi]],[0,1,0],1,1)
+      }
+      const n=Math.ceil(Math.abs(x1-x0)/1.12)
+      for(let i=0;i<=n;i++)box(4,x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,v,.075,1.04,.075)
+    }
+    for(const sign of [-1,1]){
+      balustrade(u,far,lowV+sign*w/2,.11+rise,midY)
+      balustrade(far,u,highV+sign*w/2,midY+rise,upperY)
+    }
+    balustrade(far,far+dir*1.68,lowV+w/2,midY,midY)
+    balustrade(far,far+dir*1.68,highV-w/2,midY,midY)
+    box(4,far+dir*1.68,midY+.98,(lowV+highV)/2,.09,.09,lowV-highV+w)
+    for(const v of [highV-w/2,(lowV+highV)/2,lowV+w/2])box(4,far+dir*1.68,midY,v,.075,1.02,.075)
+  }
+  // The avenue is to the west. Only the southwest stair sits on the rear elevation.
+  const endEast=side===1?42.2:45.4
+  function gallery(a,b,v,width=1.8){
+    box(14,(a+b)/2,upperY-.18,v,Math.abs(b-a),.18,width)
+  }
+  stair(endEast,1,-1.42);gallery(right-.3,endEast,-1.42)
+  if(side===1){
+    stair(-42.3,-1,-1.42,true);gallery(-42.3,left+.3,-1.42,3.28)
+  }else{
+    // Two flights run along the back. The west-end gallery connects to the shop balcony.
+    const rear=-19.7,west=-48.6
+    stair(-41.8,1,rear);gallery(west-.9,-41.8,rear)
+    box(14,west,upperY-.18,(rear-1.42)/2,1.8,.18,-1.42-rear)
+    box(4,west-.85,upperY+.51,(rear-1.42)/2,.075,.085,-1.42-rear)
+    for(let v=rear;v< -1.4;v+=1.8)box(4,west-.85,upperY,v,.075,1.02,.075)
+    gallery(west-.9,left+.3,-1.42)
+  }
+  box(14,(left+right)/2,3.77,-1.53,right-left,.18,3.10)
   for(const [u,lower,upper,feature] of bays) {
     const w=6
     box(10,u,.08,-2.40,w-.20,3.46,.12)
@@ -108,11 +166,15 @@ function model(id, outline, side, frontZ, bays) {
     box(6,u,4.84,-.04,w,.08,.25)
     box(9,u,5.13,-.03,w,.06,.06)
     for(let j=0;j<4;j++) box(4,u+(j-1.5)*1.45,4.92,-.03,.04,.22,.04)
-    box(5,u,4.57,-3.16,w-.34,2.16,.09)
     for(let j=0;j<4;j++) box(8,u,5.36+j*.22,-.22,w-.6,.115,.10)
+    box(5,u,4.57,-3.16,w-.34,2.16,.09)
     box(4,u-w/2,6.05,-.10,.31,1.89,.37)
     box(4,u,7.63,-.12,w,.22,.25)
-    for(let j=0;j<5;j++) box(4,u+(j-2)*1.14,7.76,-1.37,.13,.20,3.57)
+    // A continuous steel ledger bears on the masonry roof edge. Both ends
+    // of every rafter overlap the longitudinal beams.
+    box(4,u,7.10,-3.44,w,.74,.32)
+    box(4,u,7.63,-3.36,w,.25,.46)
+    for(let j=0;j<5;j++)box(4,u+(j-2)*1.14,7.76,-1.64,.13,.20,4.12)
     if(feature==='arch') arch(u,w-.52)
     if(feature==='stone') {
       for(const dx of [-2.57,2.57]) box(2,u+dx,0,.04,.85,5.37,.52)
@@ -159,7 +221,7 @@ function model(id, outline, side, frontZ, bays) {
   g.buffers.push({byteLength:length})
   const shops=[...new Set(bays.flatMap(([,a,b])=>[a,b]).filter(i=>i!=null).map(i=>names[i]))]
   Object.assign(record,{name:streetName,osmName:'',style:'retail',levels:2,height:side===1?7.96:8.85,grade:'照片比例估算',
-    shops,surface:'两层商业街、内退玻璃店面、灰砖骑楼柱、二层露台及深色廊架',
+    shops,surface:(side===1?'全家旁为宽直跑楼梯，东端为折返梯':'两端设折返楼梯')+'，通往二楼沿街外廊；钢格棚与主体屋檐相连',
     facadeDescription:'贴砖柱、门头灯箱、百叶和挑梁；按现场照片重建。',
     refs:['osm','marketMap'],note:'沿街商户：'+shops.join('、')+'。轮廓来自 OSM，两层由现场照片确认；门宽、高度和未标注铺位按照片估算。'})
   delete record.rs

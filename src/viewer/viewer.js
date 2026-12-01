@@ -48,7 +48,7 @@ export function createViewer(canvas) {
   const controls = new OrbitControls(camera, canvas)
   controls.enableDamping = true
   controls.dampingFactor = 0.105
-  controls.zoomToCursor = true
+  controls.zoomToCursor = false
   controls.screenSpacePanning = false
   controls.maxPolarAngle = Math.PI * 0.485
   controls.minDistance = 6
@@ -62,7 +62,7 @@ export function createViewer(canvas) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(25000, 25000),
     displayMaterial(new THREE.MeshStandardMaterial({ color: 0xc4c9c0, roughness: 1 })))
   floor.rotation.x = -Math.PI / 2
-  floor.position.y = -1.53
+  floor.position.y = -4.25
   floor.receiveShadow = true
   scene.add(floor)
   let scheduled = 0, npcTimer = 0, animationOnly = false, flight, shadowRadius = 0
@@ -106,8 +106,9 @@ export function createViewer(canvas) {
     if (shadows === true) renderer.shadowMap.needsUpdate = true
     if (!scheduled) scheduled = requestAnimationFrame(draw)
   }
+  let cameraRig=null,lastActorShadow=-Infinity
   function updateShadow() {
-    const radius = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) * 0.74, 120, 1500)
+    const radius = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) * 0.74, explorer.active?52:120, 1500)
     if (Math.abs(radius - shadowRadius) < radius * 0.25 &&
         light.target.position.distanceToSquared(controls.target) < (radius * 0.25) ** 2) return
     shadowRadius = radius
@@ -115,7 +116,7 @@ export function createViewer(canvas) {
     light.position.copy(controls.target).addScaledVector(clock.direction,3900)
     Object.assign(light.shadow.camera, { left: -radius, bottom: -radius, right: radius, top: radius, near: 600, far: 7000 })
     light.shadow.camera.updateProjectionMatrix()
-    light.shadow.normalBias = radius > 800 ? 0.65 : 0.14
+    light.shadow.normalBias = radius > 800 ? 0.65 : explorer.active ? .035 : .14
     renderer.shadowMap.needsUpdate = true
   }
   function draw(now) {
@@ -130,9 +131,11 @@ export function createViewer(canvas) {
       else flight = null
     }
     if (explorer.active) explorer.update(now)
+    else if(flight)camera.lookAt(controls.target)
     else controls.update()
     // At campus overview heights the street-level near plane wastes depth
     // precision on empty air and the road paint starts fighting the pavement.
+    if(cameraRig)cameraRig(now)
     const near = Math.max(explorer.active ? .06 : .48,
       Math.min(12, Math.floor(Math.max(0,camera.position.y-85)/12)*.35))
     if (camera.near!==near) { camera.near=near; camera.updateProjectionMatrix() }
@@ -145,8 +148,11 @@ export function createViewer(canvas) {
       for (const fn of detailListeners) fn()
     }
     animationOnly = false
-    let nearbyAnimation = false
+    let nearbyAnimation = explorer.animateOutfit
     for (const fn of animationListeners) if (fn(now)) nearbyAnimation = true
+    if(!software&&explorer.active&&clock.direction.y>0&&(moving||nearbyAnimation)&&now-lastActorShadow>=120){
+      renderer.shadowMap.needsUpdate=true;lastActorShadow=now
+    }
     renderer.render(scene, camera)
     for (const fn of listeners) fn(now, moving)
     if (nearbyAnimation && !scheduled && !document.hidden) {
@@ -158,6 +164,10 @@ export function createViewer(canvas) {
   }
   function fly(target, offset, duration = 700) {
     explorer.leave()
+    // Discard orbit inertia before interpolating to a new viewpoint.
+    const from=camera.position.clone(),fromTarget=controls.target.clone()
+    controls.enableDamping=false;controls.update();controls.enableDamping=true
+    camera.position.copy(from);controls.target.copy(fromTarget)
     const to = target.clone().add(offset)
     if (duration) {
       flight = { from: camera.position.clone(), fromTarget: controls.target.clone(), target, to, duration, start: performance.now() }
@@ -184,6 +194,7 @@ export function createViewer(canvas) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) invalidate() })
   resize()
   return { clock,renderer, scene, camera, controls, explorer, fly, invalidate, displayMaterial, device, software,
+    setCameraRig(rig){cameraRig=rig;explorer.setPhotoMode(!!rig);invalidate(true)},
     onAnimationFrame: fn => animationListeners.add(fn),
     onFrame(fn) { listeners.add(fn); return () => listeners.delete(fn) },
     onSettledFrame: fn => detailListeners.add(fn),

@@ -8,24 +8,33 @@ const staff = {
   grocery: ['便利店店员','欢迎进来逛逛。骑车之前要带份点心吗？','货架上有饮料和零食。我帮你装好一份点心了。'],
   noodles: ['面馆师傅','面刚下锅。来一份打包，还是在这儿坐坐？','这份面给你装好了。选快捷栏里的餐盒就可以吃。'],
 }
-export function addShops(viewer,building) {
+export function addShops(viewer,buildings,halls) {
   const unit=new BoxGeometry()
   const chime=shopChime()
+  document.addEventListener('campusbell',()=>chime('bell'))
   const light=new PointLight(0xffd6a6,0,10,1.6)
   viewer.scene.add(light)
   const metal=new MeshLambertMaterial({color:0x394747})
   const glass=new MeshLambertMaterial({color:0x8fb2ae,transparent:true,opacity:.4,depthWrite:false})
-  const shops=building.interiors.map(record=>{
+  const entrances=[...buildings.flatMap(building=>building.interiors.map(record=>({...record,building}))),
+    ...halls.map(b=>({...b.entryHall,kind:'hall',name:b.name,building:b}))]
+  const shops=entrances.map(record=>{
     const {angle,door,kind,name}=record, c=Math.cos(angle),s=Math.sin(angle)
     const [x,,z]=door
     const root=new Group(),leaf=new Group()
-    root.position.set(building.position[0]+x,.12,building.position[2]+z)
+    root.position.set(record.building.position[0]+x,.12,record.building.position[2]+z)
     root.rotation.y=-angle
     root.add(leaf);viewer.scene.add(root)
     const glow=new MeshBasicMaterial({color:0xffeac3,toneMapped:false})
+    const hall=kind==='hall',lampHeight=hall?record.building.height-.48:2.76
     const panel=new Mesh(unit,glow),toggle=new Mesh(unit,glow)
-    panel.position.set(0,2.76,3.35);panel.scale.set(1.5,.09,.40)
-    toggle.position.set(1.04,1.20,.19);toggle.scale.set(.20,.28,.09);root.add(panel,toggle)
+    panel.position.set(0,lampHeight,3.35);panel.scale.set(hall?3.3:1.5,.09,.40)
+    toggle.position.set(1.04,1.20,.19);toggle.scale.set(.20,.28,.09);root.add(panel)
+    if(hall){
+      for(const depth of [record.depth*.5,record.depth-3.2]){
+        const strip=panel.clone();strip.position.z=depth;root.add(strip)
+      }
+    }else root.add(toggle)
     function part(mat,x,y,z,w,h,d){
       const m=new Mesh(unit,mat);m.scale.set(w,h,d);m.position.set(x,y,z);leaf.add(m)
     }
@@ -34,14 +43,14 @@ export function addShops(viewer,building) {
     for(const y of [.05,1.01,2.32])part(metal,0,y,0,1.68,.055,.10)
     part(metal,.61,1.12,-.09,.045,.39,.08)
     const shop={name,kind,root,leaf,open:false,slide:0,glow,manualLight:null,lastChime:-Infinity,
-      lampPosition:root.localToWorld(new Vector3(0,2.52,3.35)),
+      lampPosition:root.localToWorld(new Vector3(0,hall?3.6:2.52,hall?record.depth*.44:3.35)),
       localX(x,z){return (x-root.position.x)*c+(z-root.position.z)*s},
       localZ(x,z){return -(x-root.position.x)*s+(z-root.position.z)*c},
-      contains(x,y,z){return y<3.04 && y>=-.1 && Math.abs(this.localX(x,z))<2.57 &&
-        this.localZ(x,z)>.10 && this.localZ(x,z)<7.65},
+      contains(x,y,z){return y<(hall?record.building.height:3.04) && y>=-.1 && Math.abs(this.localX(x,z))<(record.width?record.width/2-.10:2.57) &&
+        this.localZ(x,z)>.10 && this.localZ(x,z)<(record.depth?record.depth-.12:7.65)},
     }
-    const depth=6.68
-    shop.clerk={x:root.position.x-depth*s,z:root.position.z+depth*c,yaw:Math.PI-angle,
+    const depth=record.clerkDepth??6.68,side=record.clerkSide??0
+    if(!hall)shop.clerk={x:root.position.x-depth*s+side*c,z:root.position.z+depth*c+side*s,yaw:Math.PI-angle,
       name:staff[kind][0],greeting:staff[kind][1],reply:staff[kind][2],shop}
     return shop
   })
@@ -52,10 +61,10 @@ export function addShops(viewer,building) {
   explorer.walls.addObstacle((x,z,low,high,r)=>high>.12&&low<2.46&&shops.some(s=>inDoor(s,x,z,r)))
   function useDoor(){
     if(!explorer.active||explorer.flying||!nearby||document.querySelector('dialog[open]'))return false
-    if(nearSwitch){nearby.manualLight=!(nearby.manualLight??viewer.clock.night);viewer.invalidate();return true}
+    if(nearSwitch){document.dispatchEvent(new Event('campusswitch'));nearby.manualLight=!(nearby.manualLight??viewer.clock.night);viewer.invalidate();return true}
     if(nearby.open && Math.abs(nearby.localX(explorer.position.x,explorer.position.z))<1.19 &&
         Math.abs(nearby.localZ(explorer.position.x,explorer.position.z))<.42)return true
-    nearby.open=!nearby.open;viewer.invalidate();return true
+    nearby.open=!nearby.open;document.dispatchEvent(new Event(nearby.open?'campusdooropen':'campusdoorclose'));viewer.invalidate();return true
   }
   prompt.onclick=useDoor
   viewer.onAnimationFrame(now=>{
@@ -67,12 +76,12 @@ export function addShops(viewer,building) {
     let nearestLamp=null,minDistance=20**2
     for(const shop of shops){
       shop.root.visible=viewer.camera.position.distanceToSquared(shop.root.position)<190**2
-      const on=shop.manualLight??viewer.clock.night
+      const on=shop.kind==='hall'||(shop.manualLight??viewer.clock.night)
       shop.glow.color.setHex(on?0xffe4ae:0x8b8f86)
       const lampDistance=viewer.camera.position.distanceToSquared(shop.lampPosition)
       if(on&&lampDistance<minDistance){nearestLamp=shop;minDistance=lampDistance}
       if(active && p.y<1.7 && Math.hypot(shop.localX(p.x,p.z),shop.localZ(p.x,p.z))<2.15)nearby=shop
-      if(active && shop.contains(p.x,p.y,p.z) && Math.hypot(shop.localX(p.x,p.z)-1.04,shop.localZ(p.x,p.z)-.32)<.76){
+      if(active && shop.kind!=='hall' && shop.contains(p.x,p.y,p.z) && Math.hypot(shop.localX(p.x,p.z)-1.04,shop.localZ(p.x,p.z)-.32)<.76){
         nearby=shop;nearSwitch=true
       }
       const target=shop.open?1:0
@@ -90,7 +99,7 @@ export function addShops(viewer,building) {
     light.intensity=nearestLamp?11:0;lampStrength.value=nearestLamp?1.1:0
     const occupied=explorer.active&&!explorer.flying?localShop(p):undefined
     if(explorer.active && occupied!==previousInside){
-      if(occupied && now-occupied.lastChime>3500){chime(occupied.kind);occupied.lastChime=now}
+      if(occupied && occupied.kind!=='hall' && now-occupied.lastChime>3500){chime(occupied.kind);occupied.lastChime=now}
       previousInside=occupied
     }
     const inside=active&&localShop(p)
@@ -104,5 +113,5 @@ export function addShops(viewer,building) {
     }
     return animating
   })
-  return {useDoor,localShop,clerks:shops.map(s=>s.clerk)}
+  return {useDoor,localShop,clerks:shops.map(s=>s.clerk).filter(Boolean),locations:shops.filter(s=>s.clerk)}
 }

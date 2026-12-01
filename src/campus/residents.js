@@ -27,7 +27,8 @@ const residents={
  clerk:[
  ['薛宁','打印店店员','认真','装订前，我会把书脊在台面上轻轻磕齐。','最厚的一本毕业设计分了上下册，学生后来送了我一本。'],
  ['秦阿姨','便利店店员','热情','常卖的点心，我都摆在伸手够得到的那一层。','刚开张时总记不住价签，现在连谁爱哪种口味都记得。'],
- ['阿岳','面馆师傅','爽快','我下第一碗面前，自己先尝一口汤。','以前是跟着舅舅学压面，练了半个月才切得一般宽。']],
+ ['阿岳','面馆师傅','爽快','我下第一碗面前，自己先尝一口汤。','以前是跟着舅舅学压面，练了半个月才切得一般宽。'],
+   ['小夏','全家店员','细心','换班前，我会把冷柜里的牛奶按日期排好。','来这里上班以后，我认得好几个每天早课前来买饭团的同学。']],
 }
 const key='jiading.residents.v1'
 let memory={}
@@ -54,10 +55,13 @@ function localReply(person,topic,context){
   let line
   if(topic==='hello'){
     const lastTopic=person.history.at(-1)?.topic
-    if(!person.visits)line=time+'。'+(context.shop?context.greeting:person.habit)
+    if(context.favor)line=time+'！'+context.favor
+    else if(!person.visits)line=time+'。'+(context.shop?context.greeting:person.habit)
     else if(lastTopic==='past')line=time+'，上次和你说起以前的事，回来还想了一阵。'
     else if(lastTopic==='nearby' && context.shop)line='又来了！上次给你介绍的还合意吗？'
     else line=person.visits%2===1?time+'，又见面了。'+context.greeting:'又是你呀。'+person.habit
+  }else if(topic==='poster'){
+    line=context.witnessed
   }else if(topic==='life'){
     line=[context.greeting,(hour>=18?'天色暗下来了。':'今天还挺顺利。')+person.habit,person.past][count%3]
   }else if(topic==='past'){
